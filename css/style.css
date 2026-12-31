@@ -759,6 +759,7 @@ a.auc-tool{display:flex;align-items:center;justify-content:center;gap:3px;paddin
 .mj-fin-foot b{color:#6B655B;font-weight:900}
 /* ── 독립 공개판 추가: 하단 링크 · PC 넓은 화면 ───────────────────────────── */
 .mj-foot-links{margin-top:14px}
+.mj-foot-links[hidden]{display:none}
 /* v453 원문은 #seoulSupply 에서 숨긴 카드(핵심 시점·비교·시그널) 앞 제목만 남았다 → 제목도 함께 숨겨 그래프·읽는 법만 깔끔하게 */
 .view.major #seoulSupply .sj-sectitle:has(+ .sj-quad),
 .view.major #seoulSupply .sj-sectitle:has(+ .sp-card){display:none!important}

@@ -3036,6 +3036,9 @@
     var pr = $('#mjPaneRe'), pf = $('#mjPaneFin');
     if (pr) pr.hidden = tab !== 're';
     if (pf) pf.hidden = tab !== 'fin';
+    /* 페이지 공통 하단 링크는 부동산 탭에서만 — 금융자산 탭은 #mjPaneFin 안의 버튼 한 세트만 보인다 */
+    var fl = document.querySelector('.mj-foot-links');
+    if (fl) fl.hidden = tab === 'fin';
     if (tab === 'fin') { if (!noRender) mjFinRender(); mjFinEnsure(false); }
     else if (!noRender) {
       requestAnimationFrame(function () { try { sjRender(); spRender(); apcRender(); } catch (e) {} });
