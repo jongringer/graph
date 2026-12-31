@@ -1,0 +1,300 @@
+{
+  "updatedAt": "2026-12-31",
+  "label": "2026년 12월 31일 기준",
+  "listings": {
+    "title": "매물 증감",
+    "source": "아실",
+    "sourceUrl": "https://www.houseprice-outlook.app/data/listings",
+    "asOf": "12/31",
+    "asOfText": "12월 31일 기준 · 아실 매물",
+    "region": "서울",
+    "metric": "매매 매물",
+    "total": 86293,
+    "totalText": "86,293건",
+    "wow": -0.6,
+    "w4": 3.4,
+    "yoy": 51.4,
+    "upTitle": "늘어난 곳 상위 5",
+    "up": [
+      {
+        "name": "수원 영통구",
+        "pct": 1.8
+      },
+      {
+        "name": "용인 수지구",
+        "pct": 1.7
+      },
+      {
+        "name": "안양 동안구",
+        "pct": 1.6
+      },
+      {
+        "name": "금천구",
+        "pct": 1.6
+      },
+      {
+        "name": "수원 장안구",
+        "pct": 1.5
+      }
+    ],
+    "downTitle": "줄어든 곳 상위 5",
+    "down": [
+      {
+        "name": "강남구",
+        "pct": -5.5
+      },
+      {
+        "name": "과천시",
+        "pct": -2.7
+      },
+      {
+        "name": "강북구",
+        "pct": -2.5
+      },
+      {
+        "name": "구로구",
+        "pct": -1.6
+      },
+      {
+        "name": "동작구",
+        "pct": -1.3
+      }
+    ]
+  },
+  "asking": {
+    "title": "호가 상승 · 하락",
+    "source": "네이버 부동산",
+    "sourceUrl": "https://www.houseprice-outlook.app/data/asking",
+    "asOf": "12/31",
+    "asOfText": "대장 단지 77곳 · 12월 31일 기준",
+    "overallLabel": "토허제 지역 전체 · 고점 대비",
+    "overallPct": -4.8,
+    "upTitle": "많이 오른 곳",
+    "upPeriod": "1주",
+    "up": [
+      {
+        "name": "철산역롯데캐슬&SKVIEW클래스티지",
+        "district": "광명시",
+        "dong": "철산동",
+        "area": 60,
+        "price": "14.5억",
+        "pct": 6.6,
+        "listings": -14
+      },
+      {
+        "name": "래미안트리베라1단지",
+        "district": "강북구",
+        "dong": "미아동",
+        "area": 85,
+        "price": "11.9억",
+        "pct": 3.5,
+        "listings": -3
+      },
+      {
+        "name": "주공아파트 5단지",
+        "district": "송파구",
+        "dong": "잠실동",
+        "area": 76,
+        "price": "32.5억",
+        "pct": 3.2,
+        "listings": -39
+      }
+    ],
+    "downTitle": "많이 내린 곳",
+    "downPeriod": "1주",
+    "down": [
+      {
+        "name": "래미안원베일리",
+        "district": "서초구",
+        "dong": "반포동",
+        "area": 85,
+        "price": "46.96억",
+        "pct": -16.1,
+        "listings": 268
+      },
+      {
+        "name": "아크로리버파크",
+        "district": "서초구",
+        "dong": "반포동",
+        "area": 85,
+        "price": "42.8억",
+        "pct": -14.4,
+        "listings": 119
+      },
+      {
+        "name": "고덕아르테온",
+        "district": "강동구",
+        "dong": "상일동",
+        "area": 85,
+        "price": "21억",
+        "pct": -6.7,
+        "listings": 39
+      }
+    ]
+  },
+  "trades": {
+    "title": "실거래가",
+    "source": "국토부 실거래",
+    "sourceUrl": "https://www.houseprice-outlook.app/data/newhigh",
+    "asOf": "11월",
+    "asOfText": "2026년 11월 계약 · 국토부 실거래 신고 · 12/31 집계 중 갱신",
+    "scope": "서울 25개 구 + 경기 토허제 12곳 아파트 매매",
+    "totalDeals": 5728,
+    "newHigh": {
+      "count": 1862,
+      "pct": 33
+    },
+    "downDeals": {
+      "count": 125,
+      "pct": 2
+    },
+    "newHighTitle": "신고가 많은 곳",
+    "newHighTop": [
+      {
+        "name": "성남 분당구",
+        "pct": 51
+      },
+      {
+        "name": "중랑구",
+        "pct": 49
+      },
+      {
+        "name": "성북구",
+        "pct": 43
+      },
+      {
+        "name": "영등포구",
+        "pct": 42
+      },
+      {
+        "name": "용인 수지구",
+        "pct": 41
+      }
+    ],
+    "downTitle": "하락 거래 많은 곳",
+    "downTop": [
+      {
+        "name": "강남구",
+        "pct": 29
+      },
+      {
+        "name": "서초구",
+        "pct": 11
+      },
+      {
+        "name": "송파구",
+        "pct": 5
+      },
+      {
+        "name": "영등포구",
+        "pct": 3
+      },
+      {
+        "name": "의왕시",
+        "pct": 3
+      }
+    ]
+  },
+  "weeklyIndex": {
+    "title": "주간 매매가격지수",
+    "source": "한국부동산원 R-ONE",
+    "sourceUrl": "https://realestateticker.kr/kr",
+    "week": "12/21 주",
+    "weekText": "2026년 12월 21일 주 · 한국부동산원 R-ONE",
+    "items": [
+      {
+        "name": "수도권",
+        "pct": 0.01,
+        "dec": 2
+      },
+      {
+        "name": "서울",
+        "pct": -0.11,
+        "dec": 2
+      },
+      {
+        "name": "경기",
+        "pct": 0.08,
+        "dec": 2
+      },
+      {
+        "name": "인천",
+        "pct": -0.01,
+        "dec": 2
+      }
+    ]
+  },
+  "weeklyMap": {
+    "title": "주간변동률 지도",
+    "source": "한국부동산원 주간 아파트가격 동향",
+    "baseDate": "2026-12-21",
+    "asOfText": "2026년 12월 21일 주 · %",
+    "values": {
+      "종로구": 0.02,
+      "중구": -0.01,
+      "용산구": -0.09,
+      "성동구": -0.1,
+      "광진구": -0.07,
+      "동대문구": 0.06,
+      "중랑구": 0.05,
+      "성북구": 0.07,
+      "강북구": 0.06,
+      "도봉구": 0.12,
+      "노원구": 0.06,
+      "은평구": 0.02,
+      "서대문구": 0.04,
+      "마포구": -0.05,
+      "양천구": -0.01,
+      "강서구": 0.01,
+      "구로구": 0.05,
+      "금천구": 0.05,
+      "영등포구": -0.04,
+      "동작구": -0.14,
+      "관악구": 0.0,
+      "서초구": -0.31,
+      "강남구": -0.46,
+      "송파구": -0.73,
+      "강동구": -0.15,
+      "고양시일산동구": -0.12,
+      "고양시일산서구": 0.0,
+      "김포시": -0.02,
+      "인천검단구": 0.09,
+      "인천서해구": -0.01,
+      "인천연수구": 0.02,
+      "부천시원미구": 0.15,
+      "광명시": 0.02,
+      "안양시동안구": 0.2,
+      "과천시": -0.1,
+      "성남시수정구": -0.03,
+      "성남시중원구": 0.11,
+      "성남시분당구": 0.0,
+      "하남시": 0.07,
+      "용인시수지구": 0.17,
+      "수원시영통구": 0.1,
+      "화성시": 0.27,
+      "세종시": 0.03
+    }
+  },
+  "notes": [
+    "실거래가는 계약 후 30일 신고 시차가 있어 직전 달(2026년 11월) 누적 거래와 주간 지수 기준으로 표시합니다. 11월 거래는 12/31 현재까지 신고분이 반영된 집계 중 수치이고, 12월 거래도 집계 중(12/31 현재 2,419건 · 신고가 589건 · 하락 56건)입니다.",
+    "호가·매물 수치는 네이버 부동산·아실 공개 자료를 매일 오전 갱신합니다."
+  ],
+  "sources": [
+    {
+      "name": "아실 매물량",
+      "url": "https://www.houseprice-outlook.app/data/listings"
+    },
+    {
+      "name": "네이버 부동산 대장 단지 호가",
+      "url": "https://www.houseprice-outlook.app/data/asking"
+    },
+    {
+      "name": "국토부 실거래 신고가·하락 거래",
+      "url": "https://www.houseprice-outlook.app/data/newhigh"
+    },
+    {
+      "name": "한국부동산원 R-ONE 주간 지수",
+      "url": "https://realestateticker.kr/kr"
+    }
+  ]
+}

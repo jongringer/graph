@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF6EE">
+<meta name="description" content="부동산 시장 지수 4종(서울 매매수급·전세가격·경매건수·일별 매물)과 금융자산 위험·주의 감시 지수 8종을 그래프와 쉬운 설명으로 모은 공개 페이지">
+<title>📊 주요지수 그래프</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📊%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<div class="app">
+    <section class="view major on" data-view="major">
+      <div class="mj-head">
+        <span class="mj-pill">📊 주요지수 그래프</span>
+        <h2 class="mj-title">📊 주요지수 그래프</h2>
+        <p class="mj-sub">부동산 시장 지수와 금융자산 위험·주의 지수를 그래프와 쉬운 설명으로 모았어요</p>
+      </div>
+      <div class="mj-tabs" id="mjTabs" role="tablist" aria-label="주요지수 분류">
+        <button type="button" role="tab" class="on" data-mjtab="re" aria-selected="true">🏠 부동산</button>
+        <button type="button" role="tab" data-mjtab="fin" aria-selected="false">💰 금융자산<small>위험·주의 감시 지수</small></button>
+      </div>
+
+      <div class="mj-pane" id="mjPaneRe">
+        <div class="mj-host" id="mjHostSupply">
+                  <section class="sj-section" id="seoulSupply" aria-label="서울 아파트 매매수급지수 주간 추이와 매수 시그널">
+                    <div class="sj-wrap">
+                      <div class="sj-hero">
+                        <div class="sp-pills" aria-label="매매수급지수 상태 요약">
+                          <span class="sj-pill" id="spPillRone">R-ONE 100.8 (12.21 · 10주↓)</span>
+                          <span class="sj-pill sp-kb" id="spPillKb">KB 40.2 (중립)</span>
+                          <span class="sj-pill sp-cond" id="spPillCond">본격 하락 조건 (R-ONE≤95 &amp; KB≤30): 미충족</span>
+                        </div>
+                        <h3 class="sj-h">📊 서울 아파트 매매수급지수 <span class="sj-h-sub">(주간 · R-ONE)</span></h3>
+                        <p class="sj-sub" id="spSub">한국부동산원 R-ONE 주간아파트동향 「매매수급동향」 · 서울 · 2020-12-28~2026-12-21 · 100 = 수급 균형</p>
+                      </div>
+
+                      <div class="sj-chart-card">
+                        <div class="sj-chart-leg sp-leg" id="spLeg">
+                          <span class="lg line"><i style="background:#1B365D"></i>R-ONE 매매수급 (좌축)</span>
+                          <span class="lg line kb"><i style="background:#1D6FD6"></i>KB 매수우위 (우축)</span>
+                          <span class="lg sp-lg eq"><i></i>100 균형</span>
+                          <span class="lg sp-lg edge"><i></i>95 경계</span>
+                          <span class="lg sp-lg kbb"><i></i>KB 20·30 경계</span>
+                          <span class="lg sp-lg up"><i></i>매수 우위</span>
+                          <span class="lg sp-lg dn"><i></i>매도 우위</span>
+                        </div>
+                        <div class="sp-ctrl" id="spCtrl">
+                          <div class="sp-tog" role="group" aria-label="그래프 표시 전환">
+                            <button type="button" class="on" data-sp-eye="rone" aria-pressed="true">R-ONE</button>
+                            <button type="button" class="on" data-sp-eye="kb" aria-pressed="true">KB</button>
+                          </div>
+                          <span class="sp-zinfo" id="spZInfo">전체 기간</span>
+                          <div class="sp-zoom" role="group" aria-label="그래프 확대·축소">
+                            <button type="button" id="spZoomOut" aria-label="그래프 축소">−</button>
+                            <button type="button" id="spZoomIn" aria-label="그래프 확대">＋</button>
+                            <button type="button" id="spZoomReset" class="on" aria-label="전체 기간 보기">전체</button>
+                          </div>
+                        </div>
+                        <div class="sj-chart-box" id="spBox">
+                          <svg id="spSvg" role="img" aria-label="서울 아파트 매매수급지수(R-ONE)와 KB 매수우위지수 주간 이중축 추이 그래프 2020-12-28~2026-12-21"></svg>
+                          <div class="sj-tip" id="spTip" hidden></div>
+                        </div>
+                        <div class="sj-chart-note" id="spNote"></div>
+                      </div>
+
+                      <div class="sj-sectitle"><h4>핵심 시점</h4><span id="spMarkMeta">R-ONE 실측</span></div>
+                      <div class="sj-quad" id="spQuad" aria-label="매매수급지수 핵심 지표 4개">
+                        <article class="sj-qcard o">
+                          <div class="sj-qhead o"><span class="ic" aria-hidden="true">🔻</span><b>저점</b></div>
+                          <div class="sj-qbody"><div class="ival" id="spQLow">—</div><div class="idesc" id="spQLowDesc">불러오는 중…</div></div>
+                        </article>
+                        <article class="sj-qcard b">
+                          <div class="sj-qhead b"><span class="ic" aria-hidden="true">🔺</span><b>고점</b></div>
+                          <div class="sj-qbody"><div class="ival" id="spQHigh">—</div><div class="idesc" id="spQHighDesc">불러오는 중…</div></div>
+                        </article>
+                        <article class="sj-qcard g">
+                          <div class="sj-qhead g"><span class="ic" aria-hidden="true">📉</span><b>100 이탈</b></div>
+                          <div class="sj-qbody"><div class="ival" id="spQExit">—</div><div class="idesc" id="spQExitDesc">불러오는 중…</div></div>
+                        </article>
+                        <article class="sj-qcard p">
+                          <div class="sj-qhead p"><span class="ic" aria-hidden="true">📍</span><b>최신</b></div>
+                          <div class="sj-qbody"><div class="ival" id="spQLatest">—</div><div class="idesc" id="spQLatestDesc">불러오는 중…</div></div>
+                        </article>
+                      </div>
+
+                      <div class="sj-sectitle"><h4>매매수급(R-ONE) vs 매수우위(KB)</h4><span>둘 다 100 = 균형</span></div>
+                      <div class="sp-card" id="spDiff">
+                        <div class="sp-row"><b class="tag rone">R-ONE</b><p><b>매매수급지수</b> · 한국부동산원 주간 조사, 0~200. 100이 수급 균형이고 <b>60~120</b> 범위에서 움직이며 시장 <b>추세 확인용</b>.</p></div>
+                        <div class="sp-row"><b class="tag kb">KB</b><p><b>매수우위지수</b> · KB부동산 주간 조사, 0~200. 100이 균형이고 현장 중개업소 체감을 빨리 반영하는 <b>선행 신호</b>로 R-ONE보다 통상 약 1개월 먼저 움직입니다.</p></div>
+                      </div>
+
+                      <div class="sj-sectitle"><h4>시그널 기준</h4><span id="spSigMeta">현재: 중립</span></div>
+                      <div class="sp-card sp-sig" id="spSig">
+                        <div class="sp-srow down" id="spSigDown">
+                          <b class="lbl">본격 하락</b><p><b>R-ONE ≤ 95</b> &amp; <b>KB ≤ 30</b></p><span class="st" id="spSigDownSt">—</span>
+                        </div>
+                        <div class="sp-srow watch" id="spSigWatch">
+                          <b class="lbl">관심</b><p><b>KB ≤ 20</b></p><span class="st" id="spSigWatchSt">—</span>
+                        </div>
+                        <div class="sp-srow buy" id="spSigBuy">
+                          <b class="lbl">매수 시그널</b><p><b>바닥 후 반등</b> <i>(R-ONE ≤ 95 구간에서 R-ONE·KB 상승 전환)</i></p><span class="st" id="spSigBuySt">—</span>
+                        </div>
+                        <p class="sp-note" id="spSigNote">※ 실제 집값 저점은 보통 6~9개월 후행합니다.</p>
+                      </div>
+
+                      <div class="sj-foot" id="spFoot"></div>
+                    </div>
+                  </section>
+        </div>
+        <div class="mj-desc"><b>💡 읽는 법</b> · KB ≤ 20 ‘관심’ · 바닥 반등 시 ‘매수 시그널’ · R-ONE ≤ 95 &amp; KB ≤ 30 ‘본격 하락’ · KB가 R-ONE보다 약 1개월 선행해요.</div>
+
+        <div class="mj-host" id="mjHostJeonse">
+          <section class="sj-section" id="seoulJeonse" aria-label="서울 주간 아파트 전세가격지수 변동률과 전세 매물 건수">
+            <div class="sj-wrap">
+              <div class="sj-hero">
+                <span class="sj-pill" id="sjBadge">기준 26/12/21</span>
+                <h3 class="sj-h">📈 서울 주간 아파트 전세가격지수 변동률 <span class="sj-h-sub">× 전세 매물 건수</span></h3>
+                <p class="sj-sub" id="sjSub">한국부동산원 R-ONE 주간 전세가격지수 전주 대비 변동률(왼쪽 축) · 전세 매물 건수(오른쪽 축) · 최근 6개월</p>
+              </div>
+
+              <div class="sj-sectitle"><h4>기간 · 보기</h4><span id="sjRangeMeta" class="sj-r">불러오는 중…</span></div>
+              <div class="sj-seg sj-range" id="sjRangeSeg" role="tablist" aria-label="두 그래프 공통 기간">
+                <button type="button" role="tab" aria-selected="false" data-sj-range="y2023">2023년~</button>
+                <button type="button" role="tab" aria-selected="false" data-sj-range="y2025">2025년~</button>
+                <button type="button" role="tab" aria-selected="false" data-sj-range="y2026">2026년</button>
+                <button type="button" role="tab" class="on" aria-selected="true" data-sj-range="6m">6개월</button>
+              </div>
+              <div class="sj-seg sj-cmp" id="sjCmpSeg" role="tablist" aria-label="변동률 비교 지역">
+                <button type="button" role="tab" class="on" aria-selected="true" data-sj-cmp="seoul">서울만</button>
+                <button type="button" role="tab" aria-selected="false" data-sj-cmp="all">서울·수도권·전국</button>
+              </div>
+
+              <div class="sj-sectitle"><h4>전세가격지수 변동률 핵심 지표</h4><span id="sjQMeta">기준 확인 중</span></div>
+              <div class="sj-quad" id="sjQuad" aria-label="전세가격지수 변동률 핵심 지표 4개">
+                <article class="sj-qcard b">
+                  <div class="sj-qhead b"><span class="ic" aria-hidden="true">📈</span><b>최신 주간 변동률</b></div>
+                  <div class="sj-qbody"><div class="ival" id="sjQLatest">—</div><div class="idesc" id="sjQLatestDesc">불러오는 중…</div></div>
+                </article>
+                <article class="sj-qcard o">
+                  <div class="sj-qhead o"><span class="ic" aria-hidden="true">🔺</span><b>기간 최고</b></div>
+                  <div class="sj-qbody"><div class="ival" id="sjQMax">—</div><div class="idesc" id="sjQMaxDesc">불러오는 중…</div></div>
+                </article>
+                <article class="sj-qcard g">
+                  <div class="sj-qhead g"><span class="ic" aria-hidden="true">🔻</span><b>기간 최저</b></div>
+                  <div class="sj-qbody"><div class="ival" id="sjQMin">—</div><div class="idesc" id="sjQMinDesc">불러오는 중…</div></div>
+                </article>
+                <article class="sj-qcard p">
+                  <div class="sj-qhead p"><span class="ic" aria-hidden="true">📊</span><b>최근 4주 평균</b></div>
+                  <div class="sj-qbody"><div class="ival" id="sjQAvg4">—</div><div class="idesc" id="sjQAvg4Desc">불러오는 중…</div></div>
+                </article>
+              </div>
+
+              <div class="sj-sectitle"><h4>전세 매물 건수 핵심 지표</h4><span id="sjLQMeta">주 평균 · 단위 건</span></div>
+              <div class="sj-quad" id="sjLQuad" aria-label="전세 매물 건수 핵심 지표 4개">
+                <article class="sj-qcard b">
+                  <div class="sj-qhead b"><span class="ic" aria-hidden="true">🏠</span><b>최신 주간 평균</b></div>
+                  <div class="sj-qbody"><div class="ival" id="sjLQLatest">—</div><div class="idesc" id="sjLQLatestDesc">불러오는 중…</div></div>
+                </article>
+                <article class="sj-qcard o">
+                  <div class="sj-qhead o"><span class="ic" aria-hidden="true">🔺</span><b>기간 최고</b></div>
+                  <div class="sj-qbody"><div class="ival" id="sjLQMax">—</div><div class="idesc" id="sjLQMaxDesc">불러오는 중…</div></div>
+                </article>
+                <article class="sj-qcard g">
+                  <div class="sj-qhead g"><span class="ic" aria-hidden="true">🔻</span><b>기간 최저</b></div>
+                  <div class="sj-qbody"><div class="ival" id="sjLQMin">—</div><div class="idesc" id="sjLQMinDesc">불러오는 중…</div></div>
+                </article>
+                <article class="sj-qcard p">
+                  <div class="sj-qhead p"><span class="ic" aria-hidden="true">📊</span><b>최근 4주 평균</b></div>
+                  <div class="sj-qbody"><div class="ival" id="sjLQAvg4">—</div><div class="idesc" id="sjLQAvg4Desc">불러오는 중…</div></div>
+                </article>
+              </div>
+
+              <div class="sj-sectitle"><h4>통합 그래프 · 좌우 이중축</h4><span id="sjChartMeta">불러오는 중…</span></div>
+              <div class="sj-chart-card">
+                <div class="sj-chart-leg dual" id="sjLeg"></div>
+                <div class="sj-chart-box" id="sjBox">
+                  <svg id="sjSvg" role="img" aria-label="서울 주간 아파트 전세가격지수 변동률과 전세 매물 건수 좌우 이중축 통합 그래프"></svg>
+                  <div class="sj-tip" id="sjTip" hidden></div>
+                </div>
+                <div class="sj-chart-note" id="sjNote"></div>
+              </div>
+              <div class="sj-sectitle"><h4>최근 10주 요약</h4><span id="sjTableMeta">최신주 위 · 단위 % · 건</span></div>
+              <div class="sj-thead" id="sjThead" aria-hidden="true">
+                <span class="c-date">주차</span><span class="c-seoul">서울</span><span class="c-diff">전주 대비</span><span class="c-list">전세 매물</span>
+              </div>
+              <div class="sj-list" id="sjTable"><div class="sj-loading">불러오는 중…</div></div>
+              <button class="sj-more" id="sjMore" type="button" aria-expanded="false" hidden>전체 기간 펼치기 ▾</button>
+
+              <div class="sj-foot" id="sjFoot"></div>
+            </div>
+          </section>
+        </div>
+        <div class="mj-desc"><b>💡 읽는 법</b> · 전세 매물이 마르고 변동률이 오르면 매매 하방 경직·반등 압력으로 작용하고, 매물이 급증하고 변동률이 둔화하면 숨 고르기 신호예요.</div>
+
+        <div class="mj-host" id="mjHostAuction">
+                <section class="apt-chart" id="aptChartCard" aria-label="수도권 아파트 경매 진행건수와 금리 추이">
+                  <div class="apc-head">
+                    <div class="apc-title">
+                      <b>경매 진행건수 · 기준금리 · 예상대출금리</b>
+                      <span id="apcSub">월 평균 추이 반영 (건수·금리 연동) · 매주 월요일 갱신</span>
+                    </div>
+                    <div class="apc-btns">
+                      <button class="apc-zoom" id="apcZoom" type="button">전체</button>
+                    </div>
+                  </div>
+                  <div class="apc-kpis" id="apcKpis"></div>
+                  <div class="apc-body">
+                    <div class="apc-scroll" id="apcScroll">
+                      <div class="apc-canvas" id="apcCanvas"></div>
+                    </div>
+                    <div class="apc-tip" id="apcTip" hidden></div>
+                  </div>
+                  <div class="apc-legend">
+                    <span class="lg count"><i></i>진행건수</span>
+                    <span class="lg avg"><i></i>장기 평균</span>
+                    <span class="lg loan"><i></i>예상대출금리</span>
+                    <span class="lg base"><i></i>기준금리</span>
+          
+                  </div>
+                  <p class="apc-foot">건수 <b>AUCT</b> · 금리 <b>한국은행 기준금리 / 주택담보 예상대출금리</b> · 2006.01~2026.12 월별 평균 흐름으로, 끝점은 매주 월요일 수집값으로 움직입니다.</p>
+                </section>
+                </div>
+        </div>
+        <div class="mj-desc"><b>💡 읽는 법</b> · 경매 물건이 급증하면 급매 압력이 커지는 선행 지표예요(최근 급증 시 매수심리 위축 동반) · 참고 배지: 기준금리 <b id="mjBaseRate">3.25%</b> · 예상대출금리 <b id="mjLoanRate">4.8%</b></div>
+
+        <div class="mj-host" id="mjHostListings">
+                    <section class="sl-wrap" id="seoulListings" aria-label="서울 일별 매물 건수 매매 전세 월세">
+                        <div class="sl-hero">
+                          <span class="sl-pill" id="slBadge">기준일 26/12/23</span>
+                          <h3 class="sl-h">📊 서울 일별 매물 건수 <span class="sl-h-sub">(매매 · 전세 · 월세)</span></h3>
+                          <p class="sl-sub" id="slSub">일별 온라인집계 매물건수 · 총매물수 = 매매 + 전세 + 월세</p>
+                        </div>
+                        <div class="sl-sectitle"><h4>핵심 지표</h4><span id="slQMeta">기준일 확인 중</span></div>
+                        <div class="sl-quad" id="slQuad" aria-label="서울 일별 매물 핵심 지표 4개">
+                          <article class="sl-qcard b">
+                            <div class="sl-qhead b"><span class="ic" aria-hidden="true">🏠</span><b>매매 매물</b></div>
+                            <div class="sl-qbody"><div class="ival em-sm" id="slSale">—</div><div class="idesc" id="slSaleDesc">불러오는 중…</div></div>
+                          </article>
+                          <article class="sl-qcard g">
+                            <div class="sl-qhead g"><span class="ic" aria-hidden="true">🔑</span><b>전세 매물</b></div>
+                            <div class="sl-qbody"><div class="ival em-sm" id="slJeonse">—</div><div class="idesc" id="slJeonseDesc">불러오는 중…</div></div>
+                          </article>
+                          <article class="sl-qcard p">
+                            <div class="sl-qhead p"><span class="ic" aria-hidden="true">📅</span><b>월세 매물</b></div>
+                            <div class="sl-qbody"><div class="ival em-sm" id="slWolse">—</div><div class="idesc" id="slWolseDesc">불러오는 중…</div></div>
+                          </article>
+                          <article class="sl-qcard o">
+                            <div class="sl-qhead o"><span class="ic" aria-hidden="true">📦</span><b>총 매물수</b></div>
+                            <div class="sl-qbody"><div class="ival dark em-sm" id="slTotal">—</div><div class="idesc" id="slTotalDesc">불러오는 중…</div></div>
+                          </article>
+                        </div>
+                        <div class="sl-sectitle"><h4>일별 매물 건수</h4><span id="slTableMeta">최신일 위 · 단위 건</span></div>
+                        <div class="sl-thead" id="slThead" aria-hidden="true">
+                          <span class="c-date">일자</span><span class="c-sale">매매</span><span class="c-jeonse">전세</span><span class="c-wolse">월세</span><span class="c-total">총매물</span>
+                        </div>
+                        <div class="sl-list" id="slTable"><div class="sl-loading">불러오는 중…</div></div>
+                        <button class="sl-more" id="slMore" type="button" aria-expanded="false" hidden>전체 기간 펼치기 ▾</button>
+                        <div class="sl-sectitle"><h4>추이 그래프</h4><span id="slChartMeta">2023년~ 불러오는 중…</span></div>
+                        <div class="sl-seg sl-unit" id="slUnitSeg" role="tablist" aria-label="집계 단위">
+                          <button type="button" role="tab" aria-selected="false" data-sl-unit="day">일별</button>
+                          <button type="button" role="tab" class="on" aria-selected="true" data-sl-unit="week">주별</button>
+                          <button type="button" role="tab" aria-selected="false" data-sl-unit="month">월별</button>
+                        </div>
+                        <div class="sl-seg sl-range" id="slRangeSeg" role="tablist" aria-label="그래프 기간">
+                          <button type="button" role="tab" aria-selected="false" data-sl-range="dec">12월~</button>
+                          <button type="button" role="tab" aria-selected="false" data-sl-range="6m">6개월</button>
+                          <button type="button" role="tab" aria-selected="false" data-sl-range="1y">1년</button>
+                          <button type="button" role="tab" class="on" aria-selected="true" data-sl-range="all">전체(23년~)</button>
+                        </div>
+                        <div class="sl-seg" id="slSeg" role="tablist" aria-label="그래프 보기">
+                          <button type="button" role="tab" class="on" aria-selected="true" data-sl-chart="stack">총매물 <i>(매매·전세·월세)</i></button>
+                          <button type="button" role="tab" aria-selected="false" data-sl-chart="sale">매매 추이 <i>(라인)</i></button>
+                        </div>
+                        <div class="sl-chart-card">
+                          <div class="sl-chart-leg" id="slChartLeg"></div>
+                          <div class="sl-chart-box" id="slChartBox">
+                            <svg id="slChartSvg" role="img" aria-label="서울 일별 매물 건수 추이 그래프"></svg>
+                            <div class="sl-tip" id="slTip" hidden></div>
+                          </div>
+                          <div class="sl-chart-note" id="slChartNote"></div>
+                        </div>
+                        <div class="sl-foot" id="slFoot"></div>
+                      </section>
+        </div>
+        <div class="mj-desc"><b>💡 읽는 법</b> · 매매 매물 적체는 상단 저항, 전세 매물 감소는 전세가 상승 압력으로 작용해요.</div>
+      </div>
+
+      <div class="mj-pane" id="mjPaneFin" hidden>
+        <div class="mj-ks" id="mjKs">
+          <div class="mj-ks-h">
+            <span class="mj-ks-t">🛡️ 킬 스위치 4종 현황</span>
+            <b class="mj-ks-n" id="mjKsN">–/4</b>
+            <span class="mj-asof" id="mjAsOf">기준 확인 중…</span>
+          </div>
+          <div class="mj-ks-rules" id="mjKsRules"></div>
+          <div class="mj-gl" id="mjGl">
+            <div class="mj-gl-h"><span class="mj-gl-t">🟢 매수 전환 그린라이트</span><b id="mjGlN">–/3</b></div>
+            <p class="mj-gl-s" id="mjGlS">미국채 10Y &lt; 4.85% · DXY &lt; 104 · FR-DE &lt; 125bp 중 2개 이상 충족이면 매수 전환 검토</p>
+          </div>
+        </div>
+        <div class="mj-fcards" id="mjCards"><div class="mj-loading">불러오는 중…</div></div>
+        <div class="mj-links">
+          <a class="mj-link" href="https://jongringer.github.io/asset-monitor/" target="_blank" rel="noopener">어셋모니터 실시간 창 열기 ↗</a>
+          <a class="mj-link ks" href="https://jongringer.github.io/asset-monitor/kill-switch.html" target="_blank" rel="noopener">킬 스위치 상세 보기 ↗</a>
+        </div>
+        <p class="mj-fin-foot">금융자산 지수의 기준값·상태 배지는 <b>asset-monitor</b> 의 킬 스위치 4종·위험·주의 기준을 그대로 가져왔어요. 값은 Yahoo Finance(지수·환율·VIX) · CNBC 국채(미 10Y · FR·DE 10Y · JP 30Y) · OKX/Binance 참고이며, 연결되지 않으면 저장해 둔 스냅샷을 기준일과 함께 보여 줍니다.</p>
+      </div>
+    </section>
+
+    <nav class="mj-links mj-foot-links" aria-label="관련 공개 페이지">
+      <a class="mj-link" href="https://jongringer.github.io/asset-monitor/" target="_blank" rel="noopener">어셋모니터 실시간 창 열기 ↗</a>
+      <a class="mj-link ks" href="https://jongringer.github.io/auction/" target="_blank" rel="noopener">아파트 경매 통계 열기 ↗</a>
+    </nav>
+    <p class="mj-fin-foot">📊 주요지수 그래프 · 부동산 지표는 한국부동산원 R-ONE · KB부동산 데이터허브 · AUCT · 아실 공개 집계를, 금융자산 지표는 공개 시세(CNBC · Yahoo Finance)와 저장 스냅샷을 바탕으로 표시합니다. 투자 판단의 참고용이며 투자 권유가 아닙니다.</p>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/graph.js?v=1"></script>
+</body>
+</html>
