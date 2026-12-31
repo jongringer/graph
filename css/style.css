@@ -785,3 +785,105 @@ a.auc-tool{display:flex;align-items:center;justify-content:center;gap:3px;paddin
 @media (max-width:359px){
   .app{padding:0 10px 24px}
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   🗺️ 주간 아파트 매매가격 변동률 지도 — 비서실 v453 「관심 아파트 → 주간 변동률」 CSS 그대로 추출 (2026-12-31)
+   ══════════════════════════════════════════════════════════════════════════ */
+/* 주간 변동률 지도 */
+#weeklyMap{max-width:780px;margin:0 auto;padding:6px 2px 20px}
+.wk-head{display:flex;flex-direction:column;gap:4px;margin:10px 2px 14px}
+.wk-head-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.wk-eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em;color:#A9852A}
+.wk-head h3{margin:0;font-size:clamp(18px,5vw,24px);letter-spacing:-.025em;color:#26241F;white-space:nowrap}
+.wk-date{font-size:12px;font-weight:700;color:#7C7362;background:#FFFDF9;border:1px solid #E8DEC8;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.wk-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wk-card{background:#fff;border:1px solid #EDE3D0;border-radius:20px;padding:18px 20px;box-shadow:0 8px 28px rgba(19,49,92,.06);display:grid;gap:2px}
+.wk-card span{font-size:14px;font-weight:700;color:#4A453C}
+.wk-card b{font-size:34px;letter-spacing:-.03em;line-height:1.1}
+.wk-card small{font-size:13px;font-weight:700}
+.wk-up{color:#D92D20}
+.wk-dn{color:#175CD3}
+.wk-mapcard{position:relative;background:linear-gradient(180deg,#FFFDF8,#FBF6EC);border:1px solid #EDE3D0;border-radius:24px;margin-top:14px;padding:18px 10px 8px;box-shadow:0 8px 28px rgba(19,49,92,.06)}
+.wk-mapcard svg{width:100%;height:auto;display:block}
+.wk-mapcard path{stroke:#fff;stroke-width:1.4;stroke-linejoin:round}
+.wk-mapcard .wk-extrude path{fill:#C8B99E;stroke:#B8A88C;stroke-width:1.6}
+.wk-mapcard .wk-extrude-mid path{fill:#DDD1BA;stroke:#CEC0A6;stroke-width:1.4}
+.wk-mapcard .wk-bevel path{stroke:rgba(255,255,255,.45);stroke-width:.7;pointer-events:none}
+.wk-name{font-size:14px;font-weight:800;fill:#2D2922;text-anchor:middle;letter-spacing:-.03em;paint-order:stroke fill;stroke:rgba(255,255,255,.92);stroke-width:3.2px}
+.wk-val{font-size:12.5px;font-weight:800;fill:#1F1C17;text-anchor:middle;letter-spacing:-.02em;paint-order:stroke fill;stroke:rgba(255,255,255,.92);stroke-width:3.2px}
+.wk-legend{display:flex;align-items:center;gap:8px;justify-content:center;font-size:12px;font-weight:700;color:#8C8577;padding:6px 0 10px}
+.wk-legend i{width:74px;height:8px;border-radius:99px;background:linear-gradient(90deg,#FDECEC,#C62828)}
+.wk-legend i.dn{background:linear-gradient(90deg,#1548A0,#EEF4FD)}
+.wk-note{text-align:center;font-size:13px;color:#8C8577;margin:12px 0 0}
+@media(max-width:520px){.wk-head h3{font-size:20px}.wk-card b{font-size:27px}.wk-name{font-size:14px}.wk-val{font-size:12.5px}}
+#weeklyMap,.wk-mapcard{
+  touch-action:pan-x pan-y pinch-zoom;overscroll-behavior:contain;
+}
+/* 서쪽 추가 지역·일산·부천상동 포함 지도 라벨 글씨 크기 균일화 (2026-12-21) */
+.wk-name-west,.wk-name-mid{font-size:14px}
+.wk-val-west,.wk-val-mid{font-size:12.5px}
+/* 주간 변동률 지도 핀치 줌 (2026-12-18) */
+.wk-zoom{position:relative;overflow:hidden;border-radius:16px;touch-action:pan-y pinch-zoom;cursor:grab;-webkit-user-select:none;user-select:none}
+.wk-zoom.zoomed{touch-action:none;overscroll-behavior:contain}
+.wk-zoom:active{cursor:grabbing}
+.wk-zoom-inner{transform-origin:0 0}
+#weeklyMap .wk-zoom svg{touch-action:pan-y pinch-zoom}
+#weeklyMap .wk-zoom.zoomed svg{touch-action:none;overscroll-behavior:contain}
+.wk-zoom-reset{position:absolute;right:10px;top:10px;z-index:2;display:none;border:1px solid #EAE0CC;background:#FFFDF9;color:#4A453C;font-size:12px;font-weight:800;border-radius:999px;padding:6px 12px;box-shadow:0 3px 8px rgba(150,130,95,.18);cursor:pointer}
+.wk-zoom.zoomed .wk-zoom-reset{display:block}
+.wk-chartcard{background:linear-gradient(180deg,#FFFDF8,#FBF6EC);border:1px solid #EDE3D0;border-radius:24px;margin-top:14px;padding:16px 14px 12px;box-shadow:0 8px 28px rgba(19,49,92,.06)}
+.wk-chart-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.wk-chart-head h4{margin:0;font-size:15px;font-weight:900;color:#20304D;letter-spacing:-.02em}
+.wk-chart-leg{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800;color:#4A453C}
+.wk-chart-leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.wk-chart-leg .s i{background:#D93B2B}
+.wk-chart-leg .c i{background:#1E4B8F}
+.wk-chart-leg .l i{background:#1D8348}
+.wk-chart-ctrl{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:10px;flex-wrap:wrap}
+.wk-chart-rng,.wk-chart-mod{display:flex;gap:4px;background:#F3EBD8;border-radius:10px;padding:3px}
+.wk-chart-ctrl button{border:0;background:transparent;color:#5D5446;font-size:11.5px;font-weight:800;padding:5px 9px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.wk-chart-ctrl button.on{background:#20304D;color:#FFFDF9;box-shadow:0 2px 6px rgba(32,48,77,.18)}
+.wk-chart-read{margin-top:8px;height:40px;font-size:12.5px;line-height:1.35;font-weight:800;color:#4A453C;display:flex;align-items:center;align-content:center;gap:2px 10px;flex-wrap:wrap;overflow:hidden;font-variant-numeric:tabular-nums}
+.wk-chart-read span{white-space:nowrap}
+.wk-chart-read .dt{color:#20304D}
+.wk-chart-read .s{color:#D93B2B}
+.wk-chart-read .c{color:#1E4B8F}
+.wk-chart-read .l{color:#166E3C}
+.wk-chart-box{position:relative;margin-top:6px;width:100%;height:230px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.wk-chart-box.zoomed{touch-action:none}
+.wk-chart-reset{position:absolute;right:42px;top:6px;z-index:2;display:none;border:1px solid #EAE0CC;background:rgba(255,253,249,.95);color:#4A453C;font-size:11px;font-weight:800;border-radius:999px;padding:4px 10px;box-shadow:0 2px 6px rgba(150,130,95,.18);cursor:pointer}
+.wk-chart-box.zoomed .wk-chart-reset{display:block}
+.wk-chart-box canvas{width:100%;height:100%;display:block}
+.wk-chart-tip{position:absolute;top:6px;z-index:4;pointer-events:none;background:#1B365D;color:#FFFDF8;border-radius:12px;padding:8px 11px;font-size:12px;font-weight:800;line-height:1.45;box-shadow:0 8px 20px rgba(19,49,92,.28);white-space:nowrap;font-variant-numeric:tabular-nums}
+.wk-chart-tip b{display:block;font-size:12.5px;color:#FFE8B0;margin-bottom:2px}
+.wk-chart-tip .s{color:#FF9C92;display:block}
+.wk-chart-tip .c{color:#9AC5FF;display:block}
+.wk-chart-tip .l{color:#7EE7A8;display:block}
+.wk-chart-sub{margin:6px 0 0;font-size:11px;color:#8A7E6A;font-weight:700}
+/* 주간 변동률: 한 손가락 세로=페이지 스크롤, 두 손가락=지도 핀치 (2026-12-18)
+   touch-action:pan-y 라서 세로 팬은 브라우저 스크롤, pinch-zoom 은 브라우저가
+   가져가지 않아 pointer 이벤트로 지도 확대를 처리한다. 당겨서 새로고침은
+   html,body overscroll-behavior-y:none 으로 계속 방지. */
+#weeklyMap .wk-head,#weeklyMap .wk-cards,#weeklyMap .wk-card,#weeklyMap .wk-legend,#weeklyMap .wk-note{
+  touch-action:pan-x pan-y pinch-zoom;
+}
+/* 주간 변동률 연도·날짜 선택 (2026-12-18) */
+.wk-controls{display:flex;align-items:center;gap:10px;margin:0 2px 10px;flex-wrap:wrap}
+.wk-year{appearance:none;-webkit-appearance:none;background:#FFFDF9;color:#20304D;border:1px solid #D8BC7E;border-radius:14px;padding:10px 34px 10px 15px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 3px 8px rgba(150,130,95,.14);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2320304D' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center}
+.wk-seg{display:flex;background:#F3ECDD;border:1px solid #E8DEC8;border-radius:14px;padding:4px;gap:3px}
+.wk-seg button{border:0;background:transparent;color:#7C7362;font-size:14.5px;font-weight:800;padding:7px 14px;border-radius:10px;cursor:pointer}
+.wk-seg button.on{background:linear-gradient(180deg,#F8E9C6,#F2DCAC);color:#20304D;font-weight:900;box-shadow:0 3px 10px rgba(160,128,70,.22),inset 0 0 0 1px #D8BC7E}
+.wk-dart{display:inline-flex;align-items:center;gap:3px;height:42px;padding:0 14px;border-radius:14px;border:1px solid #D5C294;background:linear-gradient(180deg,#FFFDF8,#FCF4DF);color:#20304D;font-size:14.5px;font-weight:900;text-decoration:none;white-space:nowrap;box-shadow:0 3px 8px rgba(150,130,95,.14);-webkit-tap-highlight-color:transparent}
+.wk-dart:active{background:#20304D;color:#FFF8E6;transform:scale(.985)}
+@media (max-width:480px){.wk-controls{flex-wrap:nowrap;gap:6px}.wk-year{font-size:13px;padding:9px 26px 9px 11px;background-position:right 9px center}.wk-seg button{font-size:12.5px;padding:7px 7px}.wk-dart{height:38px;padding:0 9px;font-size:12.5px}}
+.wk-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.wk-chips::-webkit-scrollbar{display:none}
+.wk-chip{flex:0 0 auto;border:1px solid #E8DEC8;background:#FFFDF9;color:#6B6557;font-size:14.5px;font-weight:800;padding:8px 15px;border-radius:999px;cursor:pointer;box-shadow:0 2px 5px rgba(150,130,95,.08)}
+.wk-chip.on{background:linear-gradient(180deg,#F8E9C6,#F2DCAC);border-color:#D8BC7E;color:#20304D;font-weight:900;box-shadow:0 4px 12px rgba(160,128,70,.24)}
+.wk-chip:disabled{opacity:.38;cursor:default}
+.wk-empty{text-align:center;color:#8C8577;font-weight:700;padding:36px 0}
+/* 주간 변동률 상단(제목·연도/날짜 선택·요약 카드)도 핀치 확대 (2026-12-18) */
+#weeklyMap .wk-controls,#weeklyMap .wk-year,#weeklyMap .wk-seg,#weeklyMap .wk-seg button,
+#weeklyMap .wk-chips,#weeklyMap .wk-chip,#weeklyMap .wk-empty{
+  touch-action:pan-x pan-y pinch-zoom;
+}

@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAF6EE">
-<meta name="description" content="부동산 시장 지수 4종(서울 매매수급·전세가격·경매건수·일별 매물)과 금융자산 위험·주의 감시 지수 8종을 그래프와 쉬운 설명으로 모은 공개 페이지">
+<meta name="description" content="부동산 시장 지수(서울 매매수급·전세가격·경매건수·일별 매물·주간 아파트 매매가격 변동률 지도)와 금융자산 위험·주의 감시 지수 8종을 그래프와 쉬운 설명으로 모은 공개 페이지">
 <title>📊 주요지수 그래프</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📊%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/style.css?v=2">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 <div class="app">
@@ -284,6 +284,11 @@
                       </section>
         </div>
         <div class="mj-desc"><b>💡 읽는 법</b> · 매매 매물 적체는 상단 저항, 전세 매물 감소는 전세가 상승 압력으로 작용해요.</div>
+
+        <div class="mj-host" id="mjHostWeekly">
+          <div id="weeklyMap"></div>
+        </div>
+        <div class="mj-desc" id="mjWeeklyDesc"><b>💡 읽는 법</b> · 빨강은 상승·파랑은 하락이고 색이 진할수록 변동폭이 커요 · 주차 칩을 누르면 그 주 지도로 바뀌고, <b>연간변동률</b>은 연초부터 그 주까지의 누적 변동률이에요.</div>
       </div>
 
       <div class="mj-pane" id="mjPaneFin" hidden>
@@ -315,6 +320,6 @@
     <p class="mj-fin-foot">📊 주요지수 그래프 · 부동산 지표는 한국부동산원 R-ONE · KB부동산 데이터허브 · AUCT · 아실 공개 집계를, 금융자산 지표는 공개 시세(CNBC · Yahoo Finance)와 저장 스냅샷을 바탕으로 표시합니다. 투자 판단의 참고용이며 투자 권유가 아닙니다.</p>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="js/graph.js?v=2"></script>
+<script src="js/graph.js?v=3"></script>
 </body>
 </html>
