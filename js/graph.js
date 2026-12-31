@@ -3091,6 +3091,7 @@ WEEKLY_GEO.regions = SANGDONG_EXTRA.concat(WEEKLY_GEO.regions);
   var SEJONG_EXTRA = [{"sejong": 1, "name": "세종", "key": "세종시", "d": "M186.5,836.1L199.9,841.1L197.5,849.0L191.7,851.2L187.7,856.9L193.9,857.9L193.4,861.7L199.7,870.5L197.3,877.6L205.7,877.5L211.8,884.8L227.2,882.7L225.5,885.9L229.7,892.4L238.2,894.1L239.7,899.0L235.3,900.2L241.0,909.6L234.5,910.9L229.5,907.6L225.0,911.3L221.0,911.1L220.0,923.9L207.8,936.2L198.4,935.3L191.7,938.9L182.4,938.3L177.5,942.0L175.0,937.7L168.1,936.7L164.4,932.1L157.1,929.8L159.3,922.7L154.3,917.1L155.4,911.6L146.9,908.7L149.0,906.8L145.7,903.5L150.5,899.9L147.3,892.3L154.3,890.9L152.0,888.6L160.6,878.9L154.6,878.1L153.7,873.2L151.3,874.3L139.8,868.6L137.8,864.1L141.8,862.0L139.0,854.5L141.9,850.4L139.4,847.4L143.5,842.3L142.3,837.8L140.6,836.0L134.5,838.1L129.0,831.2L144.0,822.0L158.6,824.8L175.5,835.9Z", "x": 185.0, "y": 880.0}];
 WEEKLY_GEO.regions = SEJONG_EXTRA.concat(WEEKLY_GEO.regions);
   var WEEKLY_FALLBACK = {"baseDate": "2026-12-21", "source": "한국부동산원 주간 아파트가격 동향", "seoul": -0.11, "seoulNote": "94주 상승 마감 후 4주 연속 하락중", "capital": 0.01, "capitalNote": "상승폭 축소 멈추고 0.01% 유지(전주 +0.01% → +0.01%)", "values": {"종로구": 0.02, "중구": -0.01, "용산구": -0.09, "성동구": -0.1, "광진구": -0.07, "동대문구": 0.06, "중랑구": 0.05, "성북구": 0.07, "강북구": 0.06, "도봉구": 0.12, "노원구": 0.06, "은평구": 0.02, "서대문구": 0.04, "마포구": -0.05, "양천구": -0.01, "강서구": 0.01, "구로구": 0.05, "금천구": 0.05, "영등포구": -0.04, "동작구": -0.14, "관악구": 0.0, "서초구": -0.31, "강남구": -0.46, "송파구": -0.73, "강동구": -0.15, "하남시": 0.07, "과천시": -0.1, "광명시": 0.02, "안양시동안구": 0.2, "성남시수정구": -0.03, "성남시중원구": 0.11, "성남시분당구": 0.0, "용인시수지구": 0.17, "수원시영통구": 0.1, "화성시": 0.27, "인천연수구": 0.02, "인천서해구": -0.01, "인천검단구": 0.09, "김포시": -0.02, "고양시일산동구": -0.12, "고양시일산서구": 0.0, "부천시원미구": 0.15, "세종시": 0.03}};
+  var WEEKLY_JEONSE_FALLBACK = {"baseDate":"2026-12-28","source":"한국부동산원 주간 아파트 전세가격 동향","seoul":0.0,"seoulNote":"98주 상승 마감 후 보합 전환","capital":null,"capitalNote":"전세가격지수 104.23 · 4주 전 대비 +0.2% · 1년 전 대비 +9.9%","seoulIndex":104.23,"jeonseRatio":{"seoul":51.8,"baseMonth":"2026-11"},"values":{"용인시수지구":0.11,"하남시":0.07,"의왕시":0.16,"과천시":0.24,"광명시":0.05,"안양시동안구":0.12,"성남시분당구":0.02,"성남시중원구":0.04,"성남시수정구":-0.07,"수원시영통구":0.1,"수원시팔달구":0.14,"수원시장안구":0.19,"강동구":-0.25,"송파구":-0.29,"강남구":0.22,"서초구":-0.04,"관악구":0.11,"동작구":-0.07,"영등포구":-0.09,"금천구":0.09,"구로구":0.07,"강서구":0.03,"양천구":0.01,"마포구":0.0,"서대문구":0.03,"은평구":0.0,"노원구":0.09,"도봉구":0.13,"강북구":0.13,"성북구":0.07,"중랑구":0.08,"동대문구":0.01,"광진구":0.11,"성동구":-0.07,"용산구":-0.09,"중구":0.03,"종로구":0.03},"weeks":[{"baseDate":"2026-12-28","seoul":0.0,"capital":null,"seoulIndex":104.23,"values":{"용인시수지구":0.11,"하남시":0.07,"의왕시":0.16,"과천시":0.24,"광명시":0.05,"안양시동안구":0.12,"성남시분당구":0.02,"성남시중원구":0.04,"성남시수정구":-0.07,"수원시영통구":0.1,"수원시팔달구":0.14,"수원시장안구":0.19,"강동구":-0.25,"송파구":-0.29,"강남구":0.22,"서초구":-0.04,"관악구":0.11,"동작구":-0.07,"영등포구":-0.09,"금천구":0.09,"구로구":0.07,"강서구":0.03,"양천구":0.01,"마포구":0.0,"서대문구":0.03,"은평구":0.0,"노원구":0.09,"도봉구":0.13,"강북구":0.13,"성북구":0.07,"중랑구":0.08,"동대문구":0.01,"광진구":0.11,"성동구":-0.07,"용산구":-0.09,"중구":0.03,"종로구":0.03},"seoulNote":"98주 상승 마감 후 보합 전환","capitalNote":"전세가격지수 104.23 · 4주 전 대비 +0.2% · 1년 전 대비 +9.9%","annual":{"seoul":9.88,"capital":null,"values":{"용인시수지구":9.03,"하남시":13.32,"의왕시":11.12,"과천시":-0.87,"광명시":17.68,"안양시동안구":9.56,"성남시분당구":8.17,"성남시중원구":10.68,"성남시수정구":8.97,"수원시영통구":13.48,"수원시팔달구":8.86,"수원시장안구":7.05,"강동구":9.2,"송파구":10.1,"강남구":4.0,"서초구":3.26,"관악구":10.13,"동작구":6.85,"영등포구":9.15,"금천구":12.79,"구로구":10.26,"강서구":8.75,"양천구":7.47,"마포구":9.39,"서대문구":10.2,"은평구":8.06,"노원구":16.96,"도봉구":13.87,"강북구":12.9,"성북구":17.7,"중랑구":10.23,"동대문구":11.26,"광진구":10.5,"성동구":11.54,"용산구":5.74,"중구":8.55,"종로구":9.51},"note":"1년 전 대비"}}]};
   var weeklyLoaded = false;
   /* 주차 이력 (2026-12-18): data/weekly-apt.json 의 weeks 배열에 주차별 항목을 쌓는다.
      매일 8시 갱신은 새 baseDate 항목을 weeks에 추가(같은 날짜면 교체)하고,
@@ -3104,8 +3105,9 @@ WEEKLY_GEO.regions = SEJONG_EXTRA.concat(WEEKLY_GEO.regions);
     var c = v >= 0 ? [mix(253,198),mix(238,40),mix(238,40)] : [mix(238,21),mix(244,72),mix(253,160)];
     return 'rgb(' + c.join(',') + ')';
   }
-  var WK = { data: null, year: null, mode: 'weekly', date: null, latest: null, fetching: false, at: 0 };
-  function wkNormalize(d){
+  var WK = { data: null, jdata: null, type: 'sale', year: null, mode: 'weekly', date: null, latest: null, jlatest: null, fetching: false, jfetching: false, at: 0, jat: 0, jloaded: false };
+  function wkData(){ return WK.type === 'jeonse' ? WK.jdata : WK.data; }
+  function wkNormalize(d, jtype){
     if (!d) return null;
     var weeks = Array.isArray(d.weeks) ? d.weeks.slice() : [];
     if (!weeks.length && d.baseDate && d.values) {
@@ -3115,11 +3117,12 @@ WEEKLY_GEO.regions = SEJONG_EXTRA.concat(WEEKLY_GEO.regions);
     weeks = weeks.filter(function(w){ return w && w.baseDate && w.values; })
                  .sort(function(a,b){ return a.baseDate < b.baseDate ? -1 : 1; });
     if (!weeks.length) return null;   /* 최상위 values에만 있는 지역(일산·상동 등)도 최신 주차에 합친다. */   if (d.values && d.baseDate) {     var topWeek = null;     weeks.forEach(function(w){ if (w.baseDate === d.baseDate) topWeek = w; });     if (!topWeek) topWeek = weeks[weeks.length - 1];     var merged = {};     Object.keys(topWeek.values).forEach(function(k){ merged[k] = topWeek.values[k]; });     Object.keys(d.values).forEach(function(k){ merged[k] = d.values[k]; });     weeks[weeks.indexOf(topWeek)] = Object.assign({}, topWeek, { values: merged });   }
+    if (jtype) return { source: d.source || '한국부동산원 주간 아파트 전세가격 동향', weeks: weeks, ratio: d.jeonseRatio || null, note: d.note || '' };
     /* 최신 주차 세 키 폴백(회색 방지) + 일산 합산: 각 주차 동구·서구 세대수 가중평균(세대수 없으면 단순평균), 두 값 없으면 데이터 없음 */   var latestWeek = weeks[weeks.length - 1];   if (latestWeek) {     var wkFallback = { '고양시일산동구': -0.07, '고양시일산서구': -0.07, '부천시원미구': 0.16 };     Object.keys(wkFallback).forEach(function(k){       if (latestWeek.values[k] == null) latestWeek.values[k] = wkFallback[k];       if (d.values && d.values[k] == null) d.values[k] = wkFallback[k];     });   }   weeks.forEach(function(w){     var a = w.values['고양시일산동구'], b = w.values['고양시일산서구'];     if (typeof a !== 'number' || typeof b !== 'number') { delete w.values['일산']; return; }     var h = w.households || w.세대수 || w.weights || d.households || d.세대수 || d.weights || null;     var ha = h ? h['고양시일산동구'] : null, hb = h ? h['고양시일산서구'] : null;     w.values['일산'] = (typeof ha === 'number' && typeof hb === 'number' && ha > 0 && hb > 0) ? (a * ha + b * hb) / (ha + hb) : (a + b) / 2;   });   if (latestWeek && d.values && typeof latestWeek.values['일산'] === 'number') d.values['일산'] = latestWeek.values['일산'];   return { source: d.source || '한국부동산원 주간 아파트가격 동향', weeks: weeks };
   }
   function wkYears(){
     var ys = {};
-    WK.data.weeks.forEach(function(w){ ys[w.baseDate.slice(0,4)] = 1; });
+    wkData().weeks.forEach(function(w){ ys[w.baseDate.slice(0,4)] = 1; });
     var list = Object.keys(ys).sort().reverse();
     var prev = String(parseInt(list[0],10) - 1);
     if (list.indexOf(prev) < 0) list.push(prev);
@@ -3127,15 +3130,15 @@ WEEKLY_GEO.regions = SEJONG_EXTRA.concat(WEEKLY_GEO.regions);
   }
   function wkEntry(date){
     var found = null;
-    WK.data.weeks.forEach(function(w){ if (w.baseDate === date) found = w; });
+    wkData().weeks.forEach(function(w){ if (w.baseDate === date) found = w; });
     return found;
   }
-  function wkAnnualIlsanValue(entry){ var year = entry.baseDate.slice(0, 4), list = WK.data.weeks.filter(function(w){ return w.baseDate.slice(0, 4) === year && w.baseDate <= entry.baseDate; }); if (!list.length) return null; var f = 1; for (var i = 0; i < list.length; i++) { var v = list[i].values['일산']; if (typeof v !== 'number') return null; f *= (1 + v / 100); } return (f - 1) * 100; } /* 연간 일산: 합산된 주간값 복리, 어느 주차든 두 구 값 없으면 데이터 없음 */
+  function wkAnnualIlsanValue(entry){ var year = entry.baseDate.slice(0, 4), list = wkData().weeks.filter(function(w){ return w.baseDate.slice(0, 4) === year && w.baseDate <= entry.baseDate; }); if (!list.length) return null; var f = 1; for (var i = 0; i < list.length; i++) { var v = list[i].values['일산']; if (typeof v !== 'number') return null; f *= (1 + v / 100); } return (f - 1) * 100; } /* 연간 일산: 합산된 주간값 복리, 어느 주차든 두 구 값 없으면 데이터 없음 */
     function wkAnnual(entry){ if (entry.annual && entry.annual.values) {
       return { seoul: entry.annual.seoul, capital: entry.annual.capital,
                values: (function(){ var out = {}; Object.keys(entry.annual.values).forEach(function(k){ out[k] = entry.annual.values[k]; }); var iv = wkAnnualIlsanValue(entry); if (iv == null) delete out['일산']; else out['일산'] = iv; return out; })(), note: entry.annual.note || '', weeks: 0 };
     }
-    var year = entry.baseDate.slice(0,4), list = WK.data.weeks.filter(function(w){
+    var year = entry.baseDate.slice(0,4), list = wkData().weeks.filter(function(w){
       return w.baseDate.slice(0,4) === year && w.baseDate <= entry.baseDate;
     });
     function comp(get){
@@ -3156,17 +3159,19 @@ WEEKLY_GEO.regions = SEJONG_EXTRA.concat(WEEKLY_GEO.regions);
                : ('연초 대비 ' + list.length + '주 누적') };
   }
   function wkChipDates(year){
-    var inYear = WK.data.weeks.filter(function(w){ return w.baseDate.slice(0,4) === year; });
+    var inYear = wkData().weeks.filter(function(w){ return w.baseDate.slice(0,4) === year; });
     if (!inYear.length) return [];
     return inYear.map(function(w){ return w.baseDate; });
   }
   function weeklyRender(){
-    var el = $('#weeklyMap'); if (!el || !WK.data) return;
+    var el = $('#weeklyMap'); if (!el) return;
+    var D = wkData(); if (!D) return;
+    var isJ = WK.type === 'jeonse';
     function fmt(v){ return v == null ? '–' : (v>0?'+':'') + v.toFixed(2) + '%'; }
     function cls(v){ return v != null && v < 0 ? 'wk-dn' : 'wk-up'; }
     var years = wkYears();
     if (!WK.year || years.indexOf(WK.year) < 0) WK.year = years[0];
-    var inYear = WK.data.weeks.filter(function(w){ return w.baseDate.slice(0,4) === WK.year; });
+    var inYear = D.weeks.filter(function(w){ return w.baseDate.slice(0,4) === WK.year; });
     if (!WK.date || !wkEntry(WK.date) || WK.date.slice(0,4) !== WK.year) {
       WK.date = inYear.length ? inYear[inYear.length-1].baseDate : null;
     }
@@ -3206,10 +3211,47 @@ WEEKLY_GEO.regions = SEJONG_EXTRA.concat(WEEKLY_GEO.regions);
     var seoulNote = annual ? annual.note : (entry ? (entry.seoulNote || (entry.kind === 'monthly' ? '월간 변동률' : '')) : '');
     var capitalNote = annual ? annual.note : (entry ? (entry.capitalNote || (entry.kind === 'monthly' ? '월간 변동률' : '')) : '');
     var periodTitle = WK.mode === 'annual' ? '연간' : (entry && entry.kind === 'monthly' ? '월간' : '주간');
+    /* 전세(2026-12-31 v454): 오른쪽 카드 = 서울 전세가격지수 + 4주/1년 요약 (지수 값에서 직접 계산, 추정 없음) */
+    var rightCard;
+    if (isJ) {
+      var jIdx = entry && typeof entry.seoulIndex === 'number' ? entry.seoulIndex : null;
+      var jBits = [];
+      if (entry && jIdx != null) {
+        var pos = -1, jw = D.weeks;
+        for (var wi = 0; wi < jw.length; wi++) if (jw[wi].baseDate === entry.baseDate) { pos = wi; break; }
+        if (pos >= 4 && typeof jw[pos-4].seoulIndex === 'number') { var c4 = (jIdx / jw[pos-4].seoulIndex - 1) * 100; jBits.push('4주 ' + (c4>0?'+':'') + c4.toFixed(1) + '%'); }
+        if (pos >= 52 && typeof jw[pos-52].seoulIndex === 'number') { var c52 = (jIdx / jw[pos-52].seoulIndex - 1) * 100; jBits.push('1년 ' + (c52>0?'+':'') + c52.toFixed(1) + '%'); }
+      }
+      rightCard = '<div class="wk-card"><span>서울 전세가격지수</span><b>' + (jIdx == null ? '–' : jIdx.toFixed(2)) + '</b>'
+        + (jBits.length ? '<small>' + jBits.join(' · ') + '</small>' : '') + '</div>';
+    } else {
+      rightCard = '<div class="wk-card"><span>수도권 전체</span><b class="' + cls(view.capital) + '">' + fmt(view.capital) + '</b>'
+        + (capitalNote ? '<small class="' + cls(view.capital) + '">' + capitalNote + '</small>' : '') + '</div>';
+    }
+    var chartHead = isJ
+      ? '<div class="wk-chart-head"><h4>2024~현재 서울 전세 변동률</h4><div class="wk-chart-leg"><span class="s"><i></i>서울</span></div></div>'
+      : '<div class="wk-chart-head"><h4>2006~현재 서울 · 수도권 · 대출금리</h4><div class="wk-chart-leg"><span class="s"><i></i>서울</span><span class="c"><i></i>수도권</span><span class="l"><i></i>대출금리</span></div></div>';
+    var chartRanges = isJ
+      ? '<button type="button" data-wkrng="all" class="' + (WKC.rng==='all'?'on':'') + '">전체</button>'
+        + '<button type="button" data-wkrng="1y" class="' + (WKC.rng==='1y'?'on':'') + '">1년</button>'
+      : '<button type="button" data-wkrng="all" class="' + (WKC.rng==='all'?'on':'') + '">전체</button>'
+        + '<button type="button" data-wkrng="10y" class="' + (WKC.rng==='10y'?'on':'') + '">10년</button>'
+        + '<button type="button" data-wkrng="5y" class="' + (WKC.rng==='5y'?'on':'') + '">5년</button>'
+        + '<button type="button" data-wkrng="1y" class="' + (WKC.rng==='1y'?'on':'') + '">1년</button>';
+    var chartSub = isJ
+      ? '※ 2024.01~ 주간 전세가격지수 변동률 · 두 손가락·더블탭으로 확대, 터치로 수치 확인'
+      : '※ 2006.01~2012.04는 월간 변동률, 2012.05~현재는 주간 변동률 · 두 손가락·더블탭으로 확대, 터치로 수치 확인';
+    var noteTail = isJ
+      ? ' · 매주 발표 시 갱신 확인' + (D.ratio && typeof D.ratio.seoul === 'number' ? ' · 전세가율 ' + D.ratio.seoul.toFixed(1) + '%' + (D.ratio.baseMonth ? '(' + D.ratio.baseMonth.replace('-', '.') + ')' : '') : '') + ' · 지도 도형 없는 의왕·수원 팔달·장안은 미표시'
+      : ' · 매일 오전 8시 갱신 확인' + (WEST_EXTRA_ON ? ' · 송도 연수구 · 청라 서해구 · 검단 검단구 · 일산 동·서구 평균 · 부천상동 원미구(2024.01 이전 부천시) · 세종시(2012.12~ · 송도 아래 별도 표시)' : '');
     el.innerHTML =
       '<div class="wk-head"><div class="wk-head-top"><div class="wk-eyebrow">WEEKLY · 한국부동산원</div>'
       + (entry ? '<span class="wk-date">' + (entry.kind === 'monthly' ? entry.baseDate.slice(0,7).replace('-','.') : entry.baseDate.replace(/-/g,'.')) + ' 기준</span>' : '')
-      + '</div><h3>' + periodTitle + ' 아파트 매매가격 변동률</h3></div>'
+      + '</div><h3>' + periodTitle + ' 아파트 ' + (isJ ? '전세' : '매매') + '가격 변동률</h3></div>'
+      + '<div class="wk-typerow"><div class="wk-seg wk-type" role="tablist" aria-label="매매 전세 선택">'
+      + '<button type="button" role="tab" aria-selected="' + (WK.type==='sale') + '" data-wktype="sale" class="' + (WK.type==='sale'?'on':'') + '">매매</button>'
+      + '<button type="button" role="tab" aria-selected="' + (WK.type==='jeonse') + '" data-wktype="jeonse" class="' + (WK.type==='jeonse'?'on':'') + '">전세</button>'
+      + '</div></div>'
       + '<div class="wk-controls"><select class="wk-year" id="wkYear" aria-label="연도 선택">' + yearOpts + '</select>'
       + '<div class="wk-seg" role="tablist">'
       + '<button type="button" data-wkmode="weekly" class="' + (WK.mode==='weekly'?'on':'') + '">주간변동률</button>'
@@ -3221,11 +3263,10 @@ WEEKLY_GEO.regions = SEJONG_EXTRA.concat(WEEKLY_GEO.regions);
         ? '<div class="wk-cards">'
           + '<div class="wk-card"><span>서울 전체</span><b class="' + cls(view.seoul) + '">' + fmt(view.seoul) + '</b>'
           + (seoulNote ? '<small class="' + cls(view.seoul) + '">' + seoulNote + '</small>' : '') + '</div>'
-          + '<div class="wk-card"><span>수도권 전체</span><b class="' + cls(view.capital) + '">' + fmt(view.capital) + '</b>'
-          + (capitalNote ? '<small class="' + cls(view.capital) + '">' + capitalNote + '</small>' : '') + '</div>'
+          + rightCard
           + '</div>'
           + '<div class="wk-mapcard"><div class="wk-zoom" id="wkZoom"><div class="wk-zoom-inner" id="wkZoomInner">'
-          + '<svg viewBox="0 0 ' + WEEKLY_GEO.w + ' ' + WEEKLY_GEO.h + '" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" role="img" aria-label="서울 수도권 변동률 지도">'
+          + '<svg viewBox="0 0 ' + WEEKLY_GEO.w + ' ' + WEEKLY_GEO.h + '" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" role="img" aria-label="서울 수도권 ' + (isJ ? '전세' : '매매') + ' 변동률 지도">'
           + '<defs>'
           + '<linearGradient id="wkBevelGrad" x1="0" y1="0" x2="0" y2="1">'
           + '<stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>'
@@ -3244,28 +3285,34 @@ WEEKLY_GEO.regions = SEJONG_EXTRA.concat(WEEKLY_GEO.regions);
           + '<button type="button" class="wk-zoom-reset" id="wkZoomReset">원래대로</button></div>'
           + '<div class="wk-legend"><span>+' + scale.toFixed(1) + '</span><i></i><span>0</span><i class="dn"></i><span>-' + scale.toFixed(1) + '%</span></div></div>'
           + '<div class="wk-chartcard" id="wkChartCard">'
-          + '<div class="wk-chart-head"><h4>2006~현재 서울 · 수도권 · 대출금리</h4>'
-          + '<div class="wk-chart-leg"><span class="s"><i></i>서울</span><span class="c"><i></i>수도권</span><span class="l"><i></i>대출금리</span></div></div>'
+          + chartHead
           + '<div class="wk-chart-ctrl">'
           + '<div class="wk-chart-rng">'
-          + '<button type="button" data-wkrng="all" class="' + (WKC.rng==='all'?'on':'') + '">전체</button>'
-          + '<button type="button" data-wkrng="10y" class="' + (WKC.rng==='10y'?'on':'') + '">10년</button>'
-          + '<button type="button" data-wkrng="5y" class="' + (WKC.rng==='5y'?'on':'') + '">5년</button>'
-          + '<button type="button" data-wkrng="1y" class="' + (WKC.rng==='1y'?'on':'') + '">1년</button>'
+          + chartRanges
           + '</div>'
           + '<div class="wk-chart-mod">'
           + '<button type="button" data-wkcmode="rate" class="' + (WKC.mode==='rate'?'on':'') + '">변동률 %</button>'
-          + '<button type="button" data-wkcmode="cum" class="' + (WKC.mode==='cum'?'on':'') + '">누적(06=100)</button>'
+          + '<button type="button" data-wkcmode="cum" class="' + (WKC.mode==='cum'?'on':'') + '">누적(' + (isJ ? '시작' : '06') + '=100)</button>'
           + '</div></div>'
           + '<div class="wk-chart-read" id="wkChartRead"></div>'
           + '<div class="wk-chart-box" id="wkChartBox"><canvas id="wkChartCanvas"></canvas><div class="wk-chart-tip" id="wkChartTip" hidden></div><button type="button" class="wk-chart-reset" id="wkChartReset">원래대로</button></div>'
-          + '<p class="wk-chart-sub">※ 2006.01~2012.04는 월간 변동률, 2012.05~현재는 주간 변동률 · 두 손가락·더블탭으로 확대, 터치로 수치 확인</p>'
+          + '<p class="wk-chart-sub">' + chartSub + '</p>'
           + '</div>'
-          + '<p class="wk-note">' + entry.baseDate.replace(/-/g,'.') + ' (매매) · ' + WK.data.source + ' · 매일 오전 8시 갱신 확인'
-          + (WEST_EXTRA_ON ? ' · 송도 연수구 · 청라 서해구 · 검단 검단구 · 일산 동·서구 평균 · 부천상동 원미구(2024.01 이전 부천시) · 세종시(2012.12~ · 송도 아래 별도 표시)' : '') + '</p>'
+          + '<p class="wk-note">' + entry.baseDate.replace(/-/g,'.') + ' (' + (isJ ? '전세' : '매매') + ') · ' + D.source
+          + noteTail + '</p>'
         : '<p class="wk-empty">' + WK.year + '년 데이터가 아직 없습니다.</p>');
     var ysel = $('#wkYear');
     if (ysel) ysel.addEventListener('change', function(){ WK.year = ysel.value; WK.date = null; weeklyRender(); });
+    el.querySelectorAll('[data-wktype]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var t = b.getAttribute('data-wktype');
+        if (t === WK.type) return;
+        WK.type = t; WK.year = null; WK.date = null; WK.mode = 'weekly';
+        WKC.rng = '1y'; WKC.z0 = 0; WKC.z1 = 1; WKC.hoverIdx = -1;
+        if (typeof WKZ !== 'undefined') { WKZ.s = 1; WKZ.x = 0; WKZ.y = 0; }
+        if (t === 'jeonse' && !WK.jloaded) { weeklyJeonseEnsure(); } else weeklyRender();
+      });
+    });
     el.querySelectorAll('[data-wkmode]').forEach(function(b){
       b.addEventListener('click', function(){ WK.mode = b.getAttribute('data-wkmode'); weeklyRender(); });
     });
@@ -3296,16 +3343,18 @@ WEEKLY_GEO.regions = SEJONG_EXTRA.concat(WEEKLY_GEO.regions);
     return map;
   }
   function wkChartSeries(){
-    if (!WK.data || !WK.data.weeks || !WK.data.weeks.length) return [];
-    var arr = WK.data.weeks.slice().sort(function(a,b){ return a.baseDate < b.baseDate ? -1 : 1; });
-    var loans = wkLoanMap();
+    var D = wkData();
+    if (!D || !D.weeks || !D.weeks.length) return [];
+    var isJ = WK.type === 'jeonse';
+    var arr = D.weeks.slice().sort(function(a,b){ return a.baseDate < b.baseDate ? -1 : 1; });
+    var loans = isJ ? {} : wkLoanMap();
     var sIdx = 100, cIdx = 100;
     var full = arr.map(function(w){
       var sv = typeof w.seoul === 'number' ? w.seoul : null;
-      var cv = typeof w.capital === 'number' ? w.capital : null;
+      var cv = (!isJ && typeof w.capital === 'number') ? w.capital : null;
       if (sv != null) sIdx = sIdx * (1 + sv / 100);
       if (cv != null) cIdx = cIdx * (1 + cv / 100);
-      var lv = loans[w.baseDate.slice(0, 7)];
+      var lv = isJ ? null : loans[w.baseDate.slice(0, 7)];
       return { d: w.baseDate, s: sv, c: cv, si: sIdx, ci: cIdx, l: lv != null ? lv : null };
     });
     if (WKC.rng === 'all') return full;
@@ -3469,8 +3518,8 @@ WEEKLY_GEO.regions = SEJONG_EXTRA.concat(WEEKLY_GEO.regions);
       var lvTxt = mp.l == null ? '–' : mp.l.toFixed(2) + '%';
       read.innerHTML = '<span class="dt">' + mp.d.replace(/-/g, '.') + '</span>'
         + '<span class="s">서울 ' + svTxt + '</span>'
-        + '<span class="c">수도권 ' + cvTxt + '</span>'
-        + '<span class="l">대출 ' + lvTxt + '</span>';
+        + (WK.type === 'jeonse' ? '' : '<span class="c">수도권 ' + cvTxt + '</span>')
+        + (WK.type === 'jeonse' ? '' : '<span class="l">대출 ' + lvTxt + '</span>');
     }
     var tip = $('#wkChartTip');
     if (tip) {
@@ -3480,8 +3529,8 @@ WEEKLY_GEO.regions = SEJONG_EXTRA.concat(WEEKLY_GEO.regions);
         var lvT = mp.l == null ? '–' : mp.l.toFixed(2) + '%';
         tip.innerHTML = '<b>' + mp.d.replace(/-/g, '.') + '</b>'
           + '<span class="s">서울 ' + svT + '</span>'
-          + '<span class="c">수도권 ' + cvT + '</span>'
-          + '<span class="l">대출금리 ' + lvT + '</span>';
+          + (WK.type === 'jeonse' ? '' : '<span class="c">수도권 ' + cvT + '</span>')
+          + (WK.type === 'jeonse' ? '' : '<span class="l">대출금리 ' + lvT + '</span>');
         tip.hidden = false;
         var tw = tip.offsetWidth || 128;
         var tx = mx > w / 2 ? mx - tw - 10 : mx + 10;
@@ -3666,6 +3715,60 @@ WEEKLY_GEO.regions = SEJONG_EXTRA.concat(WEEKLY_GEO.regions);
     WK.data = base; WK.latest = (base && base.weeks.length) ? base.weeks[base.weeks.length - 1].baseDate : null; WK.date = null;
     weeklyRender();
     weeklyFetch(true);
+  }
+  /* ── 전세 지도 데이터 (2026-12-31 v454): 공개 auction 우선 → 로컬 사본 → 내장 폴백 → 기기 캐시 ── */
+  var WKJ_URLS = ['https://jongringer.github.io/auction/data/weekly-jeonse.json', 'data/weekly-jeonse.json'];
+  var WKJ_KEY = 'graph_weekly_jeonse.v1';
+  function weeklyJeonseCacheRead(){
+    try {
+      var raw = JSON.parse(localStorage.getItem(WKJ_KEY) || 'null');
+      if (raw && raw.data) { var n = wkNormalize(raw.data, true); if (n && n.weeks && n.weeks.length) return n; }
+    } catch (e) {}
+    return null;
+  }
+  function weeklyJeonseCacheSave(n){
+    try { localStorage.setItem(WKJ_KEY, JSON.stringify({ at: Date.now(), data: n })); } catch (e) {}
+  }
+  function weeklyJeonseFetch(force){
+    if (WK.jfetching) return;
+    if (!force && WK.jat && Date.now() - WK.jat < 5 * 60000) return;
+    WK.jfetching = true;
+    var i = 0;
+    function next(){
+      if (i >= WKJ_URLS.length) { WK.jfetching = false; return; }
+      var u = WKJ_URLS[i++];
+      fetch(u + (u.indexOf('?') < 0 ? '?v=' : '&v=') + Date.now(), { cache: 'no-store' })
+        .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .then(function(d){
+          var n = wkNormalize(d, true);
+          if (!n || !n.weeks || !n.weeks.length) throw new Error('invalid');
+          WK.jfetching = false;
+          WK.jat = Date.now();
+          weeklyApplyJeonse(n);
+          weeklyJeonseCacheSave(n);
+        })
+        .catch(function(){ next(); });
+    }
+    next();
+  }
+  function weeklyApplyJeonse(n){
+    if (!n || !n.weeks || !n.weeks.length) return;
+    var prevLatest = WK.jlatest, prevDate = WK.date;
+    var newLatest = n.weeks[n.weeks.length - 1].baseDate;
+    WK.jdata = n;
+    if (newLatest && (!prevDate || !prevLatest || (newLatest > prevLatest && prevDate === prevLatest) || !wkEntry(prevDate))) {
+      if (newLatest > (prevLatest || '')) WK.date = null;
+    }
+    WK.jlatest = newLatest;
+    if (WK.type === 'jeonse') weeklyRender();
+  }
+  function weeklyJeonseEnsure(){
+    if (WK.jloaded) { weeklyJeonseFetch(false); return; }
+    WK.jloaded = true;
+    var base = weeklyJeonseCacheRead() || wkNormalize(WEEKLY_JEONSE_FALLBACK, true);
+    WK.jdata = base; WK.jlatest = (base && base.weeks.length) ? base.weeks[base.weeks.length - 1].baseDate : null;
+    weeklyRender();
+    weeklyJeonseFetch(true);
   }
 
 /* 주간 변동률 지도 핀치 줌 & 이동 (2026-12-18)
