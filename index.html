@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAF6EE">
-<meta name="description" content="금융자산 7대 매크로 구간 그래프(하이일드 스프레드·실질금리·장단기 금리차·구리/금·브렌트유·연준 순유동성·미국 부동산·가상화폐 심리)와 위험·주의 감시 지수 8종, 부동산 시장 지수를 그래프와 쉬운 설명으로 모은 공개 페이지">
+<meta name="description" content="금융시장 7대 매크로 구간 그래프(하이일드 스프레드·실질금리·장단기 금리차·구리/금·브렌트유·연준 순유동성·미국 부동산·가상화폐 심리)와 위험·주의 감시 지수 8종, 부동산 시장 지수를 그래프와 쉬운 설명으로 모은 공개 페이지">
 <title>📊 주요지수 그래프</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📊%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
 <div class="app">
@@ -15,10 +15,10 @@
       <div class="mj-head">
         <span class="mj-pill">📊 주요지수 그래프</span>
         <h2 class="mj-title">📊 주요지수 그래프</h2>
-        <p class="mj-sub">금융자산 7대 매크로 구간 그래프·위험·주의 감시 지수와 부동산 시장 지수를 그래프와 쉬운 설명으로 모았어요</p>
+        <p class="mj-sub">금융시장 7대 매크로 구간 그래프·위험·주의 감시 지수와 부동산 시장 지수를 그래프와 쉬운 설명으로 모았어요</p>
       </div>
       <div class="mj-tabs" id="mjTabs" role="tablist" aria-label="주요지수 분류">
-        <button type="button" role="tab" class="on" data-mjtab="fin" aria-selected="true">💰 금융자산<small>위험·주의 · 7대 매크로</small></button>
+        <button type="button" role="tab" class="on" data-mjtab="fin" aria-selected="true">💰 금융시장<small>위험·주의 · 7대 매크로</small></button>
         <button type="button" role="tab" data-mjtab="re" aria-selected="false">🏠 부동산</button>
       </div>
 
@@ -304,15 +304,15 @@
             <p class="mj-gl-s" id="mjGlS">미국채 10Y &lt; 4.85% · DXY &lt; 104 · FR-DE &lt; 125bp 중 2개 이상 충족이면 매수 전환 검토</p>
           </div>
         </div>
-        <div class="mj-sec-h"><span>📈 금융자산 7대 매크로 구간 그래프</span><small>FRED · Yahoo Finance · Alternative.me · CoinMarketCap 공개 실측 데이터 · 기준일 표시</small></div>
+        <div class="mj-sec-h"><span>📈 금융시장 7대 매크로 구간 그래프</span><small>FRED · Yahoo Finance · Alternative.me · CoinMarketCap 공개 실측 데이터 · 기준일 표시</small></div>
         <div id="mjMacro7"><div class="mj-loading">불러오는 중…</div></div>
-        <div class="mj-sec-h"><span>🛡️ 위험·주의 감시 지수 8종</span><small>실시간 공개 시세 · 킬 스위치 기준</small></div>
+        <div class="mj-sec-h"><span>🛡️ 위험·주의 감시 지수 8종</span><small>실시간 공개 시세 · 킬 스위치 기준 · 장기 구간 차트(전체/5년/1년/3개월)</small></div>
         <div class="mj-fcards" id="mjCards"><div class="mj-loading">불러오는 중…</div></div>
         <div class="mj-links">
           <a class="mj-link" href="https://jongringer.github.io/asset-monitor/" target="_blank" rel="noopener">어셋모니터 실시간 창 열기 ↗</a>
           <a class="mj-link ks" href="https://jongringer.github.io/asset-monitor/kill-switch.html" target="_blank" rel="noopener">킬 스위치 상세 보기 ↗</a>
         </div>
-        <p class="mj-fin-foot">금융자산 지수의 기준값·상태 배지는 <b>asset-monitor</b> 의 킬 스위치 4종·위험·주의 기준을 그대로 가져왔어요. 값은 Yahoo Finance(지수·환율·VIX) · CNBC 국채(미 10Y · FR·DE 10Y · JP 30Y) · OKX/Binance 참고이며, 연결되지 않으면 저장해 둔 스냅샷을 기준일과 함께 보여 줍니다.<br>7대 매크로 그래프는 <b>FRED</b>(HY OAS · 실질금리 DFII10 · 기대인플레 T10YIE · 장단기 금리차 T10Y2Y/T10Y3M · 브렌트 DCOILBRENTEU · 연준 순유동성 WALCL/WTREGEN/RRPONTSYD · 케이스-실러 CSUSHPINSA · 모기지 MORTGAGE30US) · <b>Yahoo Finance</b>(구리 HG=F · 금 GC=F · S&amp;P 500 · 나스닥) · <b>Alternative.me</b>(공포·탐욕) · <b>CoinMarketCap</b>(BTC 도미넌스)의 공개 실측 데이터를 <code>scripts/fetch_macro.py</code> 로 모아 <code>data/macro_7.json</code> 에 저장한 값입니다.</p>
+        <p class="mj-fin-foot">금융시장 지수의 기준값·상태 배지는 <b>asset-monitor</b> 의 킬 스위치 4종·위험·주의 기준을 그대로 가져왔어요. 값은 Yahoo Finance(지수·환율·VIX) · CNBC 국채(미 10Y · FR·DE 10Y · JP 30Y) · OKX/Binance 참고이며, 연결되지 않으면 저장해 둔 스냅샷을 기준일과 함께 보여 줍니다.<br>7대 매크로 그래프는 <b>FRED</b>(HY OAS · 실질금리 DFII10 · 기대인플레 T10YIE · 장단기 금리차 T10Y2Y/T10Y3M · 브렌트 DCOILBRENTEU · 연준 순유동성 WALCL/WTREGEN/RRPONTSYD · 케이스-실러 CSUSHPINSA · 모기지 MORTGAGE30US) · <b>Yahoo Finance</b>(구리 HG=F · 금 GC=F · S&amp;P 500 · 나스닥) · <b>Alternative.me</b>(공포·탐욕) · <b>CoinMarketCap</b>(BTC 도미넌스)의 공개 실측 데이터를 <code>scripts/fetch_macro.py</code> 로 모아 <code>data/macro_7.json</code> 에 저장한 값입니다.<br>위험·주의 감시 지수 8종의 장기 구간 차트는 <b>미 재무부</b>(미국채 10Y 일별 · 1990~) · <b>ECB</b> 월간 장기금리 + <b>Investing.com</b> 일별(FR−DE 10Y · 2008~) · <b>Investing.com</b>(JP·KR 30Y · 2012~) · <b>Yahoo Finance</b>(DXY · USD/JPY · USD/KRW · VIX · BTC)의 공개 실측 데이터를 <code>scripts/fetch_risk8.py</code> 로 모아 <code>data/risk_8_hist.json</code> 에 저장한 값입니다.</p>
       </div>
     </section>
 
@@ -320,9 +320,9 @@
       <a class="mj-link" href="https://jongringer.github.io/asset-monitor/" target="_blank" rel="noopener">어셋모니터 실시간 창 열기 ↗</a>
       <a class="mj-link ks" href="https://jongringer.github.io/auction/" target="_blank" rel="noopener">아파트 경매 통계 열기 ↗</a>
     </nav>
-    <p class="mj-fin-foot">📊 주요지수 그래프 · 부동산 지표는 한국부동산원 R-ONE · KB부동산 데이터허브 · AUCT · 아실 공개 집계를, 금융자산 지표는 공개 시세(CNBC · Yahoo Finance)와 저장 스냅샷을 바탕으로 표시합니다. 투자 판단의 참고용이며 투자 권유가 아닙니다.</p>
+    <p class="mj-fin-foot">📊 주요지수 그래프 · 부동산 지표는 한국부동산원 R-ONE · KB부동산 데이터허브 · AUCT · 아실 공개 집계를, 금융시장 지표는 공개 시세(CNBC · Yahoo Finance)와 저장 스냅샷을 바탕으로 표시합니다. 투자 판단의 참고용이며 투자 권유가 아닙니다.</p>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="js/graph.js?v=6"></script>
+<script src="js/graph.js?v=7"></script>
 </body>
 </html>

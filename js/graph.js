@@ -1,8 +1,8 @@
 /* ══════════════════════════════════════════════════════════════════════════
    📊 주요지수 그래프 — 독립 공개 페이지 스크립트
-   비서실 v453(b816ed4) 「주요지수 그래프」의 코드(부동산 4개 그래프 · 금융자산 8개 지수)를 그대로 추출
+   비서실 v453(b816ed4) 「주요지수 그래프」의 코드(부동산 4개 그래프 · 금융시장 8개 지수)를 그대로 추출
    · 🏠 부동산: #seoulSupply · #seoulJeonse · #aptChartCard · #seoulListings (원래 렌더 함수 재사용)
-   · 💰 금융자산: MJ_SNAP 스냅샷 즉시 표시 → CNBC 공개 시세로 실시간 갱신(실패 시 Yahoo 폴백, 그다음 스냅샷 유지)
+   · 💰 금융시장: MJ_SNAP 스냅샷 즉시 표시 → CNBC 공개 시세로 실시간 갱신(실패 시 Yahoo 폴백, 그다음 스냅샷 유지)
    · 사설 API 의존 없음 (공개 소스 · 공개 CORS 프록시만 사용)
    ══════════════════════════════════════════════════════════════════════════ */
 (function () {
@@ -64,7 +64,7 @@
     });
   }
 
-  /* ── 페이지 진입: 경매 데이터 → 부동산 4개 그래프 렌더 · 금융자산 스냅샷 즉시 표시 ── */
+  /* ── 페이지 진입: 경매 데이터 → 부동산 4개 그래프 렌더 · 금융시장 스냅샷 즉시 표시 ── */
   function graphEnter() {
     mjRates();
     mjTab('fin', true);
@@ -91,7 +91,7 @@
     var t = e.target; if (!t || !t.closest) return;
     if (t.closest('#apcZoom')) { e.preventDefault(); apcToggle(); return; }
   });
-  window.addEventListener('resize', function () { clearTimeout(window.__grRt); window.__grRt = setTimeout(function () { try { apcRender(); } catch (e) {} try { wkChartDraw(); } catch (e) {} try { m7RedrawAll(); } catch (e) {} }, 200); });
+  window.addEventListener('resize', function () { clearTimeout(window.__grRt); window.__grRt = setTimeout(function () { try { apcRender(); } catch (e) {} try { wkChartDraw(); } catch (e) {} try { m7RedrawAll(); } catch (e) {} try { r8RedrawAll(); } catch (e) {} }, 200); });
   window.addEventListener('load', graphEnter);
   if (document.readyState === 'complete') graphEnter();
 
@@ -2605,7 +2605,7 @@
      · 서랍 3선 메뉴 '주요지수 그래프' → view 'major'
      · 🏠 부동산: 관심 아파트·경매 화면이 쓰는 같은 DOM 노드(#seoulSupply·#seoulJeonse·#seoulListings·#aptChartCard)를
        이 화면으로 옮겨 끼워 렌더 함수를 그대로 재사용한다(majorMount / majorRestore).
-     · 💰 금융자산: asset-monitor 의 킬 스위치 4종 + 위험·주의 감시 지수 8개.
+     · 💰 금융시장: asset-monitor 의 킬 스위치 4종 + 위험·주의 감시 지수 8개.
        열자마자 MJ_SNAP(2026-12-31 07:06 KST 스냅샷)으로 채우고, 뒤에서 Yahoo spark(1y/3y) + CNBC 국채 API 로 갱신한다.
        기준값은 asset-monitor v62 (5단계: 미국채 10년물 4.85/5.00/5.20/5.40 · DXY 104.27/105.00/106.16/108.50 ·
        원/달러 1340/1360/1380/1420 · FR-DE 80/140/175bp · 달러/엔 158/162/164엔 · JP30Y 3.80/4.00/4.20% ·
@@ -2620,7 +2620,7 @@
   var MJ_Y1 = 'https://query1.finance.yahoo.com/v8/finance/spark?symbols=' + encodeURIComponent('^TNX,DX-Y.NYB,JPY=X,KRW=X,^VIX') + '&range=1y&interval=1d';
   var MJ_Y3 = 'https://query1.finance.yahoo.com/v8/finance/spark?symbols=' + encodeURIComponent('DX-Y.NYB,BTC-USD') + '&range=3y&interval=1d';
 
-  /* 금융자산 8개 — cuts 는 asset-monitor 기준값 그대로. tiers=5 → 안정·경계·주의·위험·발작 / tiers=4 → 안정·주의·위험·발작 */
+  /* 금융시장 8개 — cuts 는 asset-monitor 기준값 그대로. tiers=5 → 안정·경계·주의·위험·발작 / tiers=4 → 안정·주의·위험·발작 */
   var MJ_IDX = [
     { id: 'us10y', ic: '📜', name: '미국채 10년물', tag: 'US10Y', dec: 2, unit: '%',
       tiers: 5, cuts: [4.85, 5.00, 5.20, 5.40], names: ['안정', '경계', '주의', '위험', '발작'],
@@ -2867,6 +2867,7 @@
   }
 
   function mjFinRender() {
+    if (typeof R8 === 'undefined' || !R8) return;
     var box = $('#mjCards'); if (!box) return;
     var V = mjVals();
     var lv = {
@@ -2879,7 +2880,9 @@
       dxybtc: mjCorrLevel(V.dxy, V.r60, V.dd),
       vix: mjTier(V.vix, MJ_IDX[7].cuts)
     };
-    box.innerHTML = MJ_IDX.map(function (c) { return mjCardHtml(c, V, lv[c.id]); }).join('');
+    R8.last = { V: V, lv: lv };
+    MJ_IDX.forEach(function (c) { var st = R8.state[c.id]; if (st) st.hover = -1; });
+    box.innerHTML = MJ_IDX.map(function (c) { return r8CardHtml(c, V, lv[c.id]); }).join('');
     mjKillHtml(V);
     var asof = $('#mjAsOf');
     if (asof) {
@@ -2890,6 +2893,8 @@
         asof.textContent = '스냅샷 ' + MJ_SNAP.asOf + ' 기준';
       }
     }
+    if (!R8.data) { try { r8Ensure(); } catch (e) {} }
+    requestAnimationFrame(function () { try { r8DrawAll(); } catch (e) {} });
   }
 
   /* 실시간 갱신 (독립 공개판, 2026-12-31)
@@ -3041,7 +3046,7 @@
     var pr = $('#mjPaneRe'), pf = $('#mjPaneFin');
     if (pr) pr.hidden = tab !== 're';
     if (pf) pf.hidden = tab !== 'fin';
-    /* 페이지 공통 하단 링크는 부동산 탭에서만 — 금융자산 탭은 #mjPaneFin 안의 버튼 한 세트만 보인다 */
+    /* 페이지 공통 하단 링크는 부동산 탭에서만 — 금융시장 탭은 #mjPaneFin 안의 버튼 한 세트만 보인다 */
     var fl = document.querySelector('.mj-foot-links');
     if (fl) fl.hidden = tab === 'fin';
     if (tab === 'fin') { if (!noRender) mjFinRender(); mjFinEnsure(false); try { m7Ensure(); } catch (e) {} if (M7.data) requestAnimationFrame(function () { try { m7RedrawAll(); } catch (e) {} }); }
@@ -3938,7 +3943,7 @@ WEEKLY_GEO.regions = SEJONG_EXTRA.concat(WEEKLY_GEO.regions);
   }
 
   /* ══════════════════════════════════════════════════════════════════════
-     💰 금융자산 「7대 매크로 구간 그래프」 (2027-01-02 추가)
+     💰 금융시장 「7대 매크로 구간 그래프」 (2027-01-02 추가)
      · 1 hy      미국 하이일드 스프레드 (HY OAS)            FRED BAMLH0A0HYM2
      · 2 real    미국 10년 실질금리(TIPS) · 기대인플레(BEI)   FRED DFII10 · T10YIE
      · 3 curve   미국 장단기 금리차 (10Y−2Y · 10Y−3M)        FRED T10Y2Y · T10Y3M
@@ -4603,8 +4608,9 @@ WEEKLY_GEO.regions = SEJONG_EXTRA.concat(WEEKLY_GEO.regions);
     h += '</div>';
     return h;
   }
+  function m7DefRange(id) { return id === 'crypto' ? '1y' : (id === 'housing' ? '5y' : 'all'); }
   function m7CardHtml(cfg) {
-    var st = M7.state[cfg.id] || (M7.state[cfg.id] = { range: 'all', alt: 0, hover: -1 });
+    var st = M7.state[cfg.id] || (M7.state[cfg.id] = { range: m7DefRange(cfg.id), alt: 0, hover: -1 });
     var calc = cfg.calc(st);
     var h = '<article class="m7-card sc-' + calc.badge.cls + '" id="m7-' + cfg.id + '">';
     h += '<div class="m7-head"><div class="m7-title"><b><span aria-hidden="true">' + cfg.ic + '</span> ' + cfg.name + '</b><small>' + cfg.tag + '</small></div>';
@@ -4623,7 +4629,7 @@ WEEKLY_GEO.regions = SEJONG_EXTRA.concat(WEEKLY_GEO.regions);
   function m7DrawCard(id) {
     var cfg = null; for (var i = 0; i < M7_CARDS.length; i++) if (M7_CARDS[i].id === id) cfg = M7_CARDS[i];
     if (!cfg || !M7.S) return;
-    var st = M7.state[id] || (M7.state[id] = { range: 'all', alt: 0, hover: -1 });
+    var st = M7.state[id] || (M7.state[id] = { range: m7DefRange(id), alt: 0, hover: -1 });
     var box = document.getElementById('m7svgbox-' + id);
     if (!box) return;
     box.innerHTML = m7Svg(cfg, st);
@@ -4726,12 +4732,549 @@ WEEKLY_GEO.regions = SEJONG_EXTRA.concat(WEEKLY_GEO.regions);
     }
   })();
 
+  /* ══════════════════════════════════════════════════════════════════════
+     🛡️ 「위험·주의 감시 지수 8종」 장기 구간 밴드 차트 (2027-01-02 업그레이드)
+     · 데이터: data/risk_8_hist.json (scripts/fetch_risk8.py 로 갱신 · 정적 JSON)
+     · 카드마다 기간 토글 전체(기본)/5년/1년/3개월 · 구간 배경 밴드 · 기준선(킬 스위치) ·
+       X/Y 눈금 · 마지막 점 강조 · 터치/마우스 툴팁(날짜·수치·구간 상태) · 💡 읽는 법 &amp; 지금 의미
+     · 실시간 CNBC/Yahoo 갱신(mjFinRender) 때도 장기 이력은 그대로 두고 최신값 배지·마지막 점만 새 값으로 바뀐다.
+     ══════════════════════════════════════════════════════════════════════ */
+  var R8 = { data: null, S: {}, meta: {}, state: {}, geo: {}, busy: 0, ro: null, last: null, fail: 0 };
+  var R8_URL = 'data/risk_8_hist.json';
+  var R8_SER = {
+    us10y: [{ key: 'us10y', name: '미국채 10년물', color: '#C94A45', axis: 'l', dec: 2, suf: '%' }],
+    dxy: [{ key: 'dxy', name: '달러 지수', color: '#1B365D', axis: 'l', dec: 2, suf: '' }],
+    frde: [{ key: 'frde', name: 'FR−DE 10Y', color: '#C94A45', axis: 'l', dec: 1, suf: 'bp' }],
+    jpy: [{ key: 'jpy', name: '달러/엔', color: '#C94A45', axis: 'l', dec: 2, suf: '엔' }],
+    krw: [{ key: 'krw', name: '원/달러', color: '#1B365D', axis: 'l', dec: 2, suf: '원' }],
+    jpkr: [{ key: 'jp30', name: '일본 30년물', color: '#1B365D', axis: 'l', dec: 3, suf: '%' },
+      { key: 'jpkr', name: 'JP−KR 금리차', color: '#D9A441', axis: 'r', dec: 1, suf: 'bp', signed: true }],
+    corr: [{ key: 'corr', name: '60일 롤링 r', color: '#8B5CD6', axis: 'l', dec: 3, suf: '' }],
+    vix: [{ key: 'vix', name: 'VIX', color: '#D97A3A', axis: 'l', dec: 2, suf: '' }]
+  };
+  /* 구간 배경 밴드 — MJ_IDX 의 상태 기준값(cuts)과 같은 경계. cls 는 M7_BG/M7_TX 색 키. */
+  var R8_CFG = {
+    us10y: { h: 202, padL: 36, padR: 12, dual: false,
+      bands: [{ lo: null, hi: 4.85, name: '안정', cls: 'calm' }, { lo: 4.85, hi: 5.00, name: '경계', cls: 'warn' },
+        { lo: 5.00, hi: 5.20, name: '주의', cls: 'caut' }, { lo: 5.20, hi: 5.40, name: '위험', cls: 'risk' }, { lo: 5.40, hi: null, name: '발작', cls: 'panic' }],
+      refs: [{ v: 5.20, label: '킬① 5.20', color: '#C62828' }],
+      tf: function (v) { return (+v.toFixed(2)) + '%'; } },
+    dxy: { h: 202, padL: 36, padR: 12, dual: false,
+      bands: [{ lo: null, hi: 104.27, name: '안정', cls: 'calm' }, { lo: 104.27, hi: 105.00, name: '경계', cls: 'warn' },
+        { lo: 105.00, hi: 106.16, name: '주의', cls: 'caut' }, { lo: 106.16, hi: 108.50, name: '위험', cls: 'risk' }, { lo: 108.50, hi: null, name: '발작', cls: 'panic' }],
+      refs: [{ v: 108.50, label: '킬① 108.5', color: '#C62828' }],
+      tf: function (v) { return String(Math.round(v)); } },
+    frde: { h: 202, padL: 46, padR: 12, dual: false,
+      bands: [{ lo: null, hi: 80, name: '안정', cls: 'calm' }, { lo: 80, hi: 140, name: '경계', cls: 'warn' },
+        { lo: 140, hi: 175, name: '위험', cls: 'risk' }, { lo: 175, hi: null, name: '발작', cls: 'panic' }],
+      refs: [{ v: 160, label: '킬② 160bp', color: '#C62828' }],
+      tf: function (v) { return String(Math.round(v)) + 'bp'; } },
+    jpy: { h: 202, padL: 34, padR: 12, dual: false,
+      bands: [{ lo: null, hi: 158, name: '안정', cls: 'calm' }, { lo: 158, hi: 162, name: '주의', cls: 'warn' },
+        { lo: 162, hi: 164, name: '위험', cls: 'risk' }, { lo: 164, hi: null, name: '발작', cls: 'panic' }],
+      refs: [{ v: 164, label: '킬③ 164', color: '#C62828' }],
+      tf: function (v) { return String(Math.round(v)); } },
+    krw: { h: 202, padL: 46, padR: 12, dual: false,
+      bands: [{ lo: null, hi: 1340, name: '안정', cls: 'calm' }, { lo: 1340, hi: 1360, name: '경계', cls: 'warn' },
+        { lo: 1360, hi: 1380, name: '주의', cls: 'caut' }, { lo: 1380, hi: 1420, name: '위험', cls: 'risk' }, { lo: 1420, hi: null, name: '발작', cls: 'panic' }],
+      refs: [{ v: 1380, label: '킬④ 1,380', color: '#C62828' }],
+      tf: function (v) { return Math.round(v).toLocaleString('en-US'); } },
+    jpkr: { h: 202, padL: 38, padR: 36, dual: true,
+      bands: [{ lo: null, hi: 3.80, name: '안정', cls: 'calm' }, { lo: 3.80, hi: 4.00, name: '주의', cls: 'warn' },
+        { lo: 4.00, hi: 4.20, name: '위험', cls: 'risk' }, { lo: 4.20, hi: null, name: '발작', cls: 'panic' }],
+      refs: [{ v: 25, axis: 'r', label: '킬④ +25bp', color: '#C62828' }],
+      tf: function (v) { return (+v.toFixed(2)) + '%'; },
+      tfr: function (v) { var s = String(Math.round(v)).replace('-', '−'); return (v > 0 ? '+' : '') + s; } },
+    corr: { h: 202, padL: 34, padR: 12, dual: false, zero: true,
+      bands: [{ lo: null, hi: -0.106, name: '역상관', sname: '역상관·안정', cls: 'calm' }, { lo: -0.106, hi: 0.053, name: '경계', cls: 'warn' },
+        { lo: 0.053, hi: 0.132, name: '주의', cls: 'caut' }, { lo: 0.132, hi: null, name: '위험', cls: 'risk' }],
+      refs: [],
+      tf: function (v) { return String(Math.round(v * 100) / 100).replace('-', '−'); } },
+    vix: { h: 202, padL: 30, padR: 12, dual: false,
+      bands: [{ lo: null, hi: 20, name: '안정', cls: 'calm' }, { lo: 20, hi: 30, name: '주의', cls: 'warn' },
+        { lo: 30, hi: 40, name: '위험', cls: 'risk' }, { lo: 40, hi: null, name: '발작', cls: 'panic' }],
+      refs: [],
+      tf: function (v) { return String(Math.round(v)); } }
+  };
+  var R8_CHIPS = {
+    us10y: function (V, lv) { return [
+      { cls: 'calm', text: '안정 <4.85', on: lv === 'calm' }, { cls: 'warn', text: '경계 4.85~5.00', on: lv === 'warn' },
+      { cls: 'caut', text: '주의 5.00~5.20', on: lv === 'caut' }, { cls: 'risk', text: '위험 5.20~5.40 · 킬①', on: lv === 'risk' },
+      { cls: 'panic', text: '발작 ≥5.40', on: lv === 'panic' }]; },
+    dxy: function (V, lv) { return [
+      { cls: 'calm', text: '안정 <104.27', on: lv === 'calm' }, { cls: 'warn', text: '경계 104.27~105', on: lv === 'warn' },
+      { cls: 'caut', text: '주의 105~106.16', on: lv === 'caut' }, { cls: 'risk', text: '위험 106.16~108.5', on: lv === 'risk' },
+      { cls: 'panic', text: '발작 ≥108.5 · 킬①', on: lv === 'panic' }]; },
+    frde: function (V, lv) { return [
+      { cls: 'calm', text: '안정 <80bp', on: lv === 'calm' }, { cls: 'warn', text: '경계 80~140bp', on: lv === 'warn' },
+      { cls: 'risk', text: '위험 140~175bp', on: lv === 'risk' }, { cls: 'panic', text: '발작 ≥175bp', on: lv === 'panic' },
+      { cls: 'risk', text: '킬② ≥160bp', on: V.frde != null && V.frde >= 160 }]; },
+    jpy: function (V, lv) { return [
+      { cls: 'calm', text: '안정 <158', on: lv === 'calm' }, { cls: 'warn', text: '주의 158~162', on: lv === 'warn' },
+      { cls: 'risk', text: '위험 162~164', on: lv === 'risk' }, { cls: 'panic', text: '발작 ≥164 · 킬③', on: lv === 'panic' }]; },
+    krw: function (V, lv) { return [
+      { cls: 'calm', text: '안정 <1,340', on: lv === 'calm' }, { cls: 'warn', text: '경계 1,340~1,360', on: lv === 'warn' },
+      { cls: 'caut', text: '주의 1,360~1,380', on: lv === 'caut' }, { cls: 'risk', text: '위험 1,380~1,420 · 킬④', on: lv === 'risk' },
+      { cls: 'panic', text: '발작 ≥1,420', on: lv === 'panic' }]; },
+    jpkr: function (V, lv) { return [
+      { cls: 'calm', text: 'JP 30Y 안정 <3.80', on: lv === 'calm' }, { cls: 'warn', text: '주의 3.80~4.00', on: lv === 'warn' },
+      { cls: 'risk', text: '위험 4.00~4.20', on: lv === 'risk' }, { cls: 'panic', text: '발작 ≥4.20', on: lv === 'panic' },
+      { cls: 'risk', text: '킬④ 금리차 ≥+25bp', on: V.jpkrBp != null && V.jpkrBp >= 25 }]; },
+    dxybtc: function (V, lv) { return [
+      { cls: 'calm', text: '역상관 <−0.106', on: lv === 'calm' }, { cls: 'warn', text: '경계 −0.106~+0.053', on: lv === 'warn' },
+      { cls: 'caut', text: '주의 +0.053~+0.132', on: lv === 'caut' }, { cls: 'risk', text: '위험 ≥+0.132', on: lv === 'risk' },
+      { cls: 'panic', text: '발작 DXY≥108.5·BTC≤−60%', on: lv === 'panic' }]; },
+    vix: function (V, lv) { return [
+      { cls: 'calm', text: '안정 <20', on: lv === 'calm' }, { cls: 'warn', text: '주의 20~30', on: lv === 'warn' },
+      { cls: 'risk', text: '위험 30~40', on: lv === 'risk' }, { cls: 'panic', text: '발작 ≥40', on: lv === 'panic' }]; }
+  };
+  var R8_SRC_SHORT = {
+    us10y: '미 재무부 일별 국채수익률(10Y)', dxy: 'Yahoo Finance', frde: 'ECB 월간 + Investing.com 일별',
+    jpy: 'Yahoo Finance', krw: 'Yahoo Finance', jpkr: 'Investing.com JP·KR 30Y', corr: 'Yahoo DXY·BTC', vix: 'Yahoo Finance'
+  };
+
+  function r8BandOn(cid, v) {
+    if (v == null || !isFinite(v)) return null;
+    var b = (R8_CFG[cid] && R8_CFG[cid].bands) || [];
+    for (var i = 0; i < b.length; i++) {
+      var lo = b[i].lo, hi = b[i].hi;
+      if ((lo == null || v >= lo) && (hi == null || v < hi)) return { b: b[i], idx: i };
+    }
+    return b.length ? { b: b[b.length - 1], idx: b.length - 1 } : null;
+  }
+  function r8ValTxt(def, v) {
+    if (v == null || !isFinite(v)) return '—';
+    var s = mjFmt(v, def.dec == null ? 2 : def.dec);
+    if (def.signed && v > 0) s = '+' + s;
+    return s + (def.suf || '');
+  }
+  function r8StatLine(id, m) {
+    if (!m) return '';
+    var d = m.dec > 2 ? 2 : m.dec;
+    var unit = (m.unit === 'r' || m.unit === '') ? '' : m.unit;
+    var mx = mjFmt(m.max[1], d), mn = mjFmt(m.min[1], d);
+    var pct = m.pct;
+    var pos = pct == null ? '' : (pct >= 50 ? '상위 ' + mjFmt(100 - pct, 0) + '%' : '하위 ' + mjFmt(pct, 0) + '%');
+    return '장기 통계 ' + m.start.slice(0, 4) + '~' + m.end.slice(0, 4) + ' · ' + (+m.n_full).toLocaleString('en-US') + '개 — 최고 ' + mx + unit + ' (' + m.max[0] + ') · 최저 ' + mn + unit + ' (' + m.min[0] + ')' + (pos ? ' · 현재 ' + pos + ' 수준' : '') + ' · 출처 ' + (R8_SRC_SHORT[id] || '');
+  }
+
+  function r8RangeBtns(cid, st) {
+    var h = '';
+    [['all', '전체'], ['5y', '5년'], ['1y', '1년'], ['3m', '3개월']].forEach(function (r) {
+      h += '<button type="button" data-r8range="' + r[0] + '" class="' + (st.range === r[0] ? 'on' : '') + '" aria-pressed="' + (st.range === r[0] ? 'true' : 'false') + '">' + r[1] + '</button>';
+    });
+    return '<div class="m7-seg r8-seg" role="group" aria-label="보기 기간">' + h + '</div>';
+  }
+  function r8LegendHtml(cid) {
+    var dual = !!R8_CFG[cid].dual;
+    var h = '<div class="m7-legend">';
+    R8_SER[cid].forEach(function (d) {
+      var nm = d.name + (dual ? (d.axis === 'r' ? ' (우축·bp)' : ' (좌축·%)') : '');
+      h += '<span><i style="background:' + d.color + '"></i>' + esc(nm) + '</span>';
+    });
+    if (cid === 'corr') h += '<span><i style="background:#1B365D;height:2px"></i>0 = 무상관</span>';
+    if (dual) h += '<span><i style="background:#C62828;height:2px"></i>킬④ +25bp</span>';
+    h += '</div>';
+    return h;
+  }
+
+  function r8CardHtml(cfg, V, lv) {
+    var id = cfg.id;
+    var st = R8.state[id] || (R8.state[id] = { range: 'all', hover: -1 });
+    var badge = lv ? '<span class="m7-badge ' + lv + '">' + esc(mjLvName(cfg, lv)) + '</span>' : '<span class="m7-badge na">—</span>';
+    var val = '', unit = '', chg = '', sub = '', gaugeV = null, marks = cfg.g.marks;
+    function chgSpan(txt, d) {
+      if (!txt) return '';
+      return '<span class="m7-chg ' + (d > 0 ? 'up' : (d < 0 ? 'dn' : '')) + '">' + txt + '</span>';
+    }
+    if (id === 'us10y') {
+      val = mjFmt(V.us10y, 2); unit = '%'; gaugeV = V.us10y;
+      chg = chgSpan(V.chgUs10y == null ? '' : ('전일 ' + mjSigned(V.chgUs10y, 2) + '%'), V.chgUs10y);
+      sub = cfg.sub;
+    } else if (id === 'dxy') {
+      val = mjFmt(V.dxy, 2); gaugeV = V.dxy;
+      chg = chgSpan(V.chgDxy == null ? '' : ('전일 ' + mjSigned(V.chgDxy, 2) + '%'), V.chgDxy);
+      sub = cfg.sub;
+    } else if (id === 'frde') {
+      val = mjFmt(V.frde, 1); unit = 'bp'; gaugeV = V.frde;
+      sub = '프랑스 10Y <b>' + mjFmt(V.fr, 4) + '%</b> − 독일 10Y <b>' + mjFmt(V.de, 4) + '%</b> · ' + cfg.sub;
+    } else if (id === 'jpy') {
+      val = mjFmt(V.jpy, 2); unit = '엔'; gaugeV = V.jpy;
+      chg = chgSpan(V.chgJpy == null ? '' : ('전일 ' + mjSigned(V.chgJpy, 2) + '%'), V.chgJpy);
+      sub = cfg.sub;
+    } else if (id === 'krw') {
+      val = mjFmt(V.krw, 2); unit = '원'; gaugeV = V.krw;
+      chg = chgSpan(V.chgKrw == null ? '' : ('전일 ' + mjSigned(V.chgKrw, 2) + '%'), V.chgKrw);
+      sub = cfg.sub;
+    } else if (id === 'jpkr') {
+      val = mjSigned(V.jpkrPx, 3); unit = '%p'; gaugeV = V.jp30;
+      var bpt = V.jpkrBp == null ? '—' : (mjSigned(V.jpkrBp, 1) + 'bp');
+      chg = '<span class="m7-chg ' + (V.jpkrBp >= 25 ? 'up' : '') + '">' + bpt + '</span>';
+      sub = 'JP 30Y <b>' + mjFmt(V.jp30, 3) + '%</b> − KR 30Y <b>' + mjFmt(V.kr30, 3) + '%</b> (' + esc(String(V.kr30date).slice(5).replace('-', '/')) + ' 기준) · 게이지 = 일본 30년물 금리';
+    } else if (id === 'dxybtc') {
+      val = mjSigned(V.r60, 2); unit = 'r'; gaugeV = V.r60;
+      sub = 'DXY <b>' + mjFmt(V.dxy, 2) + '</b> · BTC <b>$' + mjFmt(V.btc, 0) + '</b> (3년 고점 대비 <b>' + mjSigned(V.dd, 1) + '%</b>) · 가격 r ' + mjSigned(V.pr60, 2) + ' · ' + cfg.sub;
+    } else if (id === 'vix') {
+      val = mjFmt(V.vix, 2); gaugeV = V.vix;
+      chg = chgSpan(V.chgVix == null ? '' : ('전일 ' + mjSigned(V.chgVix, 2) + '%'), V.chgVix);
+      sub = cfg.sub;
+    }
+    var meta = R8.meta[id] || null;
+    var stat = r8StatLine(id, meta);
+    var read = '<span class="m7-rh">💡 읽는 법 &amp; 지금 의미</span>' + cfg.desc + (stat ? '<br><span class="m7-anc">' + stat + '</span>' : '');
+    var dateTxt = meta ? ('기준 ' + meta.end + (V.live ? ' · 실시간' : '')) : '';
+    var h = '<article class="m7-card r8-card sc-' + (lv || 'na') + '" id="r8-' + id + '">';
+    h += '<div class="m7-head"><div class="m7-title"><b><span aria-hidden="true">' + cfg.ic + '</span> ' + cfg.name + '</b><small>' + cfg.tag + '</small></div>' + badge + '</div>';
+    h += '<div class="m7-valrow"><b class="m7-val">' + val + (unit ? '<em>' + unit + '</em>' : '') + '</b>' + (dateTxt ? '<span class="m7-date">' + esc(dateTxt) + '</span>' : '') + chg + '</div>';
+    h += '<p class="m7-subrow">' + sub + '</p>';
+    h += '<div class="m7-gauge">' + mjGaugeHtml(id, gaugeV, cfg.g.lo, cfg.g.hi, marks, lv) + '</div>';
+    h += m7ParamsHtml(R8_CHIPS[id](V, lv));
+    h += '<div class="m7-ctrl">' + r8RangeBtns(id, st) + '</div>';
+    h += r8LegendHtml(id);
+    h += '<div class="m7-chart" id="r8chart-' + id + '" data-r8card="' + id + '"><div class="m7-svgbox" id="r8svgbox-' + id + '"></div><div class="m7-tip" id="r8tip-' + id + '" hidden></div></div>';
+    h += '<div class="m7-read">' + read + '</div>';
+    h += '</article>';
+    return h;
+  }
+
+  /* ── 데이터 준비 ── */
+  function r8Setup(j) {
+    R8.data = j; R8.meta = j.meta || {}; R8.fail = 0;
+    var S = {};
+    Object.keys(j.series || {}).forEach(function (k) {
+      var arr = j.series[k] || [], t = [], v = [];
+      for (var i = 0; i < arr.length; i++) { t.push(arr[i][0]); v.push(arr[i][1]); }
+      S[k] = { t: t, v: v };
+    });
+    R8.S = S;
+  }
+  function r8RangeCut(st, lastDay) {
+    if (st.range === '3m') return lastDay - 92;
+    if (st.range === '1y') return lastDay - 366;
+    if (st.range === '5y') return lastDay - 365 * 5 - 2;
+    return -Infinity;
+  }
+  function r8NiceAxis(lo, hi) {
+    if (!isFinite(lo) || !isFinite(hi)) { lo = 0; hi = 1; }
+    if (hi - lo < 1e-9) { var e = Math.abs(hi) * 0.02 || 1; lo -= e; hi += e; }
+    var pd = (hi - lo) * 0.06;
+    lo -= pd; hi += pd;
+    var raw = (hi - lo) / 4, mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10)), norm = raw / mag;
+    var step = (norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 2.5 ? 2.5 : norm <= 5 ? 5 : 10) * mag;
+    var mn = Math.floor(lo / step) * step, mx = Math.ceil(hi / step) * step;
+    var ticks = [], v = mn;
+    while (v <= mx + step * 1e-6) { ticks.push(Math.round(v * 1e7) / 1e7); v += step; }
+    return { min: mn, max: mx, step: step, ticks: ticks };
+  }
+  function r8LiveVal(cid, key, V) {
+    if (!V || !V.live) return null;
+    if (cid === 'us10y' && key === 'us10y') return V.us10y;
+    if (cid === 'dxy' && key === 'dxy') return V.dxy;
+    if (cid === 'frde' && key === 'frde') return V.frde;
+    if (cid === 'jpy' && key === 'jpy') return V.jpy;
+    if (cid === 'krw' && key === 'krw') return V.krw;
+    if (cid === 'vix' && key === 'vix') return V.vix;
+    if (cid === 'jpkr' && key === 'jp30') return V.jp30;
+    if (cid === 'jpkr' && key === 'jpkr') return V.jpkrBp;
+    return null;
+  }
+  function r8Series(cid, def, V) {
+    var src = (R8.S && R8.S[def.key]) || { t: [], v: [] };
+    var t = src.t.slice(), v = src.v.slice();
+    var lv = r8LiveVal(cid, def.key, V);
+    if (lv != null && isFinite(lv)) {
+      var ld = Math.floor(Date.now() / 86400000);
+      if (t.length && ld <= t[t.length - 1]) v[v.length - 1] = lv;
+      else { t.push(ld); v.push(lv); }
+    }
+    return { t: t, v: v };
+  }
+
+  /* ── SVG 차트 ── */
+  function r8Svg(cid, st, V) {
+    var cfg = R8_CFG[cid], defs = R8_SER[cid];
+    var box = document.getElementById('r8chart-' + cid);
+    var W = box ? Math.round(box.clientWidth || 0) : 0; if (!W) W = 330;
+    var H = cfg.h || 202, dual = !!cfg.dual;
+    var padL = cfg.padL || 36, padR = dual ? (cfg.padR || 40) : (cfg.padR || 12);
+    var T = 10, B = 22, pL = padL, pR = W - padR, pT = T, pB = H - B, pW = Math.max(60, pR - pL), pH = pB - pT;
+    var data = defs.map(function (def) { return { def: def, s: r8Series(cid, def, V) }; });
+    var lastDay = 0;
+    data.forEach(function (o) { var s = o.s; if (s.t.length) lastDay = Math.max(lastDay, s.t[s.t.length - 1]); });
+    if (!lastDay) return '';
+    var cut = r8RangeCut(st, lastDay);
+    var vis = data.map(function (o) {
+      var t = [], v = [];
+      for (var j = 0; j < o.s.t.length; j++) if (o.s.t[j] >= cut) { t.push(o.s.t[j]); v.push(o.s.v[j]); }
+      return { def: o.def, t: t, v: v };
+    });
+    var minDay = Infinity, maxDay = -Infinity;
+    vis.forEach(function (o) { if (o.t.length) { minDay = Math.min(minDay, o.t[0]); maxDay = Math.max(maxDay, o.t[o.t.length - 1]); } });
+    if (!isFinite(minDay)) return '';
+    var span = Math.max(1, maxDay - minDay);
+    var lmin = Infinity, lmax = -Infinity, rmin = Infinity, rmax = -Infinity;
+    vis.forEach(function (o) {
+      var a = Infinity, b = -Infinity;
+      for (var j = 0; j < o.v.length; j++) { if (o.v[j] < a) a = o.v[j]; if (o.v[j] > b) b = o.v[j]; }
+      if (!isFinite(a)) return;
+      if (o.def.axis === 'r') { if (a < rmin) rmin = a; if (b > rmax) rmax = b; }
+      else { if (a < lmin) lmin = a; if (b > lmax) lmax = b; }
+    });
+    var yl = r8NiceAxis(lmin, lmax);
+    var yr = dual ? r8NiceAxis(rmin, rmax) : null;
+    function yL(v) { return pT + (yl.max - v) / (yl.max - yl.min) * pH; }
+    function yR(v) { return pT + (yr.max - v) / (yr.max - yr.min) * pH; }
+    function yOf(def, v) { return def.axis === 'r' ? yR(v) : yL(v); }
+    function xOf(day) { return pL + (day - minDay) / span * pW; }
+    var clipId = 'r8clip-' + cid;
+    var s = '<svg class="m7-svg r8-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(cid) + ' 장기 구간 추이 그래프">';
+    s += '<defs><clipPath id="' + clipId + '"><rect x="' + pL + '" y="' + pT + '" width="' + pW + '" height="' + pH + '"/></clipPath></defs>';
+
+    /* 1) 구간 배경 밴드 (왼쪽 축 기준) */
+    var bands = cfg.bands || [], bl = [], lbl = [], k;
+    bands.forEach(function (b) {
+      var lo = b.lo == null ? yl.min : Math.max(b.lo, yl.min);
+      var hi = b.hi == null ? yl.max : Math.min(b.hi, yl.max);
+      if (hi <= lo) return;
+      var y1 = yL(hi), y2 = yL(lo);
+      if (y2 - y1 < 0.4) return;
+      s += '<rect x="' + pL + '" y="' + y1.toFixed(1) + '" width="' + pW + '" height="' + (y2 - y1).toFixed(1) + '" fill="' + (M7_BG[b.cls] || '#F5F2EA') + '"/>';
+      bl.push({ y: (y1 + y2) / 2, h: y2 - y1, b: b });
+    });
+    bands.forEach(function (b) {
+      if (b.lo == null || b.hi == null) return;
+      if (b.lo <= yl.min || b.lo >= yl.max) return;
+      var yy = yL(b.lo);
+      s += '<line x1="' + pL + '" y1="' + yy.toFixed(1) + '" x2="' + pR + '" y2="' + yy.toFixed(1) + '" stroke="#B5AC9A" stroke-width="1" stroke-dasharray="3 3" opacity=".7"/>';
+    });
+    bl.forEach(function (o) {
+      if (o.h < 9) return;
+      var tx = o.b.sname || o.b.name;
+      var fs = o.h >= 15 ? (tx.length >= 5 ? 9.5 : 10.5) : 8.5;
+      lbl.push(m7Pill(pR - 6, Math.max(pT + 10, Math.min(pB - 4, o.y + 3.5)), tx, 'end', fs, M7_TX[o.b.cls] || '#6B655B'));
+    });
+
+    /* 2) 0 기준선 (상관 r = 0 무상관) */
+    if (cfg.zero && yl.min < 0 && yl.max > 0) {
+      var y0 = yL(0);
+      s += '<line x1="' + pL + '" y1="' + y0.toFixed(1) + '" x2="' + pR + '" y2="' + y0.toFixed(1) + '" stroke="#1B365D" stroke-width="1.4" opacity=".55"/>';
+    }
+
+    /* 3) 기준선 (킬 스위치) */
+    (cfg.refs || []).forEach(function (r) {
+      var dom = r.axis === 'r' ? yr : yl; if (!dom) return;
+      if (r.v < dom.min || r.v > dom.max) return;
+      var yy = r.axis === 'r' ? yR(r.v) : yL(r.v);
+      s += '<line x1="' + pL + '" y1="' + yy.toFixed(1) + '" x2="' + pR + '" y2="' + yy.toFixed(1) + '" stroke="' + r.color + '" stroke-width="1.3" stroke-dasharray="5 3" opacity=".8"/>';
+      var ly = yy - 4.5 < pT + 12 ? yy + 11.5 : yy - 4.5;
+      if (r.axis === 'r') lbl.push(m7Pill(pR - 6, ly, r.label, 'end', 9.5, r.color));
+      else lbl.push(m7Pill(pL + 6, ly, r.label, 'start', 9.5, r.color));
+    });
+
+    /* 4) Y 눈금 */
+    yl.ticks.forEach(function (tv) {
+      var yy = yL(tv);
+      s += '<line x1="' + pL + '" y1="' + yy.toFixed(1) + '" x2="' + pR + '" y2="' + yy.toFixed(1) + '" stroke="#EFEAE0" stroke-width="1" opacity=".7"/>';
+      s += '<text x="' + (pL - 5) + '" y="' + (yy + 3.4).toFixed(1) + '" text-anchor="end" font-size="10" font-weight="700" fill="#8C8371">' + esc(cfg.tf(tv)) + '</text>';
+    });
+    if (dual && yr) {
+      yr.ticks.forEach(function (tv) {
+        var yy = yR(tv);
+        s += '<text x="' + (pR + 5) + '" y="' + (yy + 3.4).toFixed(1) + '" text-anchor="start" font-size="10" font-weight="800" fill="#A66A12">' + esc(cfg.tfr(tv)) + '</text>';
+      });
+    }
+
+    /* 5) X 눈금 */
+    var nt = W < 300 ? 3 : 4;
+    for (k = 0; k < nt; k++) {
+      var frac = (k + 0.5) / nt, tkDay = Math.round(minDay + span * frac), tx = xOf(tkDay);
+      if (tx < pL + 12 || tx > pR - 12) continue;
+      s += '<text x="' + tx.toFixed(1) + '" y="' + (pB + 15) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#8C8371">' + esc(m7XLabel(tkDay, span)) + '</text>';
+    }
+
+    /* 6) 선 · 면 · 마지막 점 */
+    s += '<g clip-path="url(#' + clipId + ')">';
+    vis.forEach(function (o, oi) {
+      if (o.t.length < 2) return;
+      var d = '', pts = [];
+      for (var j = 0; j < o.t.length; j++) {
+        var px = xOf(o.t[j]), py = yOf(o.def, o.v[j]);
+        pts.push([px, py]);
+        d += (j ? 'L' : 'M') + px.toFixed(1) + ' ' + py.toFixed(1);
+      }
+      if (vis.length === 1) {
+        s += '<path d="' + d + 'L' + pts[pts.length - 1][0].toFixed(1) + ' ' + pB + 'L' + pts[0][0].toFixed(1) + ' ' + pB + 'Z" fill="' + o.def.color + '" opacity=".08"/>';
+      }
+      s += '<path d="' + d + '" fill="none" stroke="' + o.def.color + '" stroke-width="' + (oi === 0 ? 2.2 : 1.9) + '" stroke-linejoin="round" stroke-linecap="round"/>';
+    });
+    var prim = 0, bestN = -1;
+    vis.forEach(function (o, oi) { if (o.t.length > bestN) { bestN = o.t.length; prim = oi; } });
+    /* 7) 호버 십자선 · 점 */
+    if (st.hover >= 0 && vis[prim] && st.hover < vis[prim].t.length) {
+      var hd = vis[prim].t[st.hover], hx = xOf(hd);
+      s += '<line x1="' + hx.toFixed(1) + '" y1="' + pT + '" x2="' + hx.toFixed(1) + '" y2="' + pB + '" stroke="#1B365D" stroke-width="1" stroke-dasharray="3 3" opacity=".45"/>';
+      vis.forEach(function (o) {
+        var jj = -1, best = 1e9;
+        for (var j = 0; j < o.t.length; j++) { var df = Math.abs(o.t[j] - hd); if (df < best) { best = df; jj = j; } }
+        var tol = Math.max(10, Math.min(70, (o.t.length > 1 ? span / Math.max(1, o.t.length - 1) : 1) * 1.8));
+        if (jj >= 0 && best <= tol) {
+          var px2 = xOf(o.t[jj]), py2 = yOf(o.def, o.v[jj]);
+          s += '<circle cx="' + px2.toFixed(1) + '" cy="' + py2.toFixed(1) + '" r="4" fill="' + o.def.color + '" stroke="#FFFFFF" stroke-width="1.6"/>';
+        }
+      });
+    }
+    s += '</g>';
+    for (k = 0; k < lbl.length; k++) s += lbl[k];
+    /* 8) 마지막 점(현재값) 강조 */
+    vis.forEach(function (o) {
+      if (!o.t.length) return;
+      var j = o.t.length - 1, px = xOf(o.t[j]), py = yOf(o.def, o.v[j]);
+      s += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="5.6" fill="' + o.def.color + '" opacity=".2"/>';
+      s += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="3.8" fill="' + o.def.color + '" stroke="#FFFFFF" stroke-width="1.8"/>';
+    });
+    R8.geo[cid] = { W: W, pL: pL, pR: pR, pT: pT, pB: pB, minDay: minDay, maxDay: maxDay, span: span, vis: vis, prim: prim, dual: dual, yl: yl, yr: yr };
+    s += '</svg>';
+    return s;
+  }
+
+  /* 툴팁(날짜 · 수치 · 구간 상태) */
+  function r8TipHtml(cid, st, V) {
+    var g = R8.geo[cid]; if (!g || !g.vis || !g.vis.length) return '';
+    var po = g.vis[g.prim]; if (!po || !po.t.length) return '';
+    var hi = Math.max(0, Math.min(po.t.length - 1, st.hover < 0 ? po.t.length - 1 : st.hover));
+    var hd = po.t[hi];
+    var h = '<b>' + m7EP(hd) + '</b>';
+    var leftVal = null, rightVal = null;
+    g.vis.forEach(function (o) {
+      var jj = -1, best = 1e9;
+      for (var j = 0; j < o.t.length; j++) { var df = Math.abs(o.t[j] - hd); if (df < best) { best = df; jj = j; } }
+      if (jj < 0) return;
+      var val = r8ValTxt(o.def, o.v[jj]);
+      h += '<span class="m7-tip-r"><i style="background:' + o.def.color + '"></i>' + esc(o.def.name) + ' <em>' + val + '</em>' + (o.t[jj] !== hd ? ' <small>(' + m7EP(o.t[jj]).slice(5) + ')</small>' : '') + '</span>';
+      if (o.def.axis !== 'r') leftVal = o.v[jj]; else rightVal = o.v[jj];
+    });
+    if (leftVal != null) {
+      var bo = r8BandOn(cid, leftVal);
+      if (bo) h += '<span class="m7-tip-b ' + bo.b.cls + '">' + (cid === 'jpkr' ? 'JP 30Y ' : '') + esc(bo.b.name) + '</span>';
+    }
+    if (cid === 'jpkr' && rightVal != null) {
+      h += '<span class="m7-tip-b ' + (rightVal >= 25 ? 'risk' : 'neut') + '">금리차 ' + mjSigned(rightVal, 1) + 'bp · 킬④ +25bp ' + (rightVal >= 25 ? '충족' : '미달') + '</span>';
+    }
+    return h;
+  }
+
+  /* ── 카드 그리기 ── */
+  function r8DrawCard(cid) {
+    var box = document.getElementById('r8svgbox-' + cid); if (!box) return;
+    var st = R8.state[cid] || (R8.state[cid] = { range: 'all', hover: -1 });
+    if (!R8.data || !R8.last) { box.innerHTML = '<div class="r8-none">' + (R8.fail ? '장기 이력 데이터를 불러오지 못했어요. 잠시 후 새로고침해 주세요.' : '장기 이력 불러오는 중…') + '</div>'; return; }
+    var svg = '';
+    try { svg = r8Svg(cid, st, R8.last.V); } catch (e) { svg = ''; }
+    box.innerHTML = svg || '<div class="r8-none">표시할 이력이 없어요</div>';
+    var tip = document.getElementById('r8tip-' + cid);
+    if (tip) {
+      if (st.hover >= 0) { tip.innerHTML = r8TipHtml(cid, st, R8.last.V); tip.hidden = false; }
+      else tip.hidden = true;
+    }
+  }
+  function r8DrawAll() { MJ_IDX.forEach(function (c) { try { r8DrawCard(c.id); } catch (e) {} }); }
+  function r8RedrawAll() {
+    if (!R8 || !R8.data) return;
+    MJ_IDX.forEach(function (c) { try { r8DrawCard(c.id); } catch (e) {} });
+  }
+  function r8CardRefresh(id) {
+    var cfg = null; for (var i = 0; i < MJ_IDX.length; i++) if (MJ_IDX[i].id === id) cfg = MJ_IDX[i];
+    if (!cfg || !R8.last) return;
+    var el = document.getElementById('r8-' + id); if (!el) return;
+    var wrap = document.createElement('div');
+    wrap.innerHTML = r8CardHtml(cfg, R8.last.V, R8.last.lv[id]);
+    el.parentNode.replaceChild(wrap.firstChild, el);
+    requestAnimationFrame(function () { try { r8DrawCard(id); } catch (e) {} });
+  }
+  function r8Ensure() {
+    if (R8.data || R8.busy) return;
+    R8.busy = 1;
+    withTimeout(fetch(R8_URL + '?t=' + Date.now(), { cache: 'no-store' }), 12000)
+      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(function (j) {
+        if (!j || !j.series) throw new Error('bad risk8 data');
+        R8.busy = 0; r8Setup(j);
+        try { mjFinRender(); } catch (e) {}
+      })
+      .catch(function () { R8.busy = 0; R8.fail = 1; try { r8DrawAll(); } catch (e) {} });
+  }
+
+  /* 기간 버튼 */
+  document.addEventListener('click', function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    var rb = t.closest('[data-r8range]'); if (!rb) return;
+    var card = rb.closest('#mjCards .r8-card'); if (!card) return;
+    var cid = card.id.replace(/^r8-/, ''); var st = R8.state[cid]; if (!st) return;
+    e.preventDefault();
+    st.range = rb.getAttribute('data-r8range'); st.hover = -1;
+    r8CardRefresh(cid);
+  });
+
+  /* 차트 툴팁 (터치·마우스) + 리사이즈 */
+  (function r8Events() {
+    var host = $('#mjCards'); if (!host) return;
+    var down = null, raf = 0;
+    function idxAt(cid, clientX) {
+      var g = R8.geo[cid]; if (!g || !g.vis || !g.vis.length) return -1;
+      var po = g.vis[g.prim]; if (!po || !po.t.length) return -1;
+      var boxEl = document.getElementById('r8chart-' + cid); if (!boxEl) return -1;
+      var rect = boxEl.getBoundingClientRect(); if (!rect.width) return -1;
+      var x = (clientX - rect.left) / rect.width * g.W;
+      var t = po.t, lo = 0, hi = t.length - 1;
+      if (x <= g.pL) return 0; if (x >= g.pR) return t.length - 1;
+      while (lo < hi) { var mid = (lo + hi) >> 1; var xm = g.pL + (t[mid] - g.minDay) / g.span * (g.pR - g.pL); if (xm < x) lo = mid + 1; else hi = mid; }
+      if (lo > 0) { var x0 = g.pL + (t[lo - 1] - g.minDay) / g.span * (g.pR - g.pL), x1 = g.pL + (t[lo] - g.minDay) / g.span * (g.pR - g.pL); if (Math.abs(x0 - x) < Math.abs(x1 - x)) return lo - 1; }
+      return lo;
+    }
+    function setHover(cid, i) {
+      var st = R8.state[cid]; if (!st || st.hover === i) return;
+      st.hover = i;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(function () { try { r8DrawCard(cid); } catch (e) {} });
+    }
+    host.addEventListener('pointerdown', function (e) {
+      var c = e.target.closest && e.target.closest('.m7-chart'); if (!c) return;
+      var cid = c.getAttribute('data-r8card'); if (!cid) return;
+      down = { id: e.pointerId, x: e.clientX, y: e.clientY, type: e.pointerType, card: cid };
+      if (e.pointerType === 'mouse') { var i = idxAt(cid, e.clientX); if (i >= 0) setHover(cid, i); }
+    });
+    host.addEventListener('pointermove', function (e) {
+      var c = e.target.closest && e.target.closest('.m7-chart'); if (!c) return;
+      var cid = c.getAttribute('data-r8card'); if (!cid) return;
+      if (e.pointerType !== 'mouse' || e.buttons) return;
+      var i = idxAt(cid, e.clientX);
+      if (i >= 0) setHover(cid, i);
+    });
+    host.addEventListener('pointerup', function (e) {
+      if (!down || down.id !== e.pointerId) return;
+      var moved = Math.abs(e.clientX - down.x) + Math.abs(e.clientY - down.y);
+      var tap = down.type !== 'mouse' && moved < 12, cid = down.card; down = null;
+      if (tap) { var i = idxAt(cid, e.clientX); var st = R8.state[cid]; if (i >= 0) setHover(cid, (st && st.hover === i) ? -1 : i); }
+    });
+    host.addEventListener('pointercancel', function () { down = null; });
+    host.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { MJ_IDX.forEach(function (c) { var st = R8.state[c.id]; if (st && st.hover >= 0) setHover(c.id, -1); }); } });
+    if (typeof ResizeObserver !== 'undefined') {
+      var lastW = 0;
+      R8.ro = new ResizeObserver(function () {
+        var w = Math.round(host.clientWidth || 0);
+        if (!w || w === lastW) return; lastW = w;
+        r8RedrawAll();
+      });
+      R8.ro.observe(host);
+    }
+  })();
+
   document.addEventListener('click', function (e) {
     var t = e.target; if (!t || !t.closest) return;
     var b = t.closest('#mjTabs [data-mjtab]');
     if (b) { e.preventDefault(); mjTab(b.getAttribute('data-mjtab')); return; }
   });
-  /* 주요지수 화면에 머무는 동안 1분마다 금융자산 실시간 값을 다시 받아 온다 */
+  /* 주요지수 화면에 머무는 동안 1분마다 금융시장 실시간 값을 다시 받아 온다 */
   setInterval(function () { if (currentView === 'major' && Date.now() - MJ.at > 60000) mjFinFetch(); }, 60000);
   mjFinRender();
 

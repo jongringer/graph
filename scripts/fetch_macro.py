@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-💰 주요지수 그래프 — 금융자산 「7대 매크로 구간 그래프」 데이터 수집 스크립트
+💰 주요지수 그래프 — 금융시장 「7대 매크로 구간 그래프」 데이터 수집 스크립트
 ====================================================================
 결과물: data/macro_7.json   (기본 경로: 이 스크립트의 ../data/macro_7.json)
 
@@ -627,7 +627,7 @@ def build(fetch):
 
 # ────────────────────────────────────────────────────────────── main
 def main():
-    ap = argparse.ArgumentParser(description="금융자산 7대 매크로 데이터 수집 → data/macro_7.json")
+    ap = argparse.ArgumentParser(description="금융시장 7대 매크로 데이터 수집 → data/macro_7.json")
     ap.add_argument("--from-dir", help="오프라인 시드 폴더 (fred_*.csv · yahoo_*.json · fng.json · cmc_dom.json)")
     ap.add_argument("--out", default=DEFAULT_OUT)
     args = ap.parse_args()
