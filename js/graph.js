@@ -3228,8 +3228,12 @@ WEEKLY_GEO.regions = SEJONG_EXTRA.concat(WEEKLY_GEO.regions);
       rightCard = '<div class="wk-card"><span>수도권 전체</span><b class="' + cls(view.capital) + '">' + fmt(view.capital) + '</b>'
         + (capitalNote ? '<small class="' + cls(view.capital) + '">' + capitalNote + '</small>' : '') + '</div>';
     }
+    /* 2027-01-02 v461: 전세 기본 보기 = 전세가격지수(원천 지수 수준). 제목·부제·버튼도 모드에 따라 바뀐다 */
+    var jFirst = isJ && D.weeks.length ? D.weeks[0] : null;
+    var jIdxBaseTxt = (jFirst && typeof jFirst.seoulIndex === 'number')
+      ? ' · ' + jFirst.baseDate.replace(/-/g, '.') + '=' + jFirst.seoulIndex.toFixed(2) : '';
     var chartHead = isJ
-      ? '<div class="wk-chart-head"><h4>2024~현재 서울 전세 변동률</h4><div class="wk-chart-leg"><span class="s"><i></i>서울</span></div></div>'
+      ? '<div class="wk-chart-head"><h4>' + (WKC.mode === 'cum' ? '2024~현재 서울 전세가격지수' : '2024~현재 서울 전세 변동률') + '</h4><div class="wk-chart-leg"><span class="s"><i></i>서울</span></div></div>'
       : '<div class="wk-chart-head"><h4>2006~현재 서울 · 수도권 · 대출금리</h4><div class="wk-chart-leg"><span class="s"><i></i>서울</span><span class="c"><i></i>수도권</span><span class="l"><i></i>대출금리</span></div></div>';
     var chartRanges = isJ
       ? '<button type="button" data-wkrng="all" class="' + (WKC.rng==='all'?'on':'') + '">전체</button>'
@@ -3239,7 +3243,9 @@ WEEKLY_GEO.regions = SEJONG_EXTRA.concat(WEEKLY_GEO.regions);
         + '<button type="button" data-wkrng="5y" class="' + (WKC.rng==='5y'?'on':'') + '">5년</button>'
         + '<button type="button" data-wkrng="1y" class="' + (WKC.rng==='1y'?'on':'') + '">1년</button>';
     var chartSub = isJ
-      ? '※ 2024.01~ 주간 전세가격지수 변동률 · 두 손가락·더블탭으로 확대, 터치로 수치 확인'
+      ? (WKC.mode === 'cum'
+          ? '※ 2024.01~ 주간 전세가격지수(한국부동산원' + jIdxBaseTxt + ') · ‘변동률 %’로 전주 대비 변동률 전환 · 두 손가락·더블탭으로 확대, 터치로 수치 확인'
+          : '※ 2024.01~ 주간 전세가격지수 변동률(전주 대비) · ‘가격지수’로 지수 수준 전환 · 두 손가락·더블탭으로 확대, 터치로 수치 확인')
       : '※ 2006.01~2012.04는 월간 변동률, 2012.05~현재는 주간 변동률 · 두 손가락·더블탭으로 확대, 터치로 수치 확인';
     var noteTail = isJ
       ? ' · 매주 발표 시 갱신 확인' + (D.ratio && typeof D.ratio.seoul === 'number' ? ' · 전세가율 ' + D.ratio.seoul.toFixed(1) + '%' + (D.ratio.baseMonth ? '(' + D.ratio.baseMonth.replace('-', '.') + ')' : '') : '') + ' · 지도 도형 없는 의왕·수원 팔달·장안은 미표시'
@@ -3291,8 +3297,11 @@ WEEKLY_GEO.regions = SEJONG_EXTRA.concat(WEEKLY_GEO.regions);
           + chartRanges
           + '</div>'
           + '<div class="wk-chart-mod">'
-          + '<button type="button" data-wkcmode="rate" class="' + (WKC.mode==='rate'?'on':'') + '">변동률 %</button>'
-          + '<button type="button" data-wkcmode="cum" class="' + (WKC.mode==='cum'?'on':'') + '">누적(' + (isJ ? '시작' : '06') + '=100)</button>'
+          + (isJ
+              ? '<button type="button" data-wkcmode="cum" class="' + (WKC.mode!=='rate'?'on':'') + '">가격지수</button>'
+                + '<button type="button" data-wkcmode="rate" class="' + (WKC.mode==='rate'?'on':'') + '">변동률 %</button>'
+              : '<button type="button" data-wkcmode="rate" class="' + (WKC.mode==='rate'?'on':'') + '">변동률 %</button>'
+                + '<button type="button" data-wkcmode="cum" class="' + (WKC.mode==='cum'?'on':'') + '">누적(06=100)</button>')
           + '</div></div>'
           + '<div class="wk-chart-read" id="wkChartRead"></div>'
           + '<div class="wk-chart-box" id="wkChartBox"><canvas id="wkChartCanvas"></canvas><div class="wk-chart-tip" id="wkChartTip" hidden></div><button type="button" class="wk-chart-reset" id="wkChartReset">원래대로</button></div>'
@@ -3308,7 +3317,9 @@ WEEKLY_GEO.regions = SEJONG_EXTRA.concat(WEEKLY_GEO.regions);
         var t = b.getAttribute('data-wktype');
         if (t === WK.type) return;
         WK.type = t; WK.year = null; WK.date = null; WK.mode = 'weekly';
-        WKC.rng = '1y'; WKC.z0 = 0; WKC.z1 = 1; WKC.hoverIdx = -1;
+        WKC.rng = (t === 'jeonse' ? 'all' : '1y');   /* 전세는 2024~ 전체 지수 추이를 바로 본다 */
+        WKC.mode = (t === 'jeonse' ? 'cum' : 'rate');   /* 전세 기본 보기 = 가격지수(원천 지수) */
+        WKC.z0 = 0; WKC.z1 = 1; WKC.hoverIdx = -1;
         if (typeof WKZ !== 'undefined') { WKZ.s = 1; WKZ.x = 0; WKZ.y = 0; }
         if (t === 'jeonse' && !WK.jloaded) { weeklyJeonseEnsure(); } else weeklyRender();
       });
@@ -3355,7 +3366,9 @@ WEEKLY_GEO.regions = SEJONG_EXTRA.concat(WEEKLY_GEO.regions);
       if (sv != null) sIdx = sIdx * (1 + sv / 100);
       if (cv != null) cIdx = cIdx * (1 + cv / 100);
       var lv = isJ ? null : loans[w.baseDate.slice(0, 7)];
-      return { d: w.baseDate, s: sv, c: cv, si: sIdx, ci: cIdx, l: lv != null ? lv : null };
+      /* 전세(2027-01-02 v461): 가격지수 모드에서는 변동률 복리 누적(시작=100) 대신 한국부동산원 원천 전세가격지수(seoulIndex)를 그대로 쓴다 */
+      var siV = (isJ && typeof w.seoulIndex === 'number') ? w.seoulIndex : sIdx;
+      return { d: w.baseDate, s: sv, c: cv, si: siV, ci: isJ ? null : cIdx, l: lv != null ? lv : null };
     });
     if (WKC.rng === 'all') return full;
     var lastY = +full[full.length - 1].d.slice(0, 4);
@@ -3383,7 +3396,9 @@ WEEKLY_GEO.regions = SEJONG_EXTRA.concat(WEEKLY_GEO.regions);
 
     var pad = { l: 42, r: 36, t: 12, b: 24 };
     var pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+    var isJ = WK.type === 'jeonse';
     var isCum = WKC.mode === 'cum';
+    var isJIdx = isJ && isCum;   /* 전세 가격지수 모드: 원천 전세가격지수(seoulIndex)를 그대로 그린다 */
     var vals = [], lvals = [];
     pts.forEach(function(p){
       var a = isCum ? p.si : p.s, b = isCum ? p.ci : p.c;
@@ -3394,7 +3409,13 @@ WEEKLY_GEO.regions = SEJONG_EXTRA.concat(WEEKLY_GEO.regions);
     var minV = Math.min.apply(null, vals), maxV = Math.max.apply(null, vals);
     if (!isCum) { minV = Math.min(minV, -0.2); maxV = Math.max(maxV, 0.2); }
     var span = Math.max(0.1, maxV - minV);
+    if (isJIdx) span = Math.max(span, 2);
     minV -= span * 0.08; maxV += span * 0.08;
+    var idxStep = 1;
+    if (isJIdx) {
+      var idxSpan = maxV - minV;
+      idxStep = idxSpan <= 2.5 ? 0.5 : (idxSpan <= 6 ? 1 : (idxSpan <= 14 ? 2 : (idxSpan <= 28 ? 5 : 10)));
+    }
     var rawMinL = lvals.length ? Math.min.apply(null, lvals) : 2;
     var rawMaxL = lvals.length ? Math.max.apply(null, lvals) : 8;
     var rawSpanL = Math.max(0.2, rawMaxL - rawMinL);
@@ -3408,22 +3429,32 @@ WEEKLY_GEO.regions = SEJONG_EXTRA.concat(WEEKLY_GEO.regions);
     function yOfL(v){ return pad.t + ((maxL - v) / (maxL - minL)) * ph; }
 
     var baseVal = isCum ? 100 : 0;
-    var hasBase = minV < baseVal && maxV > baseVal;
+    var hasBase = !isJIdx && minV < baseVal && maxV > baseVal;
     var yBase = hasBase ? yOf(baseVal) : null;
     g.lineWidth = 1;
     g.font = '700 10.5px sans-serif';
     g.textBaseline = 'middle';
-    for (var k = 0; k <= 4; k++) {
-      var gv = minV + ((maxV - minV) * k / 4);
+    var tickVals = [];
+    if (isJIdx) {
+      for (var tv = Math.ceil(minV / idxStep) * idxStep; tv <= maxV + 1e-9; tv += idxStep) tickVals.push(Math.round(tv * 1000) / 1000);
+    } else {
+      for (var k = 0; k <= 4; k++) tickVals.push(minV + ((maxV - minV) * k / 4));
+    }
+    tickVals.forEach(function(gv){
       var gy = yOf(gv);
       g.strokeStyle = 'rgba(138,126,106,0.16)';
       g.beginPath(); g.moveTo(pad.l, gy); g.lineTo(w - pad.r, gy); g.stroke();
       if (!hasBase || Math.abs(gy - yBase) >= 12) {
         g.textAlign = 'right';
-        g.fillStyle = gv > baseVal + 0.005 ? '#C62828' : (gv < baseVal - 0.005 ? '#1548A0' : '#20304D');
-        g.fillText(isCum ? gv.toFixed(0) : (gv > 0 ? '+' : '') + gv.toFixed(1) + '%', pad.l - 5, gy);
+        if (isJIdx) {
+          g.fillStyle = '#20304D';
+          g.fillText(idxStep < 1 ? gv.toFixed(1) : gv.toFixed(0), pad.l - 5, gy);
+        } else {
+          g.fillStyle = gv > baseVal + 0.005 ? '#C62828' : (gv < baseVal - 0.005 ? '#1548A0' : '#20304D');
+          g.fillText(isCum ? gv.toFixed(0) : (gv > 0 ? '+' : '') + gv.toFixed(1) + '%', pad.l - 5, gy);
+        }
       }
-    }
+    });
     if (lvals.length) {
       g.textAlign = 'left';
       g.fillStyle = '#166E3C';
@@ -3512,23 +3543,34 @@ WEEKLY_GEO.regions = SEJONG_EXTRA.concat(WEEKLY_GEO.regions);
       g.fillStyle = it.col; g.fill();
       g.lineWidth = 1.5; g.strokeStyle = '#FFFDF8'; g.stroke();
     });
+    function wkReadTxt(p){
+      if (p.s == null) return '–';
+      if (isJIdx) return typeof p.si === 'number' ? p.si.toFixed(2) : '–';
+      return isCum ? p.si.toFixed(1) : (p.s > 0 ? '+' : '') + p.s.toFixed(2) + '%';
+    }
+    function wkChgTxt(v){
+      if (v == null) return '';
+      return '전주 대비 ' + (v > 0 ? '+' : '') + v.toFixed(2) + '%' + (Math.abs(v) < 0.005 ? ' 보합' : '');
+    }
     if (read) {
-      var svTxt = mp.s == null ? '–' : (isCum ? mp.si.toFixed(1) : (mp.s > 0 ? '+' : '') + mp.s.toFixed(2) + '%');
+      var svTxt = wkReadTxt(mp);
       var cvTxt = mp.c == null ? '–' : (isCum ? mp.ci.toFixed(1) : (mp.c > 0 ? '+' : '') + mp.c.toFixed(2) + '%');
       var lvTxt = mp.l == null ? '–' : mp.l.toFixed(2) + '%';
       read.innerHTML = '<span class="dt">' + mp.d.replace(/-/g, '.') + '</span>'
         + '<span class="s">서울 ' + svTxt + '</span>'
+        + (isJIdx && mp.s != null ? '<span class="wkv">' + wkChgTxt(mp.s) + '</span>' : '')
         + (WK.type === 'jeonse' ? '' : '<span class="c">수도권 ' + cvTxt + '</span>')
         + (WK.type === 'jeonse' ? '' : '<span class="l">대출 ' + lvTxt + '</span>');
     }
     var tip = $('#wkChartTip');
     if (tip) {
       if (WKC.hoverIdx >= 0) {
-        var svT = mp.s == null ? '–' : (isCum ? mp.si.toFixed(1) : (mp.s > 0 ? '+' : '') + mp.s.toFixed(2) + '%');
+        var svT = wkReadTxt(mp);
         var cvT = mp.c == null ? '–' : (isCum ? mp.ci.toFixed(1) : (mp.c > 0 ? '+' : '') + mp.c.toFixed(2) + '%');
         var lvT = mp.l == null ? '–' : mp.l.toFixed(2) + '%';
         tip.innerHTML = '<b>' + mp.d.replace(/-/g, '.') + '</b>'
-          + '<span class="s">서울 ' + svT + '</span>'
+          + '<span class="s">' + (isJIdx ? '서울 전세가격지수 ' : '서울 ') + svT + '</span>'
+          + (isJIdx && mp.s != null ? '<span>' + wkChgTxt(mp.s) + '</span>' : '')
           + (WK.type === 'jeonse' ? '' : '<span class="c">수도권 ' + cvT + '</span>')
           + (WK.type === 'jeonse' ? '' : '<span class="l">대출금리 ' + lvT + '</span>');
         tip.hidden = false;
@@ -3563,8 +3605,8 @@ WEEKLY_GEO.regions = SEJONG_EXTRA.concat(WEEKLY_GEO.regions);
     el.querySelectorAll('[data-wkcmode]').forEach(function(b){
       b.addEventListener('click', function(){
         WKC.mode = b.getAttribute('data-wkcmode');
-        el.querySelectorAll('[data-wkcmode]').forEach(function(x){ x.classList.toggle('on', x === b); });
-        wkChartDraw();
+        WKC.hoverIdx = -1;
+        weeklyRender();   /* 제목·부제·버튼이 모드에 따라 바뀌므로 다시 렌더한다(2027-01-02 v461) */
       });
     });
     var rst = $('#wkChartReset');

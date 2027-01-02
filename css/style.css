@@ -849,6 +849,7 @@ a.auc-tool{display:flex;align-items:center;justify-content:center;gap:3px;paddin
 .wk-chart-read .s{color:#D93B2B}
 .wk-chart-read .c{color:#1E4B8F}
 .wk-chart-read .l{color:#166E3C}
+.wk-chart-read .wkv{color:#7A6F5D;font-weight:700}
 .wk-chart-box{position:relative;margin-top:6px;width:100%;height:230px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .wk-chart-box.zoomed{touch-action:none}
 .wk-chart-reset{position:absolute;right:42px;top:6px;z-index:2;display:none;border:1px solid #EAE0CC;background:rgba(255,253,249,.95);color:#4A453C;font-size:11px;font-weight:800;border-radius:999px;padding:4px 10px;box-shadow:0 2px 6px rgba(150,130,95,.18);cursor:pointer}
