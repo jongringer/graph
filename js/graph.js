@@ -2882,7 +2882,7 @@
     };
     R8.last = { V: V, lv: lv };
     MJ_IDX.forEach(function (c) { var st = R8.state[c.id]; if (st) st.hover = -1; });
-    box.innerHTML = MJ_IDX.map(function (c) { return r8CardHtml(c, V, lv[c.id]); }).join('');
+    box.innerHTML = r8Sorted(V, lv).map(function (c) { return r8CardHtml(c, V, lv[c.id]); }).join('');
     mjKillHtml(V);
     var asof = $('#mjAsOf');
     if (asof) {
@@ -4639,9 +4639,35 @@ WEEKLY_GEO.regions = SEJONG_EXTRA.concat(WEEKLY_GEO.regions);
       else tip.hidden = true;
     }
   }
+  /* 카드 자동 정렬 (2027-01-02): 상태 배지 심각도(발작 → 위험/경색/침체경계 → 주의/압박 → 균형/중립 → 안심/안정/확장)
+     우선 + 같은 등급 안에서는 중요도(거시 파급력) 순. */
+  var M7_IMP = { hy: 0, real: 1, curve: 2, liq: 3, cg: 4, housing: 5, crypto: 6 };
+  function m7Sev(calc) {
+    var cls = (calc && calc.badge && calc.badge.cls) || '', lb = (calc && calc.badge && calc.badge.text) || '';
+    if (cls === 'panic') return 0;
+    if (cls === 'risk') return 1;
+    if (/침체경계|둔화|하락|수축|스태그/.test(lb)) return 1;
+    if (cls === 'caut' || cls === 'warn' || cls === 'info') return 2;
+    if (cls === 'neut') return 3;
+    if (cls === 'calm') return 4;
+    return 3;
+  }
+  function m7Sorted() {
+    var arr = M7_CARDS.map(function (c) {
+      var st = M7.state[c.id] || (M7.state[c.id] = { range: m7DefRange(c.id), alt: 0, hover: -1 });
+      var calc = null; try { calc = c.calc(st); } catch (e) {}
+      return { c: c, calc: calc };
+    });
+    arr.sort(function (a, b) {
+      var sa = m7Sev(a.calc), sb = m7Sev(b.calc);
+      if (sa !== sb) return sa - sb;
+      return (M7_IMP[a.c.id] == null ? 99 : M7_IMP[a.c.id]) - (M7_IMP[b.c.id] == null ? 99 : M7_IMP[b.c.id]);
+    });
+    return arr;
+  }
   function m7RenderAll() {
     var host = $('#mjMacro7'); if (!host || !M7.data) return;
-    host.innerHTML = M7_CARDS.map(function (c) { return m7CardHtml(c); }).join('');
+    host.innerHTML = m7Sorted().map(function (x) { return m7CardHtml(x.c); }).join('');
     requestAnimationFrame(function () { M7_CARDS.forEach(function (c) { try { m7DrawCard(c.id); } catch (e) {} }); });
   }
   function m7RedrawAll() {
@@ -4749,7 +4775,7 @@ WEEKLY_GEO.regions = SEJONG_EXTRA.concat(WEEKLY_GEO.regions);
     krw: [{ key: 'krw', name: '원/달러', color: '#1B365D', axis: 'l', dec: 2, suf: '원' }],
     jpkr: [{ key: 'jp30', name: '일본 30년물', color: '#1B365D', axis: 'l', dec: 3, suf: '%' },
       { key: 'jpkr', name: 'JP−KR 금리차', color: '#D9A441', axis: 'r', dec: 1, suf: 'bp', signed: true }],
-    corr: [{ key: 'corr', name: '60일 롤링 r', color: '#8B5CD6', axis: 'l', dec: 3, suf: '' }],
+    dxybtc: [{ key: 'corr', name: '60일 롤링 r', color: '#8B5CD6', axis: 'l', dec: 3, suf: '' }],
     vix: [{ key: 'vix', name: 'VIX', color: '#D97A3A', axis: 'l', dec: 2, suf: '' }]
   };
   /* 구간 배경 밴드 — MJ_IDX 의 상태 기준값(cuts)과 같은 경계. cls 는 M7_BG/M7_TX 색 키. */
@@ -4785,7 +4811,7 @@ WEEKLY_GEO.regions = SEJONG_EXTRA.concat(WEEKLY_GEO.regions);
       refs: [{ v: 25, axis: 'r', label: '킬④ +25bp', color: '#C62828' }],
       tf: function (v) { return (+v.toFixed(2)) + '%'; },
       tfr: function (v) { var s = String(Math.round(v)).replace('-', '−'); return (v > 0 ? '+' : '') + s; } },
-    corr: { h: 202, padL: 34, padR: 12, dual: false, zero: true,
+    dxybtc: { h: 202, padL: 34, padR: 12, dual: false, zero: true,
       bands: [{ lo: null, hi: -0.106, name: '역상관', sname: '역상관·안정', cls: 'calm' }, { lo: -0.106, hi: 0.053, name: '경계', cls: 'warn' },
         { lo: 0.053, hi: 0.132, name: '주의', cls: 'caut' }, { lo: 0.132, hi: null, name: '위험', cls: 'risk' }],
       refs: [],
@@ -4830,9 +4856,36 @@ WEEKLY_GEO.regions = SEJONG_EXTRA.concat(WEEKLY_GEO.regions);
   };
   var R8_SRC_SHORT = {
     us10y: '미 재무부 일별 국채수익률(10Y)', dxy: 'Yahoo Finance', frde: 'ECB 월간 + Investing.com 일별',
-    jpy: 'Yahoo Finance', krw: 'Yahoo Finance', jpkr: 'Investing.com JP·KR 30Y', corr: 'Yahoo DXY·BTC', vix: 'Yahoo Finance'
+    jpy: 'Yahoo Finance', krw: 'Yahoo Finance', jpkr: 'Investing.com JP·KR 30Y', dxybtc: 'Yahoo DXY·BTC', vix: 'Yahoo Finance'
   };
 
+  /* 카드 자동 정렬: 상태 배지 심각도(발작/킬 발동 → 위험 → 주의/경계 → 안정) 우선 + 같은 등급 안 중요도 순 */
+  var R8_IMP = { us10y: 0, dxy: 1, frde: 2, jpy: 3, jpkr: 4, krw: 5, dxybtc: 6, vix: 7 };
+  function r8KillHit(cid, V) {
+    if (!V) return false;
+    if (cid === 'us10y') return V.us10y != null && V.us10y > 5.20;
+    if (cid === 'dxy') return V.dxy != null && V.dxy > 108.5;
+    if (cid === 'frde') return V.frde != null && V.frde >= 160;
+    if (cid === 'jpy') return V.jpy != null && V.jpy >= 164;
+    if (cid === 'krw') return V.krw != null && V.krw >= 1380 && V.jpkrBp != null && V.jpkrBp >= 25;
+    if (cid === 'jpkr') return V.krw != null && V.krw >= 1380 && V.jpkrBp != null && V.jpkrBp >= 25;
+    if (cid === 'dxybtc') return V.dxy != null && V.dxy >= 108.5;
+    return false;
+  }
+  function r8Sev(cid, lv, V) {
+    if (lv === 'panic' || r8KillHit(cid, V)) return 0;
+    if (lv === 'risk') return 1;
+    if (lv === 'caut' || lv === 'warn') return 2;
+    if (lv === 'calm') return 3;
+    return 4;
+  }
+  function r8Sorted(V, lv) {
+    return MJ_IDX.slice().sort(function (a, b) {
+      var sa = r8Sev(a.id, lv[a.id], V), sb = r8Sev(b.id, lv[b.id], V);
+      if (sa !== sb) return sa - sb;
+      return (R8_IMP[a.id] == null ? 99 : R8_IMP[a.id]) - (R8_IMP[b.id] == null ? 99 : R8_IMP[b.id]);
+    });
+  }
   function r8BandOn(cid, v) {
     if (v == null || !isFinite(v)) return null;
     var b = (R8_CFG[cid] && R8_CFG[cid].bands) || [];
@@ -4872,7 +4925,7 @@ WEEKLY_GEO.regions = SEJONG_EXTRA.concat(WEEKLY_GEO.regions);
       var nm = d.name + (dual ? (d.axis === 'r' ? ' (우축·bp)' : ' (좌축·%)') : '');
       h += '<span><i style="background:' + d.color + '"></i>' + esc(nm) + '</span>';
     });
-    if (cid === 'corr') h += '<span><i style="background:#1B365D;height:2px"></i>0 = 무상관</span>';
+    if (cid === 'dxybtc') h += '<span><i style="background:#1B365D;height:2px"></i>0 = 무상관</span>';
     if (dual) h += '<span><i style="background:#C62828;height:2px"></i>킬④ +25bp</span>';
     h += '</div>';
     return h;
@@ -4919,7 +4972,7 @@ WEEKLY_GEO.regions = SEJONG_EXTRA.concat(WEEKLY_GEO.regions);
       chg = chgSpan(V.chgVix == null ? '' : ('전일 ' + mjSigned(V.chgVix, 2) + '%'), V.chgVix);
       sub = cfg.sub;
     }
-    var meta = R8.meta[id] || null;
+    var meta = R8.meta[id === 'dxybtc' ? 'corr' : id] || null;
     var stat = r8StatLine(id, meta);
     var read = '<span class="m7-rh">💡 읽는 법 &amp; 지금 의미</span>' + cfg.desc + (stat ? '<br><span class="m7-anc">' + stat + '</span>' : '');
     var dateTxt = meta ? ('기준 ' + meta.end + (V.live ? ' · 실시간' : '')) : '';
