@@ -67,7 +67,8 @@
   /* ── 페이지 진입: 경매 데이터 → 부동산 4개 그래프 렌더 · 금융자산 스냅샷 즉시 표시 ── */
   function graphEnter() {
     mjRates();
-    mjTab('re', true);
+    mjTab('fin', true);
+    try { m7Ensure(); } catch (e) {}
     try { apcRender(); } catch (e) {}
     try { aptAuctionFetch(true); } catch (e) {}
     setTimeout(function () { try { mjRates(); } catch (e) {} }, 700);
@@ -84,12 +85,13 @@
     });
     mjFinRender();
     mjFinEnsure(false);
+    try { m7Ensure(); } catch (e) {}
   }
   document.addEventListener('click', function (e) {
     var t = e.target; if (!t || !t.closest) return;
     if (t.closest('#apcZoom')) { e.preventDefault(); apcToggle(); return; }
   });
-  window.addEventListener('resize', function () { clearTimeout(window.__grRt); window.__grRt = setTimeout(function () { try { apcRender(); } catch (e) {} try { wkChartDraw(); } catch (e) {} }, 200); });
+  window.addEventListener('resize', function () { clearTimeout(window.__grRt); window.__grRt = setTimeout(function () { try { apcRender(); } catch (e) {} try { wkChartDraw(); } catch (e) {} try { m7RedrawAll(); } catch (e) {} }, 200); });
   window.addEventListener('load', graphEnter);
   if (document.readyState === 'complete') graphEnter();
 
@@ -2610,7 +2612,7 @@
        킬 스위치 ① US10Y>5.20 or DXY>108.5 ② FR-DE≥160 ③ USD/JPY≥164 ④ USD/KRW≥1380 & JP-KR 30Y≥+25bp ·
        그린라이트 US10Y<4.85 · DXY<104 · FR-DE<125 중 2개 이상).
      ══════════════════════════════════════════════════════════════════════ */
-  var MJ = { tab: 're', at: 0, busy: 0, live: null };
+  var MJ = { tab: 'fin', at: 0, busy: 0, live: null };
   var MJ_SNAP = {"asOf":"12/31 07:06","us10y":{"v":5.056,"chg":-0.16,"hist":[4.13,4.179,4.187,4.231,4.239,4.241,4.21,4.172,4.079,4.033,4.056,4.136,4.285,4.281,4.328,4.319,4.291,4.256,4.25,4.31,4.378,4.392,4.481,4.667,4.493,4.455,4.552,4.487,4.451,4.392,4.485,4.539,4.545,4.628,4.641,4.686,4.66,4.641,4.653,4.639,4.796,4.806,4.961,4.998,5.162,5.237,5.277,5.217,5.136,4.988,4.929,4.837,4.998,5.103,4.918,5.054,5.004,4.883,4.971,5.028,5.056],"at":"12/30 미장 마감"},"dxy":{"v":106.979,"chg":0.16,"hist":[98.24,98.58,98.86,99.39,97.6,96.99,97.82,96.83,97.7,97.88,99.05,99.18,100.36,99.23,99.6,99.65,99.13,98.12,98.05,98.51,98.21,98.25,98.48,99.3,99.17,99.22,100.05,99.75,100.85,101.43,100.86,100.94,100.5,101.18,101.51,99.96,99.6,99.96,98.83,98.92,99.67,98.84,99.46,100.22,101.29,102.1,102.24,102.18,101.98,101.81,101.88,101.55,102.91,103.49,104.32,104.72,104.64,105.51,106.05,106.37,106.979],"at":"12/30 뉴욕 마감"},"jpy":{"v":162.356,"chg":-0.14,"hist":[156.013,156.626,158.149,157.535,158.501,153.096,156.917,154.482,153.609,154.635,156.633,157.534,159.206,159.795,158.718,158.579,159.683,159.68,159.161,159.747,160.184,156.508,157.671,158.861,158.954,159.353,159.99,160.527,160.6,161.599,162.628,162.088,161.878,162.512,163.832,163.3,157.6,159.265,159.34,159.139,160.122,155.66,154.482,156.014,157.464,157.404,157.963,158.203,157.806,156.494,157.833,158.469,158.705,159.523,158.931,159.561,160.935,161.094,162.144,161.609,162.356],"at":"12/30 뉴욕 마감"},"krw":{"v":1335.31,"chg":-0.14,"hist":[1434.71,1445.56,1455.24,1471.58,1463.26,1429.27,1460.11,1455.33,1440.23,1442.2,1438.5,1479.51,1470.58,1505.25,1497.31,1503.33,1507.85,1482.18,1465.15,1479.95,1487.38,1444.45,1492.99,1492.32,1514.79,1506.84,1533.07,1525.05,1525.42,1535.25,1548.61,1528.76,1498.48,1487.39,1474.04,1442.28,1421.16,1412.18,1414.73,1380.76,1377.11,1355.41,1348.17,1376.6,1350.36,1350.5,1343.75,1340.84,1333.43,1325.99,1340.34,1342.9,1341.91,1335.67,1344.31,1331.47,1316.39,1317.1,1353.2,1336.33,1335.31],"at":"12/30 서울 주간 종가"},"vix":{"v":16.82,"chg":8.17,"hist":[14.33,14.75,15.12,15.86,16.15,17.44,21.77,17.65,20.23,17.93,23.57,25.5,23.51,26.78,27.44,24.54,19.49,18.17,19.5,18.02,18.29,17.19,17.26,17.44,16.29,15.77,18.92,17.68,17.28,18.41,16.15,15.84,16.73,16.64,18.21,15.86,15.46,14.25,16.01,15.21,15.2,15.72,17.1,14.81,14.87,16.39,15.08,15.27,17.31,18.39,19.42,28.18,18.7,24.56,26.36,21.96,23.26,23.25,20.38,15.68,16.82],"at":"12/30 뉴욕 마감"},"frde":{"fr":4.7247,"de":3.2957,"bp":142.9,"at":"12/30 유럽 마감"},"jpkr":{"jp30":4.138,"kr30":3.825,"kr30date":"2026-12-22","bp":31.3,"at":"12/31 03:25 JP30Y"},"dxybtc":{"dxy":106.979,"btc":48979.47,"r60":-0.1813,"pr60":-0.9515,"dd":-60.7,"hist":[-0.284,-0.283,-0.288,-0.28,-0.288,-0.305,-0.326,-0.323,-0.309,-0.309,-0.312,-0.312,-0.303,-0.307,-0.338,-0.332,-0.331,-0.297,-0.288,-0.281,-0.274,-0.298,-0.284,-0.28,-0.265,-0.28,-0.271,-0.184,-0.201,-0.187,-0.192,-0.207,-0.21,-0.183,-0.112,-0.075,-0.078,-0.079,-0.004,0.002,-0.009,-0.026,0.04,0.012,0.003,-0.012,-0.11,-0.11,-0.112,-0.121,-0.11,-0.128,-0.122,-0.118,-0.128,-0.132,-0.156,-0.177,-0.179,-0.181],"at":"12/30"}};
 
   /* 독립 공개판: CNBC 공개 시세 한 번에 — 미 10Y · FR 10Y · DE 10Y · JP 30Y · DXY · VIX · USD/JPY · USD/KRW · BTC (CORS 허용) */
@@ -3042,14 +3044,14 @@
     /* 페이지 공통 하단 링크는 부동산 탭에서만 — 금융자산 탭은 #mjPaneFin 안의 버튼 한 세트만 보인다 */
     var fl = document.querySelector('.mj-foot-links');
     if (fl) fl.hidden = tab === 'fin';
-    if (tab === 'fin') { if (!noRender) mjFinRender(); mjFinEnsure(false); }
+    if (tab === 'fin') { if (!noRender) mjFinRender(); mjFinEnsure(false); try { m7Ensure(); } catch (e) {} if (M7.data) requestAnimationFrame(function () { try { m7RedrawAll(); } catch (e) {} }); }
     else if (!noRender) {
       requestAnimationFrame(function () { try { sjRender(); spRender(); apcRender(); } catch (e) {} try { wkChartDraw(); } catch (e) {} });
     }
   }
   function majorEnter() {
     mjRates();
-    mjTab(MJ.tab || 're', true);
+    mjTab(MJ.tab || 'fin', true);
     try { apcRender(); } catch (e) {}
     try { slEnsure(); } catch (e) {}
     try { sjEnsure(); } catch (e) {}
@@ -3059,6 +3061,7 @@
     if ((MJ.tab || 're') === 're') requestAnimationFrame(function () { try { sjRender(); spRender(); apcRender(); } catch (e) {} });
     mjFinRender();
     mjFinEnsure(false);
+    try { m7Ensure(); } catch (e) {}
   }
   /* ══════════════════════════════════════════════════════════════════════════
      🗺️ 주간 아파트 매매가격 변동률 지도 (한국부동산원 주간 아파트가격 동향)
@@ -3933,6 +3936,795 @@ WEEKLY_GEO.regions = SEJONG_EXTRA.concat(WEEKLY_GEO.regions);
     });
     wkZoomApply(false);
   }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     💰 금융자산 「7대 매크로 구간 그래프」 (2027-01-02 추가)
+     · 1 hy      미국 하이일드 스프레드 (HY OAS)            FRED BAMLH0A0HYM2
+     · 2 real    미국 10년 실질금리(TIPS) · 기대인플레(BEI)   FRED DFII10 · T10YIE
+     · 3 curve   미국 장단기 금리차 (10Y−2Y · 10Y−3M)        FRED T10Y2Y · T10Y3M
+     · 4 cg      구리/금 비율(×1000) + 브렌트유              Yahoo HG/GC/BZ + FRED DCOILBRENTEU
+     · 5 liq     연준 순유동성(WALCL−WTREGEN−RRPONTSYD, $조) vs S&P 500/나스닥
+     · 6 housing 미국 케이스-실러 20도시 YoY(%) vs 30년 모기지  FRED CSUSHPINSA · MORTGAGE30US
+     · 7 crypto  크립토 공포·탐욕(0~100) vs BTC 도미넌스(%)   Alternative.me · CoinMarketCap
+     · 데이터: data/macro_7.json (scripts/fetch_macro.py 로 갱신 · 정적 JSON)
+     · 카드마다: 제목+상태 배지 · 현재값/기준일/전일 변동 · 지금 위치 게이지 · 주요 파라미터 ·
+       구간 배경 밴드 SVG 차트(기준선·마지막 점·터치 툴팁·전체/5년/1년) · 💡 읽는 법 & 지금 의미
+     ══════════════════════════════════════════════════════════════════════ */
+  var M7 = { data: null, S: {}, meta: {}, state: {}, geo: {}, busy: 0, ro: null };
+  var M7_URL = 'data/macro_7.json';
+  var M7_BG = { calm: '#EAF5EE', warn: '#FCF3D9', caut: '#FDEEE3', risk: '#FBE9E7', panic: '#F1E8FB', neut: '#F2EFE7', info: '#EDF3F8', fngEF: '#FBE9E7', fngF: '#FDEEE3', fngN: '#F1EFEA', fngG: '#FCF3D9', fngEG: '#EAF5EE' };
+  var M7_SOLID = { calm: '#7FB8A4', warn: '#E3C682', caut: '#E2A277', risk: '#DE8E8B', panic: '#B597DC', neut: '#CFC8B8', info: '#8FB0CF', fngEF: '#DE8E8B', fngF: '#E2A277', fngN: '#CFC8B8', fngG: '#E3C682', fngEG: '#7FB8A4' };
+  var M7_TX = { calm: '#0F7A46', warn: '#8A5A0B', caut: '#A43F0B', risk: '#B3261E', panic: '#6E1FC0', neut: '#6B655B', info: '#2F5D8A' };
+  var M7_NAVY = '#1B365D';
+
+  function m7Num(v, dec) {
+    if (v == null || !isFinite(v)) return '—';
+    var neg = v < 0, s = Math.abs(v).toFixed(dec == null ? 2 : dec), p = s.split('.');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '−' : '') + p.join('.');
+  }
+  function m7Sign(v, dec) {
+    if (v == null || !isFinite(v)) return '—';
+    return (v > 0 ? '+' : (v < 0 ? '−' : '')) + Math.abs(v).toFixed(dec == null ? 2 : dec);
+  }
+  function m7EP(day) { var d = new Date(day * 86400000); return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()); }
+  function m7DD(day) { var d = new Date(day * 86400000); return pad(d.getUTCMonth() + 1) + '/' + pad(d.getUTCDate()); }
+  function m7D(day) { var m = String(m7EP(day)).match(/^(\d{4})-(\d{2})-(\d{2})/); return m[1] + '-' + m[2] + '-' + m[3]; }
+  function m7MD(day) { var m = String(m7EP(day)).match(/^(\d{4})-(\d{2})-(\d{2})/); return m[2] + '-' + m[3]; }
+  function m7Dot(day) { var m = String(m7EP(day)).match(/^(\d{4})-(\d{2})-(\d{2})/); return m[1] + '.' + m[2] + '.' + m[3]; }
+  function m7DayOf(s) { return Math.round(Date.parse(s + 'T00:00:00Z') / 86400000); }
+  function m7Ago(ser, days) {
+    var t = ser.t, v = ser.v, n = t.length; if (!n) return null;
+    var end = t[n - 1] - days, i = n - 1;
+    while (i > 0 && t[i] > end) i--;
+    return { i: i, t: t[i], v: v[i] };
+  }
+  function m7At(ser, day) {
+    var t = ser.t, v = ser.v, lo = 0, hi = t.length - 1, ans = -1;
+    while (lo <= hi) { var mid = (lo + hi) >> 1; if (t[mid] <= day) { ans = mid; lo = mid + 1; } else hi = mid - 1; }
+    return ans >= 0 ? { i: ans, t: t[ans], v: v[ans] } : null;
+  }
+  function m7PerYear(ser) {
+    var t = ser.t; if (!t || t.length < 3) return 365;
+    var span = t[t.length - 1] - t[0];
+    return span / Math.max(1, t.length - 1) * 365;
+  }
+
+  /* ── 데이터 준비 ── */
+  function m7Setup(j) {
+    M7.data = j; M7.meta = j.meta || {};
+    var S = {};
+    Object.keys(j.series || {}).forEach(function (k) {
+      var arr = j.series[k] || [], t = [], v = [];
+      for (var i = 0; i < arr.length; i++) { t.push(arr[i][0]); v.push(arr[i][1]); }
+      S[k] = { t: t, v: v };
+    });
+    /* 케이스-실러: 지수 → 전년 대비 YoY % (12개월 전 같은 달 대비) */
+    var cs = S.cs20, ty = [], vy = [];
+    if (cs) for (var i = 12; i < cs.t.length; i++) {
+      if (cs.v[i - 12] > 0) { ty.push(cs.t[i]); vy.push(Math.round((cs.v[i] / cs.v[i - 12] - 1) * 10000) / 100); }
+    }
+    S.cs_yoy = { t: ty, v: vy };
+    M7.S = S;
+  }
+
+  function m7Val(def, v) {
+    if (v == null || !isFinite(v)) return '—';
+    var s = m7Num(v, def.dec == null ? 2 : def.dec);
+    if (def.signed && v > 0) s = '+' + s;
+    return (def.pre || '') + s + (def.suf || '');
+  }
+  function m7BandOn(cfg, v) {
+    if (v == null || !isFinite(v)) return null;
+    var b = cfg.bands || [];
+    for (var i = 0; i < b.length; i++) {
+      var lo = b[i].lo, hi = b[i].hi;
+      if ((lo == null || v >= lo) && (hi == null || v < hi)) return { b: b[i], idx: i };
+    }
+    return { b: b[b.length - 1], idx: b.length - 1 };
+  }
+
+  /* ── 카드 정의 ── */
+  var M7_CARDS = [
+    /* 1. 미국 하이일드 스프레드 */
+    {
+      id: 'hy', ic: '🏦', name: '미국 하이일드 스프레드', tag: 'HY OAS · ICE BofA (FRED BAMLH0A0HYM2)',
+      h: 188, padL: 34,
+      yl: { min: 2.2, max: 11.2, ticks: [3, 5, 7, 9, 11], fmt: '%' },
+      bands: [{ lo: null, hi: 3.5, name: '안심', cls: 'calm' }, { lo: 3.5, hi: 5.0, name: '주의', cls: 'warn' },
+        { lo: 5.0, hi: 7.0, name: '위험', cls: 'risk' }, { lo: 7.0, hi: null, name: '발작', cls: 'panic' }],
+      refs: [],
+      series: [{ key: 'hy', name: 'HY OAS', color: '#C94A45', axis: 'l', dec: 2, suf: '%' }],
+      gauge: { lo: 2.2, hi: 11.2 },
+      calc: function () {
+        var s = M7.S.hy, n = s.v.length, last = s.v[n - 1], prev = s.v[n - 2], day = s.t[n - 1];
+        var meta = M7.meta.hy || {}, bo = m7BandOn(M7_CARDS[0], last), cls = bo.b.cls, label = bo.b.name;
+        var chg = last - prev, y1 = m7Ago(s, 365);
+        var y1txt = y1 ? '1년 전 대비 ' + m7Sign(last - y1.v, 2) + '%p · ' : '';
+        var pct = meta.pct;
+        var read = '<span class="m7-rh">💡 읽는 법 &amp; 지금 의미</span>'
+          + '미국 하이일드(BB 이하) 회사채가 국채보다 얼마나 더 높은 이자를 주는지 보여 주는 <em>신용경색 온도계</em>예요. '
+          + '<b>안심 &lt;3.5% · 주의 3.5~5.0% · 위험 5.0~7.0% · 발작 ≥7.0%</b>. '
+          + '지금은 <em>' + m7Num(last, 2) + '%</em>로 <b>' + label + '</b> 구간' + (cls === 'warn' ? ' 초입' : '') + ' — '
+          + (pct != null ? '2011년 이후 하위 ' + m7Num(pct, 0) + '% 수준' : '') + (meta.p50 != null ? '(중간값 ' + m7Num(meta.p50, 2) + '%)' : '') + ', 전일 대비 ' + m7Sign(chg, 2) + '%p예요. '
+          + '5%를 넘으면 경색 경보, 7% 이상은 역사적으로 대바닥 매수 구간이었어요.'
+          + (meta.peaks && meta.peaks.covid ? '<br><span class="m7-anc">역사적 앵커 — 코로나 피크 ' + meta.peaks.covid[0] + ' ' + m7Num(meta.peaks.covid[1], 2) + '% · 2022 긴축 피크 ' + meta.peaks.tighten[0] + ' ' + m7Num(meta.peaks.tighten[1], 2) + '%' + (meta.peaks.gfc ? ' · 금융위기 피크 ' + meta.peaks.gfc[0] + ' ' + m7Num(meta.peaks.gfc[1], 2) + '%' : '') + '</span>' : '');
+        return {
+          badge: { cls: cls, text: label },
+          val: m7Num(last, 2) + '<em>%</em>', date: m7D(day) + ' 기준',
+          chg: '<span class="m7-chg ' + (chg > 0 ? 'up' : (chg < 0 ? 'dn' : '')) + '">전일 ' + m7Sign(chg, 2) + '%p</span>',
+          sub: y1txt + (pct != null ? '2011년 이후 백분위 ' + m7Num(pct, 0) + '%' : '') + (meta.p50 != null ? ' · 중간값 ' + m7Num(meta.p50, 2) + '%' : ''),
+          pin: [{ v: last, color: M7_NAVY }],
+          params: [
+            { cls: 'calm', text: '안심 <3.5%', on: cls === 'calm' }, { cls: 'warn', text: '주의 3.5~5.0%', on: cls === 'warn' },
+            { cls: 'risk', text: '위험 5.0~7.0%', on: cls === 'risk' }, { cls: 'panic', text: '발작 ≥7.0%', on: cls === 'panic' }],
+          read: read
+        };
+      }
+    },
+    /* 2. 미국 10년 실질금리 · 기대인플레 */
+    {
+      id: 'real', ic: '📐', name: '미국 10년 실질금리 · 기대인플레', tag: 'TIPS 실질금리 DFII10 · 기대인플레 BEI T10YIE (FRED)',
+      h: 190, padL: 34,
+      yl: { min: -1.3, max: 3.3, ticks: [-1, 0, 1, 2, 3], fmt: '%' },
+      bands: [{ lo: null, hi: 1.0, name: '완화·저금리', sname: '완화', cls: 'calm' }, { lo: 1.0, hi: 2.0, name: '중립', cls: 'neut' },
+        { lo: 2.0, hi: 2.5, name: '긴축 압박', sname: '긴축압박', cls: 'caut' }, { lo: 2.5, hi: null, name: '고금리 경색', sname: '고금리 경색', cls: 'risk' }],
+      refs: [{ axis: 'l', v: 2.0, label: 'BEI 목표 2.0%', color: '#B7791F' }],
+      series: [{ key: 'dfii10', name: '실질금리 10Y', color: '#1B365D', axis: 'l', dec: 2, suf: '%' },
+        { key: 't10yie', name: '기대인플레 10Y', color: '#D9A441', axis: 'l', dec: 2, suf: '%' }],
+      gauge: { lo: -1.3, hi: 3.3 },
+      calc: function () {
+        var s = M7.S.dfii10, b = M7.S.t10yie, n = s.v.length, last = s.v[n - 1], prev = s.v[n - 2], day = s.t[n - 1];
+        var bn = b.v.length, blast = b.v[bn - 1], bprev = b.v[bn - 2], bday = b.t[bn - 1];
+        var beiAt = m7At(b, day);
+        var nom = last + (beiAt ? beiAt.v : 0);
+        var meta = M7.meta.real || {}, bo = m7BandOn(M7_CARDS[1], last), cls = bo.b.cls, label = bo.b.name;
+        var chg = last - prev, bchg = blast - bprev;
+        var read = '<span class="m7-rh">💡 읽는 법 &amp; 지금 의미</span>'
+          + '실질금리(물가연동국채 TIPS)는 인플레를 뺀 <em>진짜 금리</em>, 기대인플레(BEI)는 시장이 예상하는 앞으로 10년 물가 상승률이에요. '
+          + '실질금리 기준 <b>완화 &lt;1.0% · 중립 1.0~2.0% · 긴축 압박 2.0~2.5% · 고금리 경색 ≥2.5%</b>. '
+          + '지금 <em>' + m7Num(last, 2) + '%</em>로 <b>' + label + '</b> 구간'
+          + (meta.pct != null ? ' — 2011년 이후 상위 ' + m7Num(100 - meta.pct, 1) + '%(최고 ' + m7Num(meta.max[1], 2) + '%, ' + meta.max[0] + ')' : '') + '이에요. '
+          + '명목 10Y ≈ <b>' + m7Num(nom, 2) + '%</b> = 실질 ' + m7Num(last, 2) + '% + 기대인플레 ' + m7Num(beiAt ? beiAt.v : null, 2) + '%. '
+          + 'BEI ' + m7Num(blast, 2) + '%는 연준 목표 2.0%를 ' + (blast >= 2 ? '웃돌아' : '밑돌아') + ' 인플레 기대가 살아 있음을 보여 줘요. '
+          + '실질금리가 2.5% 아래로 꺾이는 순간이 금·BTC·성장주 공격 전환의 방아쇠였어요.';
+        return {
+          badge: { cls: cls, text: label },
+          val: m7Num(last, 2) + '<em>%</em>', date: '실질 ' + m7D(day) + ' 기준',
+          chg: '<span class="m7-chg ' + (chg > 0 ? 'up' : (chg < 0 ? 'dn' : '')) + '">전일 ' + m7Sign(chg, 2) + '%p</span>',
+          sub: '기대인플레(BEI) <b>' + m7Num(blast, 2) + '%</b> (' + m7MD(bday) + ', 전일 ' + m7Sign(bchg, 2) + '%p) · 명목 10Y ≈ <b>' + m7Num(nom, 2) + '%</b>',
+          pin: [{ v: last, color: M7_NAVY }],
+          params: [
+            { cls: 'calm', text: '완화 <1.0%', on: cls === 'calm' }, { cls: 'neut', text: '중립 1.0~2.0%', on: cls === 'neut' },
+            { cls: 'caut', text: '긴축 압박 2.0~2.5%', on: cls === 'caut' }, { cls: 'risk', text: '고금리 경색 ≥2.5%', on: cls === 'risk' }],
+          read: read
+        };
+      }
+    },
+    /* 3. 미국 장단기 금리차 */
+    {
+      id: 'curve', ic: '📉', name: '미국 장단기 금리차', tag: '10Y−2Y (T10Y2Y) · 10Y−3M (T10Y3M) (FRED)',
+      h: 190, padL: 36,
+      yl: { min: -2.0, max: 3.7, ticks: [-2, -1, 0, 1, 2, 3], fmt: '%p' },
+      bands: [{ lo: null, hi: -0.5, name: '깊은 역전', cls: 'risk' }, { lo: -0.5, hi: 0, name: '역전', cls: 'caut' },
+        { lo: 0, hi: 1.5, name: '정상·가팔라짐', sname: '정상', cls: 'calm' }, { lo: 1.5, hi: null, name: '급가팔라짐·침체경계', sname: '침체경계', cls: 'warn' }],
+      refs: [], zero: true,
+      series: [{ key: 't10y2y', name: '10Y−2Y', color: '#1B365D', axis: 'l', dec: 2, suf: '%p' },
+        { key: 't10y3m', name: '10Y−3M', color: '#C94A45', axis: 'l', dec: 2, suf: '%p' }],
+      gauge: { lo: -2.0, hi: 3.7 },
+      calc: function () {
+        var s2 = M7.S.t10y2y, s3 = M7.S.t10y3m, n2 = s2.v.length, n3 = s3.v.length;
+        var l2 = s2.v[n2 - 1], c2 = s2.v[n2 - 2], d2 = s2.t[n2 - 1], l3 = s3.v[n3 - 1], c3 = s3.v[n3 - 2], d3 = s3.t[n3 - 1];
+        var lastDay = Math.max(d2, d3);
+        var mc = M7.meta.curve || {}, i2 = mc.inv2y || null, i3 = mc.inv3m || null;
+        var m2 = i2 ? Math.round((lastDay - m7DayOf(i2.lastNeg)) / 30.44 * 10) / 10 : null;
+        var m3 = i3 ? Math.round((lastDay - m7DayOf(i3.lastNeg)) / 30.44 * 10) / 10 : null;
+        var steep2 = (m2 != null && m2 <= 24 && l2 >= 0.5), steep3 = (m3 != null && m3 <= 24 && l3 >= 0.5);
+        var cls, label, act;
+        if (steep2 || steep3) { cls = 'warn'; label = '침체경계'; act = 3; }
+        else if (l2 < -0.5) { cls = 'risk'; label = '깊은 역전'; act = 0; }
+        else if (l2 < 0) { cls = 'caut'; label = '역전'; act = 1; }
+        else if (l2 >= 1.5) { cls = 'warn'; label = '급가팔라짐'; act = 3; }
+        else { cls = 'calm'; label = '정상·가팔라짐'; act = 2; }
+        var read = '<span class="m7-rh">💡 읽는 법 &amp; 지금 의미</span>'
+          + '침체는 역전 자체가 아니라 <em>역전이 풀린 뒤(언인버전) 급하게 가팔라질 때</em> 터졌어요. '
+          + '밴드: <b>깊은 역전 &lt;−0.5%p · 역전 −0.5~0 · 정상·가팔라짐 0~+1.5 · 급가팔라짐·침체경계 ≥+1.5</b> — 역전 해소 후 24개월 안에 +0.5%p 위로 올라서면 침체경계로 봐요. '
+          + (i3 ? '10Y−3M은 ' + i3.invStart + '~' + i3.invEnd + ' 역전(저점 ' + i3.trough[0] + ' ' + m7Num(i3.trough[1], 2) + '%p) 뒤 ' + i3.lastNeg + ' 마지막 역전을 끝내고 지금 <em>' + m7Sign(l3, 2) + '%p</em> — 해소 ' + m3 + '개월 만에 ' + (steep3 ? '+0.5%p 위로 올라선 <b>침체경계</b> 구간' : '아직 완만한 구간') + '이에요. ' : '')
+          + (i2 ? '10Y−2Y는 ' + i2.invStart + '~' + i2.invEnd + ' 역전(저점 ' + i2.trough[0] + ' ' + m7Num(i2.trough[1], 2) + '%p) 후 <em>' + m7Sign(l2, 2) + '%p</em>(해소 ' + m2 + '개월)' : '')
+          + (steep2 || steep3 ? ' — 10Y−3M이 가파르게 벌어진 지금이 현금 대피 타이밍을 재는 자리예요.' : '으로 아직 완만해요.');
+        return {
+          badge: { cls: cls, text: label },
+          val: m7Sign(l2, 2) + '<em>%p</em>', date: '10Y−2Y ' + m7D(d2) + ' · 10Y−3M ' + m7D(d3),
+          chg: '<span class="m7-chg ' + (l2 > c2 ? 'up' : (l2 < c2 ? 'dn' : '')) + '">10Y−2Y ' + m7Sign(l2 - c2, 2) + ' · 10Y−3M ' + m7Sign(l3 - c3, 2) + '</span>',
+          sub: '10Y−3M <b>' + m7Sign(l3, 2) + '%p</b> (' + m7MD(d3) + ', 전일 ' + m7Sign(l3 - c3, 2) + '%p) · 10Y−2Y 역전 해소 ' + (m2 != null ? m2 + '개월' : '—') + ' · 10Y−3M 역전 해소 ' + (m3 != null ? m3 + '개월' : '—'),
+          pin: [{ v: l2, color: M7_NAVY }, { v: l3, color: '#C94A45' }],
+          pinLegend: '<span><i style="background:#1B365D"></i>10Y−2Y</span><span><i style="background:#C94A45"></i>10Y−3M</span>',
+          params: [
+            { cls: 'risk', text: '깊은 역전 <−0.5', on: act === 0 }, { cls: 'caut', text: '역전 −0.5~0', on: act === 1 },
+            { cls: 'calm', text: '정상·가팔라짐 0~+1.5', on: act === 2 }, { cls: 'warn', text: '급가팔라짐·침체경계 ≥+1.5 / 역전해소 후 +0.5↑', on: act === 3 }],
+          read: read
+        };
+      }
+    },
+    /* 4. 구리/금 비율 + 브렌트유 */
+    {
+      id: 'cg', ic: '⚙️', name: '구리/금 비율 · 브렌트유', tag: '구리/금 ×1000 (HG=F÷GC=F) · 브렌트유 $/bbl',
+      h: 196, dual: true, padL: 36, padR: 44,
+      yl: { min: 1.0, max: 2.95, ticks: [1.0, 1.5, 2.0, 2.5], fmt: 'd1' },
+      yr: { min: 10, max: 145, ticks: [40, 80, 120], fmt: '$', tx: '#1B365D' },
+      bands: [{ lo: null, hi: 1.6, name: '침체·안전자산 선호', sname: '안전선호', cls: 'info' }, { lo: 1.6, hi: 2.1, name: '균형', cls: 'neut' },
+        { lo: 2.1, hi: null, name: '실물 확장·위험선호', sname: '실물확장', cls: 'calm' }],
+      refs: [{ axis: 'r', v: 90, label: '$90 인플레 경보', color: '#C62828' }],
+      series: [{ key: 'cg', name: '구리/금 비율', color: '#B5651D', axis: 'l', dec: 3 },
+        { key: 'brent', name: '브렌트유', color: '#1B365D', axis: 'r', dec: 2, pre: '$' }],
+      gauge: { lo: 1.0, hi: 2.95 },
+      calc: function () {
+        var s = M7.S.cg, b = M7.S.brent, n = s.v.length, last = s.v[n - 1], prev = s.v[n - 2], day = s.t[n - 1];
+        var bn = b.v.length, bl = b.v[bn - 1], bp = b.v[bn - 2], bday = b.t[bn - 1];
+        var a3 = m7Ago(s, 91), b3 = m7Ago(b, 91);
+        var cg3 = a3 ? (last / a3.v - 1) * 100 : null, br3 = b3 ? (bl / b3.v - 1) * 100 : null;
+        var meta = M7.meta.cg || {}, bo = m7BandOn(M7_CARDS[3], last);
+        var cls, label;
+        if (bl >= 90 && (last < 1.6 || (cg3 != null && cg3 < 0))) { cls = 'risk'; label = '스태그플레이션 경보'; }
+        else if (bl >= 90) { cls = 'warn'; label = '유가 인플레 압박'; }
+        else if (last >= 2.1) { cls = 'calm'; label = '실물 확장·위험선호'; }
+        else if (last < 1.6) { cls = 'info'; label = '안전자산 선호'; }
+        else { cls = 'neut'; label = '균형'; }
+        var read = '<span class="m7-rh">💡 읽는 법 &amp; 지금 의미</span>'
+          + '구리/금 비율(×1000)은 <em>실물 경기·위험선호</em>의 온도계예요. <b>1.6 미만 = 침체·안전자산 선호, 1.6~2.1 = 균형, 2.1 이상 = 실물 확장·위험선호</b>. '
+          + '지금 <em>' + m7Num(last, 3) + '</em>은 2012년 이후 하위 ' + m7Num(meta.pct, 0) + '%(중간값 ' + m7Num(meta.p50, 3) + ')로 실물 수요가 약한 편인데, 브렌트유는 <em>$' + m7Num(bl, 2) + '</em>로 $90 인플레 경보선 위예요. '
+          + '‘유가만 높고 실물은 약한’ 스태그플레이션 경계 조합이지만, 3개월 전과 비교하면 구리/금 ' + m7Sign(cg3, 1) + '% · 유가 ' + m7Sign(br3, 1) + '%로 방향은 ' + (cg3 > 0 && br3 < 0 ? '개선 중' : '엇갈려요') + '. '
+          + '유가가 다시 오르는데 구리/금이 꺾이면 현금 대피를 검토하세요.';
+        return {
+          badge: { cls: cls, text: label },
+          val: m7Num(last, 3), date: m7D(day) + ' 기준',
+          chg: '<span class="m7-chg ' + (last > prev ? 'up' : (last < prev ? 'dn' : '')) + '">전일 ' + m7Sign(last - prev, 3) + ' (' + m7Sign(prev ? (last / prev - 1) * 100 : 0, 1) + '%)</span>',
+          sub: '브렌트유 <b>$' + m7Num(bl, 2) + '</b> (' + m7MD(bday) + ', 전일 ' + m7Sign(bl - bp, 2) + ') · 3개월: 구리/금 ' + m7Sign(cg3, 1) + '% · 유가 ' + m7Sign(br3, 1) + '% · 2012년 이후 백분위 ' + m7Num(meta.pct, 0) + '%',
+          pin: [{ v: last, color: '#B5651D' }],
+          params: [
+            { cls: 'info', text: '침체·안전자산 선호 <1.6', on: bo.idx === 0 }, { cls: 'neut', text: '균형 1.6~2.1', on: bo.idx === 1 },
+            { cls: 'calm', text: '실물 확장·위험선호 ≥2.1', on: bo.idx === 2 }, { cls: 'risk', text: '브렌트 $90↑ 인플레 경보', on: bl >= 90 }],
+          read: read
+        };
+      }
+    },
+    /* 5. 연준 순유동성 vs S&P 500 / 나스닥 */
+    {
+      id: 'liq', ic: '💧', name: '연준 순유동성 vs S&P 500', tag: '순유동성 = WALCL − WTREGEN − RRPONTSYD ($조 · 주간) · S&P 500',
+      h: 196, dual: true, padL: 36, padR: 44,
+      yl: { min: 2.0, max: 7.5, ticks: [2, 3, 4, 5, 6, 7], fmt: 'T' },
+      yr: { min: 1000, max: 8000, ticks: [2000, 4000, 6000], fmt: 'K', tx: '#A66A12' },
+      bands: [], refs: [],
+      trendShade: 'netliq',
+      series: [{ key: 'netliq', name: '순유동성', color: '#1B365D', axis: 'l', dec: 2, pre: '$', suf: '조' },
+        { key: 'spx', name: 'S&P 500', color: '#D9A441', axis: 'r', dec: 0, altSlot: true }],
+      alts: [
+        { key: 'spx', name: 'S&P 500', color: '#D9A441', yr: { min: 1000, max: 8000, ticks: [2000, 4000, 6000], fmt: 'K', tx: '#A66A12' } },
+        { key: 'ndx', name: '나스닥', color: '#2E8B84', yr: { min: 2000, max: 26000, ticks: [10000, 15000, 20000, 25000], fmt: 'K', tx: '#1F6F6A' } }],
+      gauge: { lo: -6, hi: 6 },
+      gaugeBands: [{ lo: -6, hi: -1, cls: 'risk' }, { lo: -1, hi: 1, cls: 'warn' }, { lo: 1, hi: 6, cls: 'calm' }],
+      calc: function (st) {
+        var s = M7.S.netliq, n = s.v.length, last = s.v[n - 1], day = s.t[n - 1];
+        var v13 = s.v[n - 14], v52 = s.v[n - 53];
+        var c13 = last - v13, p13 = v13 ? c13 / v13 * 100 : null;
+        var c52 = last - v52, p52 = v52 ? c52 / v52 * 100 : null;
+        var meta = M7.meta.liq || {}, peak = meta.peak || null;
+        var vsPeak = peak ? (last / peak[1] - 1) * 100 : null;
+        var cls = p13 >= 1 ? 'calm' : (p13 <= -1 ? 'risk' : 'warn');
+        var label = p13 >= 1 ? '확장' : (p13 <= -1 ? '수축 경보' : '횡보·흡수');
+        var ai = (st && st.alt) || 0, alt = M7_CARDS[4].alts[ai], as = M7.S[alt.key], an = as.v.length;
+        var alast = as.v[an - 1], av13 = as.v[an - 14], ac13 = av13 ? (alast / av13 - 1) * 100 : null;
+        var av52 = as.v[an - 53], ac52 = av52 ? (alast / av52 - 1) * 100 : null;
+        var read = '<span class="m7-rh">💡 읽는 법 &amp; 지금 의미</span>'
+          + '연준 순유동성 = 연준 총자산(WALCL) − 재무부 계좌(TGA) − 역레포(RRP). 시장에 <em>실제로 풀린 달러 총량</em>이에요. '
+          + '배경 초록 = 13주 확장, 빨강 = 13주 수축. 지금 <em>$' + m7Num(last, 2) + '조</em>, 13주 ' + m7Sign(c13, 2) + '조(' + m7Sign(p13, 1) + '%) · 1년 전보다 ' + m7Sign(c52, 2) + '조(' + m7Sign(p52, 1) + '%)로 <b>' + label + '</b> 구간이에요. '
+          + (peak ? '2021-09 고점 $' + m7Num(peak[1], 2) + '조 대비 ' + m7Sign(vsPeak, 1) + '%로 아직 축소 상태지만 방향은 ' + (p13 >= 0 ? '위쪽' : '아래쪽') + '이에요. ' : '')
+          + '같은 기간 ' + alt.name + '은 최근 13주 ' + m7Sign(ac13, 1) + '%, 1년 ' + m7Sign(ac52, 1) + '%. 13주 변화율이 −1% 아래로 꺾이면 <b>수축 경보</b>로 바뀌어요.';
+        return {
+          badge: { cls: cls, text: label },
+          val: '$' + m7Num(last, 2) + '<em>조</em>', date: m7D(day) + ' 기준 (주간)',
+          chg: '<span class="m7-chg ' + (c13 > 0 ? 'good' : (c13 < 0 ? 'bad' : '')) + '">13주 ' + m7Sign(c13, 2) + '조 (' + m7Sign(p13, 1) + '%)</span>',
+          sub: alt.name + ' <b>' + m7Num(alast, 0) + '</b> (13주 ' + m7Sign(ac13, 1) + '% · 52주 ' + m7Sign(ac52, 1) + '%)' + (peak ? ' · 고점 대비 ' + m7Sign(vsPeak, 1) + '%' : '') + ' · 1년 ' + m7Sign(c52, 2) + '조(' + m7Sign(p52, 1) + '%)',
+          pin: [{ v: p13, color: M7_NAVY }],
+          params: [
+            { cls: 'risk', text: '수축 경보 13주 <−1%', on: cls === 'risk' }, { cls: 'warn', text: '횡보·흡수 −1~+1%', on: cls === 'warn' },
+            { cls: 'calm', text: '확장 >+1%', on: cls === 'calm' }],
+          read: read
+        };
+      }
+    },
+    /* 6. 미국 부동산: 케이스-실러 vs 30년 모기지 */
+    {
+      id: 'housing', ic: '🏠', name: '미국 부동산: 케이스-실러 vs 30년 모기지', tag: '케이스-실러 20도시 YoY % (CSUSHPINSA) · 30년 모기지 % (MORTGAGE30US)',
+      h: 196, dual: true, padL: 36, padR: 36,
+      yl: { min: -20, max: 22, ticks: [-20, -10, 0, 10, 20], fmt: '%' },
+      yr: { min: 2.5, max: 8.5, ticks: [3, 5, 7], fmt: '%', tx: '#B3261E' },
+      bands: [{ lo: null, hi: 0, name: '하락', cls: 'risk' }, { lo: 0, hi: 5, name: '둔화', cls: 'warn' },
+        { lo: 5, hi: 10, name: '적정', cls: 'calm' }, { lo: 10, hi: null, name: '과열', cls: 'caut' }],
+      refs: [{ axis: 'r', v: 7.0, label: '7.0% 동결', color: '#C62828' }, { axis: 'r', v: 5.5, label: '5.5% 완화', color: '#0F7A46' }],
+      series: [{ key: 'cs_yoy', name: '케이스-실러 YoY', color: '#1B365D', axis: 'l', dec: 2, suf: '%', signed: true },
+        { key: 'mort30', name: '30년 모기지', color: '#C94A45', axis: 'r', dec: 2, suf: '%' }],
+      gauge: { lo: -5, hi: 15 },
+      calc: function () {
+        var s = M7.S.cs_yoy, m = M7.S.mort30, idx = M7.S.cs20;
+        var n = s.v.length, last = s.v[n - 1], prev = s.v[n - 2], day = s.t[n - 1];
+        var mn = m.v.length, ml = m.v[mn - 1], mp = m.v[mn - 2], mday = m.t[mn - 1];
+        var ix = m7At(idx, day);
+        var bo = m7BandOn(M7_CARDS[5], last), ycls = bo.b.cls, ylab = bo.b.name;
+        var mzone = ml < 5.5 ? '완화' : (ml >= 7.0 ? '동결' : '압박'), mcls = ml < 5.5 ? 'calm' : (ml >= 7.0 ? 'risk' : 'caut');
+        var cls, label;
+        if (last < 0 && ml >= 7) { cls = 'risk'; label = '하락·동결'; }
+        else if (last < 5 && ml >= 7) { cls = 'warn'; label = '둔화·동결'; }
+        else if (last < 0) { cls = 'risk'; label = '하락'; }
+        else if (last >= 10) { cls = 'caut'; label = '과열'; }
+        else if (last >= 5) { cls = ml >= 7 ? 'warn' : 'calm'; label = ml >= 7 ? '적정·동결' : '적정'; }
+        else { cls = 'warn'; label = '둔화'; }
+        var read = '<span class="m7-rh">💡 읽는 법 &amp; 지금 의미</span>'
+          + '왼쪽은 케이스-실러 20대 도시 집값의 <em>전년 대비 상승률(전년 동월 지수 기준)</em>, 오른쪽은 30년 고정 모기지 금리예요. '
+          + '집값 YoY <b>하락 &lt;0% · 둔화 0~5% · 적정 5~10% · 과열 ≥10%</b> / 모기지 <b>완화 &lt;5.5% · 압박 6~7% · 동결 ≥7%</b>. '
+          + '지금 집값은 <em>' + m7Sign(last, 2) + '%</em>(' + (ix ? '지수 ' + m7Num(ix.v, 2) + ', ' : '') + m7EP(day).slice(0, 7) + ')로 <b>' + ylab + '</b> 구간이고, 모기지는 <em>' + m7Num(ml, 2) + '%</em>로 7% 위 <b>' + mzone + '</b> 구간이에요. '
+          + '금리가 7% 위에서 버티는데도 집값 상승률이 2% 아래로 꺾인 건 미국 부동산 체력이 약해지고 있다는 뜻이에요. '
+          + '모기지가 5.5% 아래로 내려오기 전에는 거래·가격 회복이 제한적이에요.';
+        return {
+          badge: { cls: cls, text: label },
+          val: m7Sign(last, 2) + '<em>%</em>', date: m7EP(day).slice(0, 7) + ' 지수 ' + m7Num(ix ? ix.v : null, 2) + ' 기준',
+          chg: '<span class="m7-chg ' + (last > prev ? 'up' : (last < prev ? 'dn' : '')) + '">전월 ' + m7Sign(prev, 2) + '% → ' + m7Sign(last - prev, 2) + '%p</span>',
+          sub: '30년 모기지 <b>' + m7Num(ml, 2) + '%</b> (' + m7D(mday) + ', 전주 ' + m7Sign(ml - mp, 2) + '%p) — 7% 위 <b>' + mzone + '</b> 구간',
+          pin: [{ v: last, color: M7_NAVY }],
+          params: [
+            { cls: 'risk', text: '하락 <0%', on: bo.idx === 0 }, { cls: 'warn', text: '둔화 0~5%', on: bo.idx === 1 },
+            { cls: 'calm', text: '적정 5~10%', on: bo.idx === 2 }, { cls: 'caut', text: '과열 ≥10%', on: bo.idx === 3 },
+            { cls: mcls, text: '모기지 ' + m7Num(ml, 2) + '% · ' + mzone + (ml >= 7 ? ' ≥7%' : (ml < 5.5 ? ' <5.5%' : '')), on: true }],
+          read: read
+        };
+      }
+    },
+    /* 7. 가상화폐 심리: 공포·탐욕 vs BTC 도미넌스 */
+    {
+      id: 'crypto', ic: '🪙', name: '가상화폐 심리: 공포·탐욕 vs BTC 도미넌스', tag: '크립토 공포·탐욕 0~100 (Alternative.me) · BTC 도미넌스 % (CoinMarketCap)',
+      h: 196, dual: true, padL: 32, padR: 40,
+      yl: { min: 0, max: 100, ticks: [0, 25, 50, 75, 100], fmt: '' },
+      yr: { min: 30, max: 75, ticks: [40, 50, 60, 70], fmt: '%', tx: '#A66A12' },
+      bands: [{ lo: 0, hi: 24.5, name: '극단 공포', sname: '극단공포', cls: 'fngEF' }, { lo: 24.5, hi: 44.5, name: '공포', cls: 'fngF' },
+        { lo: 44.5, hi: 55.5, name: '중립', cls: 'fngN' }, { lo: 55.5, hi: 74.5, name: '탐욕', cls: 'fngG' }, { lo: 74.5, hi: 100, name: '극단 탐욕', cls: 'fngEG' }],
+      refs: [{ axis: 'r', v: 55, label: '도미넌스 55% 문턱', color: '#B7791F' }],
+      series: [{ key: 'fng', name: '공포·탐욕', color: '#8B5CD6', axis: 'l', dec: 0 },
+        { key: 'dom', name: 'BTC 도미넌스', color: '#D9A441', axis: 'r', dec: 2, suf: '%' }],
+      gauge: { lo: 0, hi: 100 },
+      calc: function () {
+        var f = M7.S.fng, d = M7.S.dom;
+        var fn = f.v.length, fl = f.v[fn - 1], fp = f.v[fn - 2], fday = f.t[fn - 1];
+        var dn = d.v.length, dl = d.v[dn - 1], dp = d.v[dn - 2], dday = d.t[dn - 1];
+        var d30 = d.v[Math.max(0, dn - 31)];
+        var bo = m7BandOn(M7_CARDS[6], fl), fcls = bo.b.cls, flabel = bo.b.name;
+        var d30chg = dl - d30;
+        var cls, label;
+        if (fl >= 75 && d30chg < 0) { cls = 'caut'; label = '극단 탐욕·알트 과열경계'; }
+        else if (fl >= 75) { cls = 'caut'; label = '극단 탐욕'; }
+        else if (fl <= 24 && dl >= 55) { cls = 'risk'; label = '극단 공포·BTC 도피'; }
+        else if (fl <= 24) { cls = 'risk'; label = '극단 공포'; }
+        else if (fl <= 44) { cls = 'caut'; label = '공포'; }
+        else if (fl <= 55) { cls = 'warn'; label = '중립'; }
+        else { cls = 'warn'; label = '탐욕'; }
+        var read = '<span class="m7-rh">💡 읽는 법 &amp; 지금 의미</span>'
+          + '공포·탐욕 지수(<b>0 극단 공포 ~ 100 극단 탐욕</b>)와 BTC 도미넌스(전체 가상화폐 시총 중 비트코인 비중)를 겹쳐 봐요. '
+          + '구간: 극단 공포 0~24 · 공포 25~44 · 중립 45~55 · 탐욕 56~74 · 극단 탐욕 75~100. '
+          + '지금 공포·탐욕 <em>' + m7Num(fl, 0) + ' = ' + flabel + '</em>로 투자심리가 ' + (fl <= 24 ? '얼어붙었고' : '기울어져 있고') + ', BTC 도미넌스는 <em>' + m7Num(dl, 2) + '%</em>로 55% 문턱 ' + (dl >= 55 ? '위' : '아래') + '예요(30일 전 ' + m7Num(d30, 2) + '% → ' + m7Sign(d30chg, 2) + '%p). '
+          + '<b>극단 공포 + 도미넌스 55%↑</b>는 자금이 BTC로 도피하며 <em>분할 매수를 검토</em>하는 자리, <b>극단 탐욕 + 도미넌스 하락</b>은 <em>알트 과열 경계</em> 신호예요.';
+        return {
+          badge: { cls: cls, text: label },
+          val: m7Num(fl, 0), date: m7D(fday) + ' 기준',
+          chg: '<span class="m7-chg ' + (fl > fp ? 'up' : (fl < fp ? 'dn' : '')) + '">전일 ' + m7Sign(fl - fp, 0) + '</span>',
+          sub: '공포·탐욕 <b>' + m7Num(fl, 0) + ' · ' + flabel + '</b> · BTC 도미넌스 <b>' + m7Num(dl, 2) + '%</b> (' + m7MD(dday) + ', 전일 ' + m7Sign(dl - dp, 2) + '%p · 30일 ' + m7Sign(d30chg, 2) + '%p)',
+          pin: [{ v: fl, color: '#8B5CD6' }],
+          params: [
+            { cls: 'fngEF', text: '극단 공포 0~24', on: bo.idx === 0 }, { cls: 'fngF', text: '공포 25~44', on: bo.idx === 1 },
+            { cls: 'fngN', text: '중립 45~55', on: bo.idx === 2 }, { cls: 'fngG', text: '탐욕 56~74', on: bo.idx === 3 },
+            { cls: 'fngEG', text: '극단 탐욕 75~100', on: bo.idx === 4 },
+            { cls: 'warn', text: '도미넌스 55%↑ BTC 도피', on: dl >= 55 }],
+          read: read
+        };
+      }
+    }
+  ];
+  M7_CARDS.forEach(function (c) { c.ic = c.ic || ''; });
+
+  /* ── 게이지 · 파라미터 HTML ── */
+  function m7GaugeHtml(cfg, pins, cls) {
+    var g = cfg.gauge || { lo: cfg.yl.min, hi: cfg.yl.max };
+    var segs = '';
+    var bands = (cfg.gaugeBands && cfg.gaugeBands.length ? cfg.gaugeBands : (cfg.bands && cfg.bands.length ? cfg.bands : [{ lo: g.lo, hi: g.hi, cls: cls || 'neut' }]));
+    bands.forEach(function (b) {
+      var lo = Math.max(g.lo, b.lo == null ? g.lo : b.lo), hi = Math.min(g.hi, b.hi == null ? g.hi : b.hi);
+      if (hi <= lo) return;
+      var w = (hi - lo) / (g.hi - g.lo) * 100;
+      segs += '<span class="m7-gseg" style="width:' + w.toFixed(3) + '%;background:' + (M7_SOLID[b.cls] || '#CFC8B8') + '"></span>';
+    });
+    var ph = '';
+    (pins || []).forEach(function (p) {
+      if (p.v == null || !isFinite(p.v)) return;
+      var x = Math.max(1.5, Math.min(98.5, (p.v - g.lo) / (g.hi - g.lo) * 100));
+      ph += '<b class="m7-gpin" style="left:' + x.toFixed(2) + '%;border-color:' + (p.color || M7_NAVY) + '"></b>';
+    });
+    return '<div class="m7-gwrap"><div class="m7-gtrack">' + segs + '</div>' + ph + '</div>';
+  }
+  function m7ParamsHtml(list) {
+    return '<div class="m7-params">' + (list || []).map(function (p) {
+      return '<span class="m7-pm ' + p.cls + (p.on ? ' on' : '') + '">' + p.text + '</span>';
+    }).join('') + '</div>';
+  }
+
+  /* ── SVG 차트 ── */
+  function m7ActiveSeries(cfg, st) {
+    return cfg.series.map(function (s) {
+      var o = { key: s.key, name: s.name, color: s.color, axis: s.axis, dec: s.dec, pre: s.pre, suf: s.suf, signed: s.signed };
+      if (s.altSlot && cfg.alts) {
+        var a = cfg.alts[(st && st.alt) || 0];
+        o.key = a.key; o.name = a.name; o.color = a.color || o.color;
+      }
+      return o;
+    });
+  }
+  function m7RangeCut(st, lastDay) {
+    if (st.range === '1y') return lastDay - 366;
+    if (st.range === '5y') return lastDay - 365 * 5 - 2;
+    return -Infinity;
+  }
+  function m7TickTxt(v, fmt) {
+    if (fmt === '%') return v + '%';
+    if (fmt === '%p') return v + '%p';
+    if (fmt === 'T') return v + '조';
+    if (fmt === '$') return '$' + v;
+    if (fmt === 'K') return (+v).toLocaleString('en-US');
+    if (fmt === 'd1') return (+v).toFixed(1);
+    return String(v);
+  }
+  function m7XLabel(day, span) {
+    var d = new Date(day * 86400000), y = d.getUTCFullYear(), m = pad(d.getUTCMonth() + 1), dd = pad(d.getUTCDate());
+    if (span > 900) return String(y);
+    if (span > 300) return String(y).slice(2) + '/' + m;
+    return m + '/' + dd;
+  }
+
+  function m7Pill(x, y, txt, anchor, fs, color) {
+    var w = 0;
+    for (var i = 0; i < txt.length; i++) { var ch = txt.charAt(i); w += (ch.charCodeAt(0) > 255 ? fs : fs * 0.58); }
+    var bx = anchor === 'end' ? x - w - 3 : x - 3;
+    return '<rect x="' + bx.toFixed(1) + '" y="' + (y - fs - 1.5).toFixed(1) + '" width="' + (w + 6).toFixed(1) + '" height="' + (fs + 4).toFixed(1) + '" rx="4" fill="#FFFFFF" opacity=".82"/>'
+      + '<text x="' + x + '" y="' + y.toFixed(1) + '" text-anchor="' + anchor + '" font-size="' + fs + '" font-weight="800" fill="' + color + '">' + esc(txt) + '</text>';
+  }
+  function m7Svg(cfg, st) {
+    var box = document.getElementById('m7chart-' + cfg.id);
+    var W = box ? Math.round(box.clientWidth || 0) : 0;
+    if (!W) W = 330;
+    var H = cfg.h || 190, dual = !!cfg.dual;
+    var padL = cfg.padL || 36, padR = dual ? (cfg.padR || 42) : 10;
+    var T = 10, B = 22, pL = padL, pR = W - padR, pT = T, pB = H - B, pW = Math.max(60, pR - pL), pH = pB - pT;
+    var act = m7ActiveSeries(cfg, st);
+    var lastDay = 0, i, k;
+    act.forEach(function (def) { var s = M7.S[def.key]; if (s && s.t.length) lastDay = Math.max(lastDay, s.t[s.t.length - 1]); });
+    if (!lastDay) return '<svg class="m7-svg" viewBox="0 0 ' + W + ' ' + H + '"></svg>';
+    var cut = m7RangeCut(st, lastDay);
+    var vis = act.map(function (def) {
+      var s = M7.S[def.key] || { t: [], v: [] }, t = [], v = [];
+      for (var j = 0; j < s.t.length; j++) if (s.t[j] >= cut) { t.push(s.t[j]); v.push(s.v[j]); }
+      return { def: def, t: t, v: v };
+    });
+    var minDay = Infinity, maxDay = -Infinity;
+    vis.forEach(function (o) { if (o.t.length) { minDay = Math.min(minDay, o.t[0]); maxDay = Math.max(maxDay, o.t[o.t.length - 1]); } });
+    if (!isFinite(minDay)) return '<svg class="m7-svg" viewBox="0 0 ' + W + ' ' + H + '"></svg>';
+    var span = Math.max(1, maxDay - minDay);
+    var yl = cfg.yl, yr = cfg.yr;
+    if (cfg.alts && st.alt) yr = cfg.alts[st.alt].yr;
+    function yL(v) { return pT + (yl.max - v) / (yl.max - yl.min) * pH; }
+    function yR(v) { return pT + (yr.max - v) / (yr.max - yr.min) * pH; }
+    function yOf(def, v) { return def.axis === 'r' ? yR(v) : yL(v); }
+    function xOf(day) { return pL + (day - minDay) / span * pW; }
+    var clipId = 'm7clip-' + cfg.id;
+    var s = '<svg class="m7-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(cfg.name) + ' 구간 추이 그래프">';
+    s += '<defs><clipPath id="' + clipId + '"><rect x="' + pL + '" y="' + pT + '" width="' + pW + '" height="' + pH + '"/></clipPath></defs>';
+
+    /* 5) 13주 추세 배경(순유동성) */
+    if (cfg.trendShade) {
+      var ts = vis[0];
+      for (k = 0; k < ts.t.length; k++) {
+        if (k < 13) continue;
+        var prevK = ts.v[k - 13];
+        var pc = prevK ? (ts.v[k] / prevK - 1) * 100 : 0;
+        if (Math.abs(pc) < 0.3) continue;
+        var x0 = xOf(k === 13 ? ts.t[k - 1] : (ts.t[k - 1] + ts.t[k]) / 2);
+        var x1 = xOf(k === ts.t.length - 1 ? ts.t[k] : (ts.t[k] + ts.t[k + 1]) / 2);
+        if (x1 - x0 < 0.4) continue;
+        s += '<rect x="' + x0.toFixed(1) + '" y="' + pT + '" width="' + (x1 - x0).toFixed(1) + '" height="' + pH + '" fill="' + (pc > 0 ? '#E4F1E9' : '#FBEAE8') + '" opacity=".75"/>';
+      }
+    }
+
+    /* 1) 구간 배경 밴드 */
+    var bands = cfg.bands || [], bl = [], lbl = [];
+    bands.forEach(function (b) {
+      var lo = b.lo == null ? yl.min : Math.max(b.lo, yl.min);
+      var hi = b.hi == null ? yl.max : Math.min(b.hi, yl.max);
+      if (hi <= lo) return;
+      var y1 = yL(hi), y2 = yL(lo);
+      if (y2 - y1 < 0.4) return;
+      s += '<rect x="' + pL + '" y="' + y1.toFixed(1) + '" width="' + pW + '" height="' + (y2 - y1).toFixed(1) + '" fill="' + (M7_BG[b.cls] || '#F5F2EA') + '"/>';
+      bl.push({ y: (y1 + y2) / 2, h: y2 - y1, b: b });
+    });
+    bands.forEach(function (b) {
+      if (b.lo == null || b.hi == null) return;
+      if (b.lo <= yl.min || b.lo >= yl.max) return;
+      var yy = yL(b.lo);
+      s += '<line x1="' + pL + '" y1="' + yy.toFixed(1) + '" x2="' + pR + '" y2="' + yy.toFixed(1) + '" stroke="#B5AC9A" stroke-width="1" stroke-dasharray="3 3" opacity=".7"/>';
+    });
+    bl.forEach(function (o) {
+      if (o.h < 15) return;
+      var tx = o.b.sname || o.b.name;
+      var fs = tx.length >= 5 ? 9.5 : 10.5;
+      lbl.push(m7Pill(pR - 6, Math.max(pT + 12, Math.min(pB - 5, o.y + 3.5)), tx, 'end', fs, M7_TX[o.b.cls] || '#6B655B'));
+    });
+
+    /* 6) 기준선 */
+    (cfg.refs || []).forEach(function (r) {
+      var dom = r.axis === 'r' ? yr : yl;
+      if (r.v < dom.min || r.v > dom.max) return;
+      var yy = r.axis === 'r' ? yR(r.v) : yL(r.v);
+      s += '<line x1="' + pL + '" y1="' + yy.toFixed(1) + '" x2="' + pR + '" y2="' + yy.toFixed(1) + '" stroke="' + r.color + '" stroke-width="1.3" stroke-dasharray="5 3" opacity=".8"/>';
+      var ly = yy - 4.5 < pT + 12 ? yy + 11.5 : yy - 4.5;
+      lbl.push(m7Pill(pL + 6, ly, r.label, 'start', 9.5, r.color));
+    });
+    if (cfg.zero && yl.min < 0 && yl.max > 0) {
+      var y0 = yL(0);
+      s += '<line x1="' + pL + '" y1="' + y0.toFixed(1) + '" x2="' + pR + '" y2="' + y0.toFixed(1) + '" stroke="#1B365D" stroke-width="1.4" opacity=".55"/>';
+    }
+
+    /* 7) 눈금 */
+    (yl.ticks || []).forEach(function (tv) {
+      if (tv < yl.min || tv > yl.max) return;
+      var yy = yL(tv);
+      s += '<line x1="' + pL + '" y1="' + yy.toFixed(1) + '" x2="' + pR + '" y2="' + yy.toFixed(1) + '" stroke="#EFEAE0" stroke-width="1"' + (bands.length ? ' opacity=".7"' : '') + '/>';
+      s += '<text x="' + (pL - 5) + '" y="' + (yy + 3.4).toFixed(1) + '" text-anchor="end" font-size="10" font-weight="700" fill="#8C8371">' + esc(m7TickTxt(tv, yl.fmt)) + '</text>';
+    });
+    if (dual && yr.ticks) {
+      yr.ticks.forEach(function (tv) {
+        if (tv < yr.min || tv > yr.max) return;
+        var yy = yR(tv);
+        s += '<text x="' + (pR + 5) + '" y="' + (yy + 3.4).toFixed(1) + '" text-anchor="start" font-size="10" font-weight="800" fill="' + (yr.tx || '#8C8371') + '">' + esc(m7TickTxt(tv, yr.fmt)) + '</text>';
+      });
+    }
+    /* x 눈금 */
+    var nt = W < 300 ? 3 : 4;
+    for (k = 0; k < nt; k++) {
+      var frac = (k + 0.5) / nt, tkDay = Math.round(minDay + span * frac), tx = xOf(tkDay);
+      if (tx < pL + 12 || tx > pR - 12) continue;
+      s += '<text x="' + tx.toFixed(1) + '" y="' + (pB + 15) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#8C8371">' + esc(m7XLabel(tkDay, span)) + '</text>';
+    }
+
+    /* 2) 선 · 면 · 마지막 점 */
+    s += '<g clip-path="url(#' + clipId + ')">';
+    vis.forEach(function (o, oi) {
+      if (o.t.length < 2) return;
+      var d = '', pts = [];
+      for (var j = 0; j < o.t.length; j++) {
+        var px = xOf(o.t[j]), py = yOf(o.def, o.v[j]);
+        pts.push([px, py]);
+        d += (j ? 'L' : 'M') + px.toFixed(1) + ' ' + py.toFixed(1);
+      }
+      if (oi === 0 && vis.length === 1) {
+        s += '<path d="' + d + 'L' + pts[pts.length - 1][0].toFixed(1) + ' ' + pB + 'L' + pts[0][0].toFixed(1) + ' ' + pB + 'Z" fill="' + o.def.color + '" opacity=".07"/>';
+      }
+      s += '<path d="' + d + '" fill="none" stroke="' + o.def.color + '" stroke-width="' + (oi === 0 ? 2.2 : 1.9) + '" stroke-linejoin="round" stroke-linecap="round"/>';
+    });
+    /* 9) 호버 십자선 · 점 */
+    if (st.hover >= 0 && st.hover < vis[0].t.length) {
+      var hd = vis[0].t[st.hover], hx = xOf(hd);
+      s += '<line x1="' + hx.toFixed(1) + '" y1="' + pT + '" x2="' + hx.toFixed(1) + '" y2="' + pB + '" stroke="#1B365D" stroke-width="1" stroke-dasharray="3 3" opacity=".45"/>';
+      vis.forEach(function (o) {
+        var jj = -1, best = 1e9;
+        for (var j = 0; j < o.t.length; j++) { var df = Math.abs(o.t[j] - hd); if (df < best) { best = df; jj = j; } }
+        var tol = Math.max(10, Math.min(70, m7PerYear({ t: o.t }) * 1.6));
+        if (jj >= 0 && best <= tol) {
+          var px2 = xOf(o.t[jj]), py2 = yOf(o.def, o.v[jj]);
+          s += '<circle cx="' + px2.toFixed(1) + '" cy="' + py2.toFixed(1) + '" r="4" fill="' + o.def.color + '" stroke="#FFFFFF" stroke-width="1.6"/>';
+        }
+      });
+    }
+    s += '</g>';
+    for (k = 0; k < lbl.length; k++) s += lbl[k];
+    /* 마지막 점(현재값)은 라벨 위에 강조 */
+    vis.forEach(function (o) {
+      if (!o.t.length) return;
+      var j = o.t.length - 1, px = xOf(o.t[j]), py = yOf(o.def, o.v[j]);
+      s += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="4.4" fill="' + o.def.color + '" stroke="#FFFFFF" stroke-width="2"/>';
+    });
+
+    /* 호버 인덱스는 첫 시리즈(가장 조밀한) 기준으로 저장 */
+    var prim = 0, bestN = -1;
+    vis.forEach(function (o, oi) { if (o.t.length > bestN) { bestN = o.t.length; prim = oi; } });
+    /* st.hover 를 첫 시리즈가 아니라 '가장 조밀한 시리즈' 기준으로 쓸 수 있게 geo 에 기록 */
+    M7.geo[cfg.id] = { W: W, pL: pL, pR: pR, pT: pT, pB: pB, minDay: minDay, maxDay: maxDay, span: span, vis: vis, prim: prim, lastDay: lastDay, dual: dual, yr: yr, yl: yl };
+    s += '</svg>';
+    return s;
+  }
+
+  /* 툴팁 */
+  function m7TipHtml(cfg, st) {
+    var g = M7.geo[cfg.id]; if (!g || !g.vis || !g.vis.length) return '';
+    var po = g.vis[0]; if (!po.t.length) return '';
+    var hi = Math.max(0, Math.min(po.t.length - 1, st.hover < 0 ? po.t.length - 1 : st.hover));
+    var hd = po.t[hi];
+    var h = '<b>' + m7EP(hd) + '</b>';
+    g.vis.forEach(function (o) {
+      var jj = -1, best = 1e9;
+      for (var j = 0; j < o.t.length; j++) { var df = Math.abs(o.t[j] - hd); if (df < best) { best = df; jj = j; } }
+      if (jj < 0) return;
+      var val = m7Val(o.def, o.v[jj]);
+      h += '<span class="m7-tip-r"><i style="background:' + o.def.color + '"></i>' + esc(o.def.name) + ' <em>' + val + '</em>' + (o.t[jj] !== hd ? ' <small>(' + m7EP(o.t[jj]).slice(5) + ')</small>' : '') + '</span>';
+    });
+    if (cfg.bands && cfg.bands.length) {
+      var bandVal = null;
+      if (cfg.id === 'housing') { var cs = M7.S.cs_yoy, cj = m7At(cs, hd); bandVal = cj ? cj.v : null; }
+      else if (cfg.id === 'real') { var ds = M7.S.dfii10, dj = m7At(ds, hd); bandVal = dj ? dj.v : null; }
+      else if (cfg.id === 'curve') { var ts = M7.S.t10y2y, tj = m7At(ts, hd); bandVal = tj ? tj.v : null; }
+      else { var pv = g.vis[0].v[hi]; bandVal = pv; }
+      var bo = m7BandOn(cfg, bandVal);
+      if (bo) h += '<span class="m7-tip-b ' + bo.b.cls + '">' + (cfg.id === 'curve' ? '10Y−2Y ' : '') + esc(bo.b.name) + '</span>';
+      if (cfg.id === 'crypto' && g.vis[1] && g.vis[1].t.length) {
+        var dm = m7At(M7.S.dom, hd); if (dm) h += '<span class="m7-tip-b ' + (dm.v >= 55 ? 'warn' : 'neut') + '">도미넌스 ' + m7Num(dm.v, 2) + '% ' + (dm.v >= 55 ? '≥55%' : '<55%') + '</span>';
+      }
+    }
+    return h;
+  }
+
+  /* ── 카드 렌더 ── */
+  function m7RangeBtns(cfg, st) {
+    var h = '';
+    if (cfg.ranges === false) return '';
+    [['all', '전체'], ['5y', '5년'], ['1y', '1년']].forEach(function (r) {
+      h += '<button type="button" data-m7range="' + r[0] + '" class="' + (st.range === r[0] ? 'on' : '') + '" aria-pressed="' + (st.range === r[0] ? 'true' : 'false') + '">' + r[1] + '</button>';
+    });
+    return '<div class="m7-seg" role="group" aria-label="보기 기간">' + h + '</div>';
+  }
+  function m7AltBtns(cfg, st) {
+    if (!cfg.alts) return '';
+    var h = '';
+    cfg.alts.forEach(function (a, i) {
+      h += '<button type="button" data-m7alt="' + i + '" class="' + ((st.alt || 0) === i ? 'on' : '') + '" aria-pressed="' + ((st.alt || 0) === i ? 'true' : 'false') + '">' + a.name + '</button>';
+    });
+    return '<div class="m7-seg alt" role="group" aria-label="비교 지수">' + h + '</div>';
+  }
+  function m7LegendHtml(cfg, st) {
+    var act = m7ActiveSeries(cfg, st), h = '<div class="m7-legend">';
+    act.forEach(function (s) {
+      var nm = s.name + (cfg.dual ? (s.axis === 'r' ? ' (우축)' : ' (좌축)') : '');
+      h += '<span><i style="background:' + s.color + '"></i>' + esc(nm) + '</span>';
+    });
+    if (cfg.trendShade) h += '<span><i style="background:#CFE3D6;height:9px;border-radius:3px"></i>13주 확장</span><span><i style="background:#F3CFCB;height:9px;border-radius:3px"></i>13주 수축</span>';
+    if (cfg.zero) h += '<span><i style="background:#1B365D;height:2px"></i>0 = 역전 경계</span>';
+    h += '</div>';
+    return h;
+  }
+  function m7CardHtml(cfg) {
+    var st = M7.state[cfg.id] || (M7.state[cfg.id] = { range: 'all', alt: 0, hover: -1 });
+    var calc = cfg.calc(st);
+    var h = '<article class="m7-card sc-' + calc.badge.cls + '" id="m7-' + cfg.id + '">';
+    h += '<div class="m7-head"><div class="m7-title"><b><span aria-hidden="true">' + cfg.ic + '</span> ' + cfg.name + '</b><small>' + cfg.tag + '</small></div>';
+    h += '<span class="m7-badge ' + calc.badge.cls + '">' + calc.badge.text + '</span></div>';
+    h += '<div class="m7-valrow"><b class="m7-val">' + calc.val + '</b><span class="m7-date">' + calc.date + '</span>' + calc.chg + '</div>';
+    if (calc.sub) h += '<p class="m7-subrow">' + calc.sub + '</p>';
+    h += '<div class="m7-gauge">' + m7GaugeHtml(cfg, calc.pin, calc.badge.cls) + (calc.pinLegend ? '<div class="m7-pinleg">' + calc.pinLegend + '</div>' : '') + '</div>';
+    h += m7ParamsHtml(calc.params);
+    h += '<div class="m7-ctrl">' + m7RangeBtns(cfg, st) + m7AltBtns(cfg, st) + '</div>';
+    h += m7LegendHtml(cfg, st);
+    h += '<div class="m7-chart" id="m7chart-' + cfg.id + '" data-m7card="' + cfg.id + '"><div class="m7-svgbox" id="m7svgbox-' + cfg.id + '"></div><div class="m7-tip" id="m7tip-' + cfg.id + '" hidden></div></div>';
+    h += '<div class="m7-read">' + calc.read + '</div>';
+    h += '</article>';
+    return h;
+  }
+  function m7DrawCard(id) {
+    var cfg = null; for (var i = 0; i < M7_CARDS.length; i++) if (M7_CARDS[i].id === id) cfg = M7_CARDS[i];
+    if (!cfg || !M7.S) return;
+    var st = M7.state[id] || (M7.state[id] = { range: 'all', alt: 0, hover: -1 });
+    var box = document.getElementById('m7svgbox-' + id);
+    if (!box) return;
+    box.innerHTML = m7Svg(cfg, st);
+    var tip = document.getElementById('m7tip-' + id);
+    if (tip) {
+      if (st.hover >= 0) { tip.innerHTML = m7TipHtml(cfg, st); tip.hidden = false; }
+      else tip.hidden = true;
+    }
+  }
+  function m7RenderAll() {
+    var host = $('#mjMacro7'); if (!host || !M7.data) return;
+    host.innerHTML = M7_CARDS.map(function (c) { return m7CardHtml(c); }).join('');
+    requestAnimationFrame(function () { M7_CARDS.forEach(function (c) { try { m7DrawCard(c.id); } catch (e) {} }); });
+  }
+  function m7RedrawAll() {
+    if (!M7.data) return;
+    M7_CARDS.forEach(function (c) { try { m7DrawCard(c.id); } catch (e) {} });
+  }
+  function m7Ensure() {
+    if (M7.data) return;
+    if (M7.busy) return;
+    M7.busy = 1;
+    withTimeout(fetch(M7_URL + '?t=' + Date.now(), { cache: 'no-store' }), 12000)
+      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(function (j) {
+        if (!j || !j.series) throw new Error('bad macro data');
+        M7.busy = 0; m7Setup(j); m7RenderAll();
+      })
+      .catch(function () {
+        M7.busy = 0;
+        var host = $('#mjMacro7'); if (host) host.innerHTML = '<div class="m7-err">매크로 데이터를 불러오지 못했어요. 잠시 후 새로고침해 주세요.</div>';
+      });
+  }
+  /* 기간·비교 버튼 */
+  document.addEventListener('click', function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    var card = t.closest('.m7-card'); if (!card) return;
+    var id = card.id.replace(/^m7-/, ''), st = M7.state[id]; if (!st) return;
+    var rb = t.closest('[data-m7range]');
+    if (rb) { st.range = rb.getAttribute('data-m7range'); st.hover = -1; m7CardRefresh(id); return; }
+    var ab = t.closest('[data-m7alt]');
+    if (ab) { st.alt = +ab.getAttribute('data-m7alt'); st.hover = -1; m7CardRefresh(id); return; }
+  });
+  function m7CardRefresh(id) {
+    var cfg = null; for (var i = 0; i < M7_CARDS.length; i++) if (M7_CARDS[i].id === id) cfg = M7_CARDS[i];
+    if (!cfg) return;
+    var el = document.getElementById('m7-' + id); if (!el) return;
+    var wrap = document.createElement('div'); wrap.innerHTML = m7CardHtml(cfg);
+    el.parentNode.replaceChild(wrap.firstChild, el);
+    requestAnimationFrame(function () { try { m7DrawCard(id); } catch (e) {} });
+  }
+  /* 차트 툴팁 (터치·마우스) */
+  (function m7Events() {
+    var host = $('#mjMacro7'); if (!host) return;
+    var down = null, raf = 0;
+    function idxAt(cardId, clientX) {
+      var g = M7.geo[cardId]; if (!g || !g.vis || !g.vis.length || !g.vis[0].t.length) return -1;
+      var boxEl = document.getElementById('m7chart-' + cardId); if (!boxEl) return -1;
+      var rect = boxEl.getBoundingClientRect(); if (!rect.width) return -1;
+      var x = (clientX - rect.left) / rect.width * g.W;
+      var po = g.vis[0], t = po.t, lo = 0, hi = t.length - 1;
+      if (x <= g.pL) return 0; if (x >= g.pR) return t.length - 1;
+      while (lo < hi) { var mid = (lo + hi) >> 1; var xm = g.pL + (t[mid] - g.minDay) / g.span * (g.pR - g.pL); if (xm < x) lo = mid + 1; else hi = mid; }
+      if (lo > 0) { var x0 = g.pL + (t[lo - 1] - g.minDay) / g.span * (g.pR - g.pL), x1 = g.pL + (t[lo] - g.minDay) / g.span * (g.pR - g.pL); if (Math.abs(x0 - x) < Math.abs(x1 - x)) return lo - 1; }
+      return lo;
+    }
+    function setHover(cardId, i) {
+      var st = M7.state[cardId]; if (!st || st.hover === i) return;
+      st.hover = i;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(function () { try { m7DrawCard(cardId); } catch (e) {} });
+    }
+    host.addEventListener('pointerdown', function (e) {
+      var c = e.target.closest && e.target.closest('.m7-chart'); if (!c) return;
+      down = { id: e.pointerId, x: e.clientX, y: e.clientY, type: e.pointerType, card: c.getAttribute('data-m7card') };
+      if (e.pointerType === 'mouse') { var i = idxAt(down.card, e.clientX); if (i >= 0) setHover(down.card, i); }
+    });
+    host.addEventListener('pointermove', function (e) {
+      var c = e.target.closest && e.target.closest('.m7-chart'); if (!c) return;
+      if (e.pointerType !== 'mouse' || e.buttons) return;
+      var cid = c.getAttribute('data-m7card'), i = idxAt(cid, e.clientX);
+      if (i >= 0) setHover(cid, i);
+    });
+    host.addEventListener('pointerup', function (e) {
+      if (!down || down.id !== e.pointerId) return;
+      var moved = Math.abs(e.clientX - down.x) + Math.abs(e.clientY - down.y);
+      var tap = down.type !== 'mouse' && moved < 12, cid = down.card; down = null;
+      if (tap) { var i = idxAt(cid, e.clientX); var st = M7.state[cid]; if (i >= 0) setHover(cid, (st && st.hover === i) ? -1 : i); }
+    });
+    host.addEventListener('pointercancel', function () { down = null; });
+    host.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { M7_CARDS.forEach(function (c) { var st = M7.state[c.id]; if (st && st.hover >= 0) setHover(c.id, -1); }); } });
+    if (typeof ResizeObserver !== 'undefined') {
+      var lastW = 0;
+      M7.ro = new ResizeObserver(function () {
+        var w = Math.round(host.clientWidth || 0);
+        if (!w || w === lastW) return; lastW = w;
+        m7RedrawAll();
+      });
+      M7.ro.observe(host);
+    }
+  })();
 
   document.addEventListener('click', function (e) {
     var t = e.target; if (!t || !t.closest) return;
